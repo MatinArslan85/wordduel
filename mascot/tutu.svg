@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" class="tutu">
+  <!-- tail -->
+  <path d="M84 168 L70 198 L90 192 L100 172Z" fill="#2563eb"/>
+  <path d="M116 168 L130 198 L110 192 L100 172Z" fill="#1d4ed8"/>
+  <path d="M94 170 L100 199 L106 170Z" fill="#e5484d"/>
+  <!-- crest -->
+  <path d="M100 40 C92 18 98 6 106 2 C104 16 110 26 108 42Z" fill="#e5484d"/>
+  <path d="M92 44 C78 28 78 16 82 8 C86 22 96 30 100 44Z" fill="#f97316"/>
+  <path d="M108 44 C120 30 126 22 126 12 C130 26 124 38 114 48Z" fill="#f59e0b"/>
+  <!-- body -->
+  <ellipse cx="100" cy="112" rx="60" ry="68" fill="#22c55e"/>
+  <ellipse cx="100" cy="112" rx="60" ry="68" fill="url(#shade)"/>
+  <!-- belly -->
+  <ellipse cx="100" cy="138" rx="36" ry="38" fill="#fde68a"/>
+  <!-- wings -->
+  <g class="wing-l"><ellipse cx="46" cy="124" rx="17" ry="38" transform="rotate(16 46 124)" fill="#2563eb"/>
+    <path d="M38 150 q6 10 14 10" stroke="#1e40af" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+  <g class="wing-r"><ellipse cx="154" cy="124" rx="17" ry="38" transform="rotate(-16 154 124)" fill="#2563eb"/>
+    <path d="M162 150 q-6 10 -14 10" stroke="#1e40af" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+  <!-- face patch -->
+  <ellipse cx="100" cy="92" rx="44" ry="32" fill="#4ade80"/>
+  <!-- cheeks -->
+  <circle cx="70" cy="112" r="7" fill="#fb7185" opacity=".55"/>
+  <circle cx="130" cy="112" r="7" fill="#fb7185" opacity=".55"/>
+  <!-- eyes: normal -->
+  <g class="eyes-n">
+    <circle cx="80" cy="88" r="15" fill="#fff"/><circle cx="120" cy="88" r="15" fill="#fff"/>
+    <circle class="pupil" cx="82" cy="89" r="8" fill="#111113"/><circle class="pupil" cx="122" cy="89" r="8" fill="#111113"/>
+    <circle cx="85" cy="85" r="3" fill="#fff"/><circle cx="125" cy="85" r="3" fill="#fff"/>
+  </g>
+  <!-- eyes: happy -->
+  <g class="eyes-h" stroke="#111113" stroke-width="5" fill="none" stroke-linecap="round">
+    <path d="M68 92 Q80 76 92 92"/><path d="M108 92 Q120 76 132 92"/>
+  </g>
+  <!-- eyes: sad -->
+  <g class="eyes-s">
+    <circle cx="80" cy="90" r="14" fill="#fff"/><circle cx="120" cy="90" r="14" fill="#fff"/>
+    <circle cx="80" cy="95" r="7" fill="#111113"/><circle cx="120" cy="95" r="7" fill="#111113"/>
+    <path d="M66 74 L92 80 M134 74 L108 80" stroke="#111113" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <!-- beak -->
+  <path d="M100 98 C86 98 82 108 86 116 C90 124 98 128 100 136 C102 128 110 124 114 116 C118 108 114 98 100 98Z" fill="#f59e0b"/>
+  <path d="M90 118 C94 124 98 128 100 136 C102 128 106 124 110 118 C106 122 94 122 90 118Z" fill="#b45309"/>
+  <circle cx="94" cy="106" r="2" fill="#b45309"/><circle cx="106" cy="106" r="2" fill="#b45309"/>
+  <!-- feet -->
+  <path d="M84 176 l-6 8 M84 176 l0 9 M84 176 l6 8 M116 176 l-6 8 M116 176 l0 9 M116 176 l6 8" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+  <defs>
+    <radialGradient id="shade" cx=".35" cy=".3" r=".8">
+      <stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/>
+    </radialGradient>
+  </defs>
+  <style>.eyes-h,.eyes-s{display:none}</style>
+</svg>

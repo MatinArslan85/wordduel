@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Söz Duel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f5f5f7; --card:#ffffff; --ink:#111113; --muted:#6e6e73; --line:#e5e5ea;
+    --p1:#2563eb; --p1-soft:#e8efff; --p2:#e5484d; --p2-soft:#ffecec;
+    --ok:#16a34a; --ok-soft:#e8f7ee; --warn:#f59e0b;
+    --radius:20px; --shadow:0 1px 2px rgba(0,0,0,.04),0 8px 30px rgba(0,0,0,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0b0b0d; --card:#161618; --ink:#f5f5f7; --muted:#9a9aa0; --line:#2a2a2e;
+      --p1-soft:#16224a; --p2-soft:#3a1618; --ok-soft:#0f2c1a; --shadow:0 8px 30px rgba(0,0,0,.4); }
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,-apple-system,system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;
+    display:flex;justify-content:center;-webkit-font-smoothing:antialiased;
+    padding:calc(24px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));
+    -webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
+  input{-webkit-user-select:text;user-select:text}
+  button{touch-action:manipulation}
+  .app{width:100%;max-width:720px}
+  header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+  .logo{font-weight:800;font-size:20px;letter-spacing:-.02em}
+  .logo span{color:var(--muted);font-weight:500}
+  .pill{font-size:13px;color:var(--muted);background:var(--card);border:1px solid var(--line);padding:6px 12px;border-radius:99px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px}
+  h1{font-size:34px;letter-spacing:-.03em;font-weight:800;line-height:1.1}
+  h2{font-size:24px;letter-spacing:-.02em;font-weight:700}
+  p.sub{color:var(--muted);margin-top:8px;line-height:1.5}
+  label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px}
+  input[type=text]{width:100%;font:inherit;font-size:17px;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);
+    background:var(--bg);color:var(--ink);outline:none;transition:border-color .15s}
+  input[type=text]:focus{border-color:var(--ink)}
+  .btn{font:inherit;font-weight:600;font-size:16px;border:none;border-radius:14px;padding:14px 22px;cursor:pointer;
+    background:var(--ink);color:var(--bg);transition:transform .08s,opacity .15s}
+  .btn:active{transform:scale(.97)}
+  .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+  .btn.block{width:100%}
+  .btn:disabled{opacity:.4;cursor:default}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .diffsel{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+  .diffbtn{font:inherit;cursor:pointer;text-align:center;border-radius:14px;border:1.5px solid var(--line);
+    background:var(--bg);color:var(--ink);padding:14px 10px;transition:border-color .15s,background .15s,transform .08s}
+  .diffbtn:active{transform:scale(.97)}
+  .diffbtn .t{font-weight:700;font-size:14px}
+  .diffbtn .s{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.3}
+  .diffbtn.sel{border-color:var(--ink);background:var(--card)}
+  .diffbtn.sel.d-easy{border-color:var(--ok);background:var(--ok-soft)}
+  .diffbtn.sel.d-hard{border-color:var(--p2);background:var(--p2-soft)}
+  .rules{margin-top:22px;display:grid;gap:10px}
+  .rule{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;color:var(--muted);line-height:1.45}
+  .rule b{color:var(--ink)}
+  .rule i{font-style:normal;flex:none;width:26px;height:26px;border-radius:8px;background:var(--bg);display:grid;place-items:center;font-size:14px}
+
+  /* Scoreboard */
+  .board{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch;margin-bottom:16px}
+  .ps{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;transition:all .2s}
+  .ps .nm{font-size:13px;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:8px}
+  .nmin{font:inherit;font-weight:700;color:var(--ink);background:transparent;border:none;border-bottom:1.5px dashed transparent;outline:none;width:100%;min-width:0;padding:1px 0}
+  .ps.p2 .nmin{text-align:right}
+  .nmin:hover{border-bottom-color:var(--line)} .nmin:focus{border-bottom-color:var(--ink)}
+  .pen{opacity:.45;font-size:12px;flex:none}
+  .tdbtn:disabled{opacity:.35;cursor:not-allowed;border-style:dashed}
+  .tdbtn:disabled:hover{border-color:var(--line)}
+  .lock{font-size:12px;color:var(--p2);margin-top:6px;font-weight:600}
+  .ps .nm .dot{width:8px;height:8px;border-radius:50%}
+  .ps .sc{font-size:30px;font-weight:800;letter-spacing:-.03em;margin-top:2px;font-variant-numeric:tabular-nums}
+  .ps .rw{font-size:12px;color:var(--muted);margin-top:2px}
+  .ps.p1 .dot{background:var(--p1)} .ps.p2 .dot{background:var(--p2)}
+  .ps.active.p1{border-color:var(--p1);background:var(--p1-soft)}
+  .ps.active.p2{border-color:var(--p2);background:var(--p2-soft)}
+  .ps.p2{text-align:right} .ps.p2 .nm{justify-content:flex-end}
+  .mid{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;color:var(--muted);text-align:center;min-width:76px}
+  .mid b{font-size:18px;color:var(--ink)}
+  .progress{display:flex;gap:4px;margin:0 0 16px}
+  .progress div{flex:1;height:4px;border-radius:4px;background:var(--line)}
+  .progress div.d1{background:var(--p1)} .progress div.d2{background:var(--p2)} .progress div.now{background:var(--ink)}
+
+  /* Timer */
+  .timer{position:relative;width:84px;height:84px;margin:0 auto 18px}
+  .timer svg{transform:rotate(-90deg)}
+  .timer .num{position:absolute;inset:0;display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:700}
+  .timer circle{fill:none;stroke-width:6}
+  .timer .bg{stroke:var(--line)}
+  .timer .fg{stroke:var(--ink);stroke-linecap:round;transition:stroke-dashoffset 1s linear,stroke .3s}
+  .timer.low .fg{stroke:var(--p2)} .timer.low .num{color:var(--p2)}
+
+  .tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:6px 0 8px}
+  .tile{width:48px;height:58px;border-radius:12px;border:2px solid var(--line);display:grid;place-items:center;
+    font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:700;text-transform:uppercase;background:var(--bg)}
+  .tile.on{border-color:var(--ink);background:var(--card)}
+  .tile.hint{border-color:var(--warn);color:var(--warn)}
+  .tile.win{border-color:var(--ok);background:var(--ok-soft);color:var(--ok);animation:pop .35s ease both}
+  .tile.lose{border-color:var(--p2);color:var(--p2)}
+  @keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+  .len{text-align:center;font-size:13px;color:var(--muted);margin-bottom:18px}
+  .def{background:var(--bg);border-radius:14px;padding:16px 18px;font-size:17px;line-height:1.5;margin-bottom:18px}
+  .def small{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+  .row{display:flex;gap:10px}
+  .row input{flex:1}
+  .actions{display:flex;gap:10px;margin-top:10px}
+  .actions .btn{flex:1;font-size:14px;padding:11px}
+  .shake{animation:shake .35s}
+  @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+  .feedback{min-height:20px;text-align:center;font-size:14px;color:var(--p2);margin-top:10px}
+
+  .result{text-align:center}
+  .result .badge{display:inline-block;font-size:13px;font-weight:700;padding:6px 12px;border-radius:99px;margin-bottom:14px}
+  .badge.ok{background:var(--ok-soft);color:var(--ok)} .badge.no{background:var(--p2-soft);color:var(--p2)}
+  .result .word{font-size:40px;font-weight:800;letter-spacing:-.02em;text-transform:capitalize}
+  .result .tr{font-size:20px;color:var(--muted);margin-top:4px}
+  .result .tr b{color:var(--ink)}
+  .result .pts{font-size:48px;font-weight:800;margin:18px 0 4px;letter-spacing:-.03em}
+  .center{text-align:center}
+  .turnbig{font-size:44px;font-weight:800;letter-spacing:-.03em;margin:8px 0}
+  .c1{color:var(--p1)} .c2{color:var(--p2)}
+
+  .td{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+  .tdbtn{font:inherit;cursor:pointer;border-radius:18px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:26px 14px;transition:transform .1s,border-color .15s}
+  .tdbtn:hover{border-color:var(--ink)} .tdbtn:active{transform:scale(.97)}
+  .tdbtn .e{font-size:34px} .tdbtn .t{font-weight:700;font-size:18px;margin-top:6px} .tdbtn .s{font-size:12px;color:var(--muted)}
+  .task{margin-top:20px;background:var(--bg);border-radius:16px;padding:22px;font-size:20px;font-weight:600;line-height:1.45}
+  .task small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .summary{display:grid;gap:6px;margin-top:18px;text-align:left;max-height:260px;overflow:auto}
+  .summary div{display:flex;justify-content:space-between;font-size:14px;padding:8px 12px;border-radius:10px;background:var(--bg)}
+  .summary span:last-child{font-weight:700;font-variant-numeric:tabular-nums}
+  /* Tutu mascot */
+  .tutu{display:block;overflow:visible;transform-origin:50% 90%;animation:bob 2.6s ease-in-out infinite}
+  .tutu .eyes-h,.tutu .eyes-s{display:none}
+  .tutu.happy .eyes-n,.tutu.sad .eyes-n{display:none}
+  .tutu.happy .eyes-h,.tutu.sad .eyes-s{display:inline}
+  .tutu.happy{animation:hop .55s ease 3}
+  .tutu.happy .wing-l{transform-origin:60px 100px;animation:flapL .18s ease-in-out 8 alternate}
+  .tutu.happy .wing-r{transform-origin:140px 100px;animation:flapR .18s ease-in-out 8 alternate}
+  .tutu.sad{animation:droop .5s ease forwards}
+  .tutu.think .pupil{animation:look 3.2s ease-in-out infinite}
+  .tutu.oops{animation:wobble .45s ease}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+  @keyframes hop{0%,100%{transform:translateY(0) scale(1)}40%{transform:translateY(-14px) scale(1.04,.97)}}
+  @keyframes flapL{to{transform:rotate(-28deg)}} @keyframes flapR{to{transform:rotate(28deg)}}
+  @keyframes droop{to{transform:rotate(-6deg) translateY(3px)}}
+  @keyframes wobble{25%{transform:rotate(-10deg)}50%{transform:rotate(8deg)}75%{transform:rotate(-4deg)}}
+  @keyframes look{0%,30%,100%{transform:translateX(0)}40%,60%{transform:translateX(-4px)}70%,90%{transform:translateX(4px)}}
+  .mascot{display:flex;align-items:center;gap:14px}
+  .mascot.col{flex-direction:column;gap:8px}
+  .bubble{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:10px 14px;font-size:15px;font-weight:600;line-height:1.4}
+  .mascot:not(.col) .bubble:before{content:"";position:absolute;left:-7px;top:50%;width:12px;height:12px;background:inherit;border-left:1px solid var(--line);border-bottom:1px solid var(--line);transform:translateY(-50%) rotate(45deg)}
+  .mascot.col .bubble:before{content:"";position:absolute;left:50%;top:-7px;width:12px;height:12px;background:inherit;border-left:1px solid var(--line);border-top:1px solid var(--line);transform:translateX(-50%) rotate(45deg)}
+  .def{display:flex;gap:12px;align-items:flex-start}
+  .def .tutu{flex:none;margin-top:2px}
+  .hidden{display:none!important}
+  .fade{animation:fade .25s ease both}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @media (max-width:520px){
+    .card{padding:20px} h1{font-size:28px}
+    .tile{width:36px;height:46px;font-size:20px;border-radius:10px} .tiles{gap:5px}
+    .ps .sc{font-size:24px} .grid2{grid-template-columns:1fr}
+    .result .word{font-size:32px}
+    .diffsel{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="logo">Söz Duel <span>· EN → AZ</span></div>
+    <div class="pill" id="roundPill">Raund 1/3</div>
+  </header>
+
+  <!-- SETUP -->
+  <section id="setup" class="card fade">
+    <div class="mascot" style="margin-bottom:18px"><div id="tSetup"></div><div class="bubble">Salam! Mən <b>Tutu</b>yam 🦜<br>Gəl ingiliscə sözləri birlikdə tapaq!</div></div>
+    <h1>İngiliscə sözü tap.<br>Rəqibini keç.</h1>
+    <p class="sub">Oyun 3 raunddan ibarətdir. Hər raundda hər oyunçuya növbə ilə 7 söz düşür.</p>
+    <div class="grid2" style="margin-top:22px">
+      <div><label>1-ci oyunçunun adı</label><input type="text" id="n1" placeholder="Adını yaz…" maxlength="16"></div>
+      <div><label>2-ci oyunçunun adı</label><input type="text" id="n2" placeholder="Adını yaz…" maxlength="16"></div>
+    </div>
+    <div style="margin-top:22px">
+      <label>Çətinlik dərəcəsi</label>
+      <div class="diffsel" id="diffSel">
+        <button type="button" class="diffbtn" data-d="easy" onclick="setDifficulty('easy')">
+          <div class="t">🟢 Asan</div><div class="s">75 san · çox hərf açıq</div>
+        </button>
+        <button type="button" class="diffbtn" data-d="normal" onclick="setDifficulty('normal')">
+          <div class="t">🟡 Orta</div><div class="s">60 san · standart</div>
+        </button>
+        <button type="button" class="diffbtn" data-d="hard" onclick="setDifficulty('hard')">
+          <div class="t">🔴 Çətin</div><div class="s">45 san · uzun sözlər</div>
+        </button>
+      </div>
+    </div>
+    <div class="rules">
+      <div class="rule"><i>🔤</i><div>Sözün bir neçə hərfi açıq verilir, aşağıda ingiliscə <b>tərifi</b> yazılır — açıq hərflərin sayı çətinlik dərəcəsinə görə dəyişir.</div></div>
+      <div class="rule"><i>⏱</i><div>Hər söz üçün çətinlik dərəcəsinə görə <b>45–75 saniyə</b>. Nə qədər tez tapsan, o qədər çox xal (maks. 100).</div></div>
+      <div class="rule"><i>💡</i><div>İpucu əlavə hərf açır, amma xal itirirsən — Asanda <b>−10</b>, Ortada <b>−15</b>, Çətində <b>−20</b>.</div></div>
+      <div class="rule"><i>🇦🇿</i><div>Hər sözdən sonra <b>Azərbaycan dilində tərcüməsi</b> göstərilir.</div></div>
+      <div class="rule"><i>🎯</i><div>Raundu uduzan <b>Doğruluq və ya Cəsarət</b> seçir. Hər uduzduğu raundda <b>1 dəfə</b> seçir: 2-ci uduzuşda <b>fərqlisini</b>, hər 3 raundu uduzsa yalnız <b>ilk seçdiyini</b> seçə bilər.</div></div>
+      <div class="rule"><i>✎</i><div>Adları oyun zamanı da xal lövhəsində üstünə basıb dəyişə bilərsiniz.</div></div>
+    </div>
+    <button class="btn block" style="margin-top:24px" onclick="startGame()">Oyuna başla</button>
+  </section>
+
+  <!-- GAME AREA -->
+  <section id="game" class="hidden">
+    <div class="board">
+      <div class="ps p1" id="ps1"><div class="nm"><span class="dot"></span><input class="nmin" id="nm1" maxlength="16" title="Adı dəyiş" oninput="setName(0,this)"><span class="pen">✎</span></div><div class="sc" id="sc1">0</div><div class="rw" id="rw1"></div></div>
+      <div class="mid"><div>Söz</div><b id="turnNo">1/14</b></div>
+      <div class="ps p2" id="ps2"><div class="nm"><span class="pen">✎</span><input class="nmin" id="nm2" maxlength="16" title="Adı dəyiş" oninput="setName(1,this)"><span class="dot"></span></div><div class="sc" id="sc2">0</div><div class="rw" id="rw2"></div></div>
+    </div>
+    <div class="progress" id="progress"></div>
+
+    <!-- ready -->
+    <div id="ready" class="card center fade">
+      <div class="mascot col" style="margin-bottom:10px"><div id="tReady"></div><div class="bubble" id="readySay"></div></div>
+      <p class="sub" style="margin:0">Növbə</p>
+      <div class="turnbig" id="readyName"></div>
+      <p class="sub" id="readyInfo"></p>
+      <button class="btn" style="margin-top:22px;min-width:200px" onclick="beginTurn()">Hazıram — başla</button>
+    </div>
+
+    <!-- play -->
+    <div id="play" class="card hidden">
+      <div class="timer" id="timer">
+        <svg width="84" height="84"><circle class="bg" cx="42" cy="42" r="36"/><circle class="fg" id="ring" cx="42" cy="42" r="36"/></svg>
+        <div class="num" id="tnum">60</div>
+      </div>
+      <div class="tiles" id="tiles"></div>
+      <div class="len" id="lenInfo"></div>
+      <div class="def"><div id="tPlay"></div><div><small>Definition</small><span id="defText"></span></div></div>
+      <div class="row">
+        <input type="text" id="guess" placeholder="Cavabı yaz…" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <button class="btn" onclick="submitGuess()">Yoxla</button>
+      </div>
+      <div class="actions">
+        <button class="btn ghost" id="hintBtn" onclick="useHint()">💡 İpucu (−15)</button>
+        <button class="btn ghost" onclick="giveUp()">Keç</button>
+      </div>
+      <div class="feedback" id="feedback"></div>
+    </div>
+
+    <!-- result -->
+    <div id="result" class="card result hidden">
+      <div class="mascot col" style="margin-bottom:14px"><div id="tResult"></div><div class="bubble" id="rSay"></div></div>
+      <div class="badge" id="rBadge"></div>
+      <div class="tiles" id="rTiles"></div>
+      <div class="tr" id="rTr"></div>
+      <div class="pts" id="rPts"></div>
+      <p class="sub" id="rSub" style="margin-top:0"></p>
+      <button class="btn" style="margin-top:22px;min-width:200px" id="nextBtn" onclick="nextTurn()">Davam et</button>
+    </div>
+  </section>
+
+  <!-- ROUND END -->
+  <section id="roundEnd" class="card center hidden">
+    <div class="mascot col" style="margin-bottom:8px"><div id="tRound"></div></div>
+    <p class="sub" style="margin:0" id="reTitle"></p>
+    <div class="turnbig" id="reWinner"></div>
+    <p class="sub" id="reScore"></p>
+    <div class="summary" id="reSummary"></div>
+
+    <div id="tdBox">
+      <h2 style="margin-top:28px" id="tdHead"></h2>
+      <div class="td" id="tdChoice">
+        <button class="tdbtn" id="tdTruth" onclick="pickTD('truth')"><div class="e">🗣️</div><div class="t">Doğruluq</div><div class="s">Dürüst cavab ver</div></button>
+        <button class="tdbtn" id="tdDare" onclick="pickTD('dare')"><div class="e">🔥</div><div class="t">Cəsarət</div><div class="s">Tapşırığı yerinə yetir</div></button>
+      </div>
+      <p class="sub hidden" id="tdNote" style="font-size:13px"></p>
+      <div class="task hidden" id="taskBox"><small id="taskLabel"></small><span id="taskText"></span></div>
+    </div>
+    <div id="matchBox" class="hidden" style="margin-top:28px;padding:22px;border-radius:18px;background:var(--bg)">
+      <div class="mascot col" style="margin-bottom:6px"><div id="tMatch"></div><div class="bubble">Möhtəşəm oyun idi! Yenə gözləyirəm 🦜</div></div>
+      <p class="sub" style="margin:0">Oyun bitdi · 3 raund</p>
+      <div class="turnbig" id="mWinner" style="font-size:34px"></div>
+      <p class="sub" id="mScore" style="margin-top:4px"></p>
+    </div>
+    <div class="row" style="margin-top:24px;justify-content:center">
+      <button class="btn ghost" type="button" onclick="newGame()">Yeni oyun</button>
+      <button class="btn" type="button" id="nextRoundBtn" onclick="nextRound()">Növbəti raund →</button>
+    </div>
+  </section>
+</div>
+
+<script>
+const WORDS = [
+ ["apple","A round fruit with red or green skin and crisp white flesh.","alma"],
+ ["bridge","A structure built over a river or road so people can cross it.","körpü"],
+ ["candle","A stick of wax with a wick that gives light when it burns.","şam"],
+ ["desert","A large dry area of land with very little rain and few plants.","səhra"],
+ ["engine","A machine that turns fuel into movement, for example in a car.","mühərrik"],
+ ["forest","A large area of land covered with trees.","meşə"],
+ ["garden","A piece of land next to a house where flowers or vegetables are grown.","bağ, bağça"],
+ ["honest","Always telling the truth and never cheating or stealing.","dürüst"],
+ ["island","A piece of land completely surrounded by water.","ada"],
+ ["jacket","A short coat that covers the upper body and arms.","gödəkcə"],
+ ["kitchen","The room in a house where food is prepared and cooked.","mətbəx"],
+ ["ladder","Equipment with steps that you use to climb up or down.","nərdivan"],
+ ["mirror","A piece of glass in which you can see yourself.","güzgü"],
+ ["needle","A thin pointed piece of metal with a hole, used for sewing.","iynə"],
+ ["ocean","A very large area of salt water covering much of the Earth.","okean"],
+ ["pillow","A soft cushion you rest your head on in bed.","yastıq"],
+ ["queen","A woman who rules a country, or the wife of a king.","kraliça"],
+ ["rabbit","A small animal with long ears and a short tail that hops.","dovşan"],
+ ["shadow","A dark shape that appears when something blocks the light.","kölgə"],
+ ["thunder","The loud noise you hear in the sky during a storm.","göy gurultusu"],
+ ["umbrella","An object you hold over your head to stay dry in the rain.","çətir"],
+ ["village","A very small town in the countryside.","kənd"],
+ ["window","An opening in a wall, usually with glass, that lets in light.","pəncərə"],
+ ["yellow","The color of lemons and the sun.","sarı"],
+ ["zebra","An African wild animal like a horse, with black and white stripes.","zebr"],
+ ["brave","Ready to face danger or pain without showing fear.","cəsur"],
+ ["cloud","A white or grey mass of tiny water drops floating in the sky.","bulud"],
+ ["dream","Images and stories that happen in your mind while you sleep.","yuxu, arzu"],
+ ["eagle","A large bird of prey with a hooked beak and very sharp eyesight.","qartal"],
+ ["friend","A person you know well, like and trust.","dost"],
+ ["guitar","A musical instrument with six strings that you play with your fingers.","gitara"],
+ ["hunger","The feeling you have when you need to eat.","aclıq"],
+ ["journey","An act of travelling from one place to another, especially a long one.","səyahət, yol"],
+ ["knife","A tool with a sharp blade used for cutting.","bıçaq"],
+ ["lemon","A sour, oval, yellow fruit.","limon"],
+ ["market","A place where people meet to buy and sell goods.","bazar"],
+ ["nurse","A person whose job is to care for sick people in a hospital.","tibb bacısı"],
+ ["planet","A large round object in space that moves around a star.","planet"],
+ ["quiet","Making very little or no noise.","sakit"],
+ ["river","A large natural flow of water that goes into the sea.","çay"],
+ ["silver","A shiny grey-white precious metal used for jewellery and coins.","gümüş"],
+ ["teacher","A person whose job is to help students learn.","müəllim"],
+ ["uncle","The brother of your mother or father.","əmi, dayı"],
+ ["valley","An area of low land between hills or mountains.","dərə, vadi"],
+ ["winter","The coldest season of the year.","qış"],
+ ["youth","The period of life when a person is young.","gənclik"],
+ ["angry","Having a strong feeling of being upset with someone.","əsəbi, hirsli"],
+ ["butter","A soft yellow food made from cream, spread on bread.","kərə yağı"],
+ ["castle","A large strong building with thick walls and towers, built long ago.","qala, qəsr"],
+ ["danger","The possibility of being hurt or killed.","təhlükə"],
+ ["energy","The power and strength needed to be active or to make machines work.","enerji"],
+ ["future","The time that will come after the present.","gələcək"],
+ ["health","The condition of your body and mind; being free from illness.","sağlamlıq"],
+ ["jungle","A thick tropical forest with many trees and plants growing close together.","cəngəllik"],
+ ["kingdom","A country ruled by a king or queen.","krallıq"],
+ ["library","A building where books are kept for people to read or borrow.","kitabxana"],
+ ["memory","The ability to remember things from the past.","yaddaş, xatirə"],
+ ["nature","Plants, animals and the physical world that were not made by people.","təbiət"],
+ ["oxygen","A gas in the air that people and animals need to breathe.","oksigen"],
+ ["pocket","A small bag sewn into clothes for keeping things in.","cib"],
+ ["rainbow","An arc of colours that appears in the sky after rain.","göy qurşağı"],
+ ["sugar","A sweet white substance added to tea, coffee and cakes.","şəkər"],
+ ["tongue","The soft organ in your mouth used for tasting and speaking.","dil"],
+ ["victory","Success in winning a game, competition or war.","qələbə"],
+ ["wallet","A small flat case for carrying money and cards.","pul kisəsi"],
+ ["airport","A place where planes take off and land.","hava limanı"],
+ ["blanket","A large thick cover that keeps you warm in bed.","yorğan"],
+ ["chicken","A farm bird kept for its eggs and meat.","toyuq"],
+ ["doctor","A person trained to treat ill or injured people.","həkim"],
+ ["elephant","A very large grey animal with big ears and a long trunk.","fil"],
+ ["feather","One of the soft light parts that cover a bird's body.","lələk"],
+ ["glove","A covering for the hand with separate parts for each finger.","əlcək"],
+ ["hammer","A tool with a heavy metal head, used for hitting nails.","çəkic"],
+ ["insect","A very small creature with six legs, such as an ant or a fly.","həşərat"],
+ ["mountain","A very high hill, often with rocks and snow at the top.","dağ"],
+ ["neighbor","A person who lives next to you or near you.","qonşu"],
+ ["onion","A round vegetable with a strong smell that can make you cry when cutting it.","soğan"],
+ ["question","A sentence or phrase used to ask for information.","sual"],
+ ["smile","An expression where the corners of your mouth turn up because you are happy.","təbəssüm, gülümsəmə"],
+ ["tomorrow","The day after today.","sabah"],
+ ["universe","Everything that exists, including all the stars, planets and space.","kainat"],
+ ["vegetable","A plant, or part of one, eaten as food, such as a carrot or potato.","tərəvəz"],
+ ["weather","The condition of the air outside: sunny, rainy, windy, etc.","hava"],
+ ["breakfast","The first meal of the day, eaten in the morning.","səhər yeməyi"],
+ ["chocolate","A sweet brown food made from cocoa beans.","şokolad"],
+ ["freedom","The right to act, speak or think as you want.","azadlıq"],
+ ["holiday","A time when you do not have to work or go to school.","tətil, bayram"],
+ ["knowledge","Information and understanding that you get by learning.","bilik"],
+ ["patience","The ability to wait calmly without getting annoyed.","səbir"],
+ ["secret","Something that is known by only a few people and not told to others.","sirr"],
+ ["strong","Having great physical power.","güclü"],
+ ["wisdom","The ability to make good decisions based on experience.","müdriklik"],
+ ["butterfly","An insect with large, colourful wings.","kəpənək"],
+ ["computer","An electronic machine that stores and processes information.","kompüter"],
+ ["dolphin","An intelligent sea mammal that looks like a large fish.","delfin"],
+ ["history","The study of events that happened in the past.","tarix"],
+ ["lightning","A bright flash of light in the sky during a storm.","ildırım"],
+ ["newspaper","Large printed sheets of paper with news, published every day.","qəzet"],
+ ["pencil","A thin wooden tool for writing or drawing, which can be erased.","karandaş"],
+ ["shoulder","The part of the body between the neck and the top of the arm.","çiyin"],
+ ["student","A person who is studying at a school or university.","tələbə"],
+ ["treasure","A collection of gold, silver and jewels, often hidden.","xəzinə"],
+ ["whisper","To speak very quietly so that only one person can hear.","pıçıldamaq"],
+ ["courage","The ability to do something that frightens you.","cəsarət"],
+ ["honey","A sweet sticky food made by bees.","bal"],
+ ["mistake","Something that is done incorrectly.","səhv"],
+ ["coffee","A hot dark drink made from roasted beans.","qəhvə"],
+ ["camera","A device used for taking photographs or videos.","kamera, fotoaparat"],
+ ["heart","The organ in your chest that pumps blood around your body.","ürək"],
+ ["money","Coins and banknotes used to buy things.","pul"],
+ ["season","One of the four periods of the year: spring, summer, autumn or winter.","fəsil"],
+ ["spider","A small creature with eight legs that makes webs.","hörümçək"],
+ ["turtle","A reptile with a hard shell that lives in water or on land.","tısbağa"],
+ ["wolf","A wild animal like a large dog that lives and hunts in groups.","canavar"],
+ ["lion","A large wild cat with a golden coat; the male has a mane.","şir"],
+ ["picture","A painting, drawing or photograph.","şəkil"],
+ ["travel","To go from one place to another, especially over a long distance.","səyahət etmək"],
+ ["lazy","Not wanting to work or make any effort.","tənbəl"],
+ ["invite","To ask someone to come to a party, meal or event.","dəvət etmək"],
+ ["gift","Something you give to someone, especially on a special occasion.","hədiyyə"],
+ ["ghost","The spirit of a dead person that some people believe they can see.","xəyalət, ruh"],
+ ["festival","A special day or period of celebration, often with music and events.","festival, bayram"],
+ ["bottle","A glass or plastic container with a narrow neck for liquids.","şüşə, butulka"],
+ ["finger","One of the five long parts at the end of your hand.","barmaq"],
+ ["flower","The colourful part of a plant that has petals.","çiçək, gül"],
+ ["school","A place where children go to learn.","məktəb"],
+ ["summer","The warmest season of the year.","yay"],
+ ["tiger","A large wild cat with orange fur and black stripes.","pələng"]
+];
+
+const TRUTHS = [
+ "Ən son kimə yalan danışmısan və nə barədə?",
+ "Telefonunda ən utandırıcı axtarışın nə olub?",
+ "Bu otaqda ən çox kimə güvənirsən?",
+ "Uşaqlıqda etdiyin ən dəcəl hərəkət nə olub?",
+ "Heç kimə deməmisən, amma qorxduğun bir şey nə?",
+ "Ən son nə vaxt ağlamısan və niyə?",
+ "Gizli bir istedadın varmı? Nədir?",
+ "Ən çox peşman olduğun bir qərar hansıdır?",
+ "Kiminsə mesajını görüb cavab verməmisən? Kimin?",
+ "Həyatında ən utandığın an hansı olub?",
+ "Bir gün başqası olsaydın, kim olmaq istərdin?",
+ "Ən pis aldığın hədiyyə nə olub?",
+ "Rəqibin haqqında ilk fikrin nə olub?",
+ "Valideynlərindən gizlətdiyin bir şey varmı?",
+ "Ən çox kimin həyatına həsəd aparırsan?",
+ "Sosial şəbəkədə kimi ən çox izləyirsən (stalk edirsən)?",
+ "Sevdiyin, amma heç kimə demədiyin bir mahnı hansıdır?",
+ "Son 1 ildə ən böyük uğurun nə olub?",
+ "Bir milyon manatın olsa, ilk nə edərdin?",
+ "Özündə dəyişmək istədiyin bir xüsusiyyət hansıdır?",
+ "Heç dərsdə/işdə yatıb qalmısan? Necə olub?",
+ "Ən qəribə yemək kombinasiyan nədir?"
+];
+const DARES = [
+ "10 saniyə toyuq kimi səs çıxar və gəz.",
+ "Rəqibinə 3 dənə səmimi kompliment de.",
+ "Bir mahnının nəqarətini yüksək səslə oxu.",
+ "20 dəfə yerində tullan.",
+ "Növbəti raund boyu rəqibini \"Hörmətli Şampion\" deyə çağır.",
+ "1 dəqiqə ərzində ingilis aksenti ilə danış.",
+ "Telefonundakı son şəkli hamıya göstər.",
+ "Ən sevdiyin heyvanı 15 saniyə təqlid et.",
+ "Gözlərin bağlı halda öz adını kağıza yaz.",
+ "10 dəfə şinav (push-up) et.",
+ "30 saniyə gülmədən rəqibinin gözlərinə bax.",
+ "Bir dostuna \"Sənə bir sirr deməliyəm...\" yaz və 5 dəqiqə heç nə yazma.",
+ "Robotu təqlid edərək otaqda bir dövrə vur.",
+ "Rəqibinin seçdiyi bir sözlə 4 sətirlik şeir qoş.",
+ "Növbəti 2 sözü ayaq üstə oyna.",
+ "Ən pis rəqsini 15 saniyə göstər.",
+ "Dilin çölə çıxmış halda bir cümlə de, rəqibin başa düşməlidir.",
+ "Bir qaşıq limon suyu iç (və ya limonu dadın).",
+ "Rəqibin sənin üçün bir Instagram story yazsın, sən paylaş.",
+ "Bir dəqiqə ərzində yalnız sualla danış.",
+ "Əlifbanı tərsinə Z-dən A-ya söylə.",
+ "Rəqibinin saçını 1 dəqiqə ərzində istədiyi kimi düzəlt."
+];
+
+const TUTU_SVG = `<path d="M84 168 L70 198 L90 192 L100 172Z" fill="#2563eb"/> <path d="M116 168 L130 198 L110 192 L100 172Z" fill="#1d4ed8"/> <path d="M94 170 L100 199 L106 170Z" fill="#e5484d"/> <path d="M100 40 C92 18 98 6 106 2 C104 16 110 26 108 42Z" fill="#e5484d"/> <path d="M92 44 C78 28 78 16 82 8 C86 22 96 30 100 44Z" fill="#f97316"/> <path d="M108 44 C120 30 126 22 126 12 C130 26 124 38 114 48Z" fill="#f59e0b"/> <ellipse cx="100" cy="112" rx="60" ry="68" fill="#22c55e"/> <ellipse cx="100" cy="112" rx="60" ry="68" fill="url(#shade)"/> <ellipse cx="100" cy="138" rx="36" ry="38" fill="#fde68a"/> <g class="wing-l"><ellipse cx="46" cy="124" rx="17" ry="38" transform="rotate(16 46 124)" fill="#2563eb"/> <path d="M38 150 q6 10 14 10" stroke="#1e40af" stroke-width="3" fill="none" stroke-linecap="round"/></g> <g class="wing-r"><ellipse cx="154" cy="124" rx="17" ry="38" transform="rotate(-16 154 124)" fill="#2563eb"/> <path d="M162 150 q-6 10 -14 10" stroke="#1e40af" stroke-width="3" fill="none" stroke-linecap="round"/></g> <ellipse cx="100" cy="92" rx="44" ry="32" fill="#4ade80"/> <circle cx="70" cy="112" r="7" fill="#fb7185" opacity=".55"/> <circle cx="130" cy="112" r="7" fill="#fb7185" opacity=".55"/> <g class="eyes-n"> <circle cx="80" cy="88" r="15" fill="#fff"/><circle cx="120" cy="88" r="15" fill="#fff"/> <circle class="pupil" cx="82" cy="89" r="8" fill="#111113"/><circle class="pupil" cx="122" cy="89" r="8" fill="#111113"/> <circle cx="85" cy="85" r="3" fill="#fff"/><circle cx="125" cy="85" r="3" fill="#fff"/> </g> <g class="eyes-h" stroke="#111113" stroke-width="5" fill="none" stroke-linecap="round"> <path d="M68 92 Q80 76 92 92"/><path d="M108 92 Q120 76 132 92"/> </g> <g class="eyes-s"> <circle cx="80" cy="90" r="14" fill="#fff"/><circle cx="120" cy="90" r="14" fill="#fff"/> <circle cx="80" cy="95" r="7" fill="#111113"/><circle cx="120" cy="95" r="7" fill="#111113"/> <path d="M66 74 L92 80 M134 74 L108 80" stroke="#111113" stroke-width="4" stroke-linecap="round"/> </g> <path d="M100 98 C86 98 82 108 86 116 C90 124 98 128 100 136 C102 128 110 124 114 116 C118 108 114 98 100 98Z" fill="#f59e0b"/> <path d="M90 118 C94 124 98 128 100 136 C102 128 106 124 110 118 C106 122 94 122 90 118Z" fill="#b45309"/> <circle cx="94" cy="106" r="2" fill="#b45309"/><circle cx="106" cy="106" r="2" fill="#b45309"/> <path d="M84 176 l-6 8 M84 176 l0 9 M84 176 l6 8 M116 176 l-6 8 M116 176 l0 9 M116 176 l6 8" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/> <defs> <radialGradient id="shade" cx=".35" cy=".3" r=".8"> <stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/> </radialGradient> </defs>`;
+function tutu(id, mood="", size=96){
+  const el=$(id); if(!el) return;
+  el.innerHTML = `<svg class="tutu ${mood}" viewBox="0 0 200 200" width="${size}" height="${size}" aria-label="Tutu tutuquşu">${TUTU_SVG}</svg>`;
+}
+function tutuMood(id, mood){ const svg=$(id)?.querySelector("svg"); if(!svg) return; svg.setAttribute("class","tutu"); void svg.getBoundingClientRect(); svg.setAttribute("class","tutu "+mood); }
+const pick = a => a[Math.floor(Math.random()*a.length)];
+const SAY_WIN = ["Əla! Super sürət! ⚡","Bravo! Sən dahisən! 🎉","Vay! Bunu necə tez tapdın?","Möhtəşəm! Davam belə!","Tutu fəxr edir! 🦜"];
+const SAY_LOSE = ["Eh, növbəti dəfə tapacaqsan!","Narahat olma, yeni söz öyrəndin!","Bu çətin idi… 😅","Tutu da bilmirdi, sakit ol 🤫"];
+const SAY_READY = n => pick([`Hazırsan, ${n}?`,`${n}, sənin növbəndir!`,`Haydı ${n}, göstər özünü!`]);
+const ROUNDS = 3, PER_PLAYER = 7, TIME = 60, HINT_COST = 15;
+const DIFF = {
+  easy:   { label:"Asan",  time:75, hintCost:10, revealBonus:+1, levels:[1,2] },
+  normal: { label:"Orta",  time:60, hintCost:15, revealBonus: 0, levels:[1,2,3] },
+  hard:   { label:"Çətin", time:45, hintCost:20, revealBonus:-1, levels:[2,3] }
+};
+const levelOf = w => w.length<=5 ? 1 : (w.length<=7 ? 2 : 3);
+const S = { names:["",""], difficulty:"normal", round:1, roundWins:[0,0], scores:[0,0], turn:0, deck:[], used:new Set(), log:[], cur:null, timer:null, left:TIME, time:TIME, hints:0, hintCost:HINT_COST, tdHist:[[],[]], totals:[0,0] };
+const $ = id => document.getElementById(id);
+const C = 2*Math.PI*36;
+
+let actx;
+function beep(freq, dur=.12, type="sine", vol=.08){
+  try{ actx = actx || new (window.AudioContext||window.webkitAudioContext)();
+    const o=actx.createOscillator(), g=actx.createGain(); o.type=type; o.frequency.value=freq;
+    g.gain.setValueAtTime(vol, actx.currentTime); g.gain.exponentialRampToValueAtTime(.0001, actx.currentTime+dur);
+    o.connect(g).connect(actx.destination); o.start(); o.stop(actx.currentTime+dur);
+  }catch(e){}
+}
+const sfx = { ok(){beep(660,.1);setTimeout(()=>beep(990,.18),90)}, bad(){beep(180,.18,"square",.05)}, tick(){beep(880,.05,"sine",.04)}, end(){beep(300,.3,"triangle")} };
+
+function show(id){ ["setup","game","roundEnd"].forEach(s=>$(s).classList.toggle("hidden", s!==id)); }
+function panel(id){ ["ready","play","result"].forEach(s=>{ $(s).classList.toggle("hidden", s!==id); }); $(id).classList.remove("fade"); void $(id).offsetWidth; $(id).classList.add("fade"); }
+function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+const player = () => S.turn % 2;
+const TOTAL = PER_PLAYER*2;
+
+function startGame(){
+  S.names = [$("n1").value.trim()||"Oyunçu 1", $("n2").value.trim()||"Oyunçu 2"];
+  $("nm1").value=S.names[0]; $("nm2").value=S.names[1];
+  newRound(); show("game");
+}
+tutu("tSetup","think",92);
+function buildDeck(){
+  const allowed = DIFF[S.difficulty].levels;
+  const inLevel = w => allowed.includes(levelOf(w[0]));
+  let pool = WORDS.filter(w=>!S.used.has(w[0]) && inLevel(w));
+  if(pool.length < TOTAL){ S.used.clear(); pool = WORDS.filter(inLevel); }
+  S.deck = shuffle(pool).slice(0, TOTAL);
+  S.deck.forEach(w=>S.used.add(w[0]));
+}
+function setDifficulty(d){
+  S.difficulty = d;
+  document.querySelectorAll(".diffbtn").forEach(b=>{
+    const sel = b.dataset.d===d;
+    b.classList.toggle("sel", sel);
+    b.classList.toggle("d-easy", sel && d==="easy");
+    b.classList.toggle("d-hard", sel && d==="hard");
+  });
+}
+function newRound(){
+  S.scores=[0,0]; S.turn = (S.round-1)%2 ? 1 : 0; S.startTurn = S.turn; S.played=0; S.log=[]; buildDeck();
+  $("roundPill").textContent = "Raund "+S.round+"/"+ROUNDS+" · "+DIFF[S.difficulty].label;
+  renderBoard(); prepTurn();
+}
+function renderBoard(){
+  $("sc1").textContent=S.scores[0]; $("sc2").textContent=S.scores[1];
+  $("rw1").textContent = S.roundWins[0]+" raund qələbəsi"; $("rw2").textContent = S.roundWins[1]+" raund qələbəsi";
+  $("ps1").classList.toggle("active", player()===0); $("ps2").classList.toggle("active", player()===1);
+
+  $("turnNo").textContent = Math.min(S.played+1,TOTAL)+"/"+TOTAL;
+  $("progress").innerHTML = Array.from({length:TOTAL},(_,i)=>{
+    const l=S.log[i]; return `<div class="${l? (l.p===0?'d1':'d2') : (i===S.played?'now':'')}"></div>`;}).join("");
+}
+function prepTurn(){
+  const p=player();
+  $("readyName").textContent = S.names[p];
+  $("readyName").className = "turnbig " + (p?"c2":"c1");
+  const mine = S.log.filter(l=>l.p===p).length;
+  tutu("tReady","think",104);
+  $("readySay").textContent = SAY_READY(S.names[p]);
+  $("readyInfo").textContent = `Sənin ${mine+1}-ci sözün (${PER_PLAYER}-dən). 60 saniyən var.`;
+  renderBoard(); panel("ready");
+}
+function beginTurn(){
+  const [word,def,tr] = S.deck[S.played];
+  const d = DIFF[S.difficulty];
+  const n = word.length;
+  const reveal = Math.max(0, Math.min(n-1, (n<=5 ? 1 : 2) + d.revealBonus));
+  const idx = shuffle([...Array(n).keys()]).slice(0,reveal);
+  S.cur = { word, def, tr, shown:new Set(idx), hinted:new Set() };
+  S.hints=0; S.time=d.time; S.left=d.time; S.hintCost=d.hintCost;
+  $("defText").textContent = def;
+  $("lenInfo").textContent = `${n} hərfli söz`;
+  $("guess").value=""; $("feedback").textContent=""; $("hintBtn").disabled=false;
+  $("hintBtn").textContent = `💡 İpucu (−${d.hintCost})`;
+  drawTiles(); setTimer(); tutu("tPlay","think",52); panel("play"); $("guess").focus();
+  clearInterval(S.timer);
+  S.timer = setInterval(()=>{ S.left--; setTimer(); if(S.left<=10 && S.left>0) sfx.tick(); if(S.left<=0) finish(false,"time"); },1000);
+}
+function drawTiles(target="tiles", mode){
+  const {word,shown,hinted}=S.cur;
+  $(target).innerHTML = [...word].map((ch,i)=>{
+    if(mode) return `<div class="tile ${mode}" style="animation-delay:${i*40}ms">${ch}</div>`;
+    const vis = shown.has(i)||hinted.has(i);
+    return `<div class="tile ${vis?(hinted.has(i)?'hint':'on'):''}">${vis?ch:''}</div>`;
+  }).join("");
+}
+function setTimer(){
+  $("tnum").textContent = Math.max(0,S.left);
+  const r=$("ring"); r.style.strokeDasharray=C; r.style.strokeDashoffset = C*(1-Math.max(0,S.left)/S.time);
+  $("timer").classList.toggle("low", S.left<=10);
+}
+function points(){ return Math.max(5, 10 + Math.round(90*S.left/S.time) - S.hints*S.hintCost); }
+function norm(s){ return s.toLowerCase().trim().replace(/\s+/g,""); }
+function submitGuess(){
+  const g = norm($("guess").value); if(!g) return;
+  const w = S.cur.word;
+  if(g===w || (w==="neighbor" && g==="neighbour")) finish(true);
+  else{
+    sfx.bad(); tutuMood("tPlay","oops"); const inp=$("guess"); inp.classList.remove("shake"); void inp.offsetWidth; inp.classList.add("shake");
+    $("feedback").textContent = g.length!==w.length ? `Söz ${w.length} hərflidir.` : "Səhvdir, yenidən yoxla.";
+    inp.select();
+  }
+}
+function useHint(){
+  const {word,shown,hinted}=S.cur;
+  const hidden=[...word].map((_,i)=>i).filter(i=>!shown.has(i)&&!hinted.has(i));
+  if(hidden.length<=1){ $("hintBtn").disabled=true; return; }
+  hinted.add(hidden[Math.floor(Math.random()*hidden.length)]); S.hints++;
+  if(hidden.length-1<=1) $("hintBtn").disabled=true;
+  drawTiles(); $("guess").focus();
+}
+function giveUp(){ finish(false,"skip"); }
+function finish(win, why){
+  clearInterval(S.timer);
+  const p=player(), pts = win ? points() : 0, used = TIME-S.left;
+  S.scores[p]+=pts; S.log.push({p, word:S.cur.word, pts});
+  win ? sfx.ok() : sfx.end();
+  tutu("tResult", win?"happy":"sad", 104);
+  $("rSay").textContent = win ? pick(SAY_WIN) : pick(SAY_LOSE);
+  $("rBadge").className = "badge "+(win?"ok":"no");
+  $("rBadge").textContent = win ? `Tapdın! · ${used} san.` : (why==="time"?"Vaxt bitdi":"Keçdin");
+  drawTiles("rTiles", win?"win":"lose");
+  $("rTr").innerHTML = `🇦🇿 Tərcümə: <b>${S.cur.tr}</b>`;
+  $("rPts").textContent = "+"+pts;
+  $("rPts").className = "pts "+(p?"c2":"c1");
+  $("rSub").textContent = win && S.hints ? `${S.hints} ipucu istifadə olundu (−${S.hints*HINT_COST})` : (win?"Əla sürət!":"Bu söz üçün xal yoxdur.");
+  S.played++;
+  $("nextBtn").textContent = S.played>=TOTAL ? "Raundun nəticəsi →" : "Davam et";
+  renderBoard(); panel("result");
+  setTimeout(()=>$("nextBtn").focus(),50);
+}
+function nextTurn(){
+  if(S.played>=TOTAL) return endRound();
+  S.turn++; prepTurn();
+}
+function setName(p, el){
+  S.names[p] = el.value.trim() || ("Oyunçu "+(p+1));
+  if(!$("ready").classList.contains("hidden") && player()===p) $("readyName").textContent = S.names[p];
+}
+const TDN = t => t==="truth"?"Doğruluq":"Cəsarət";
+function allowedTD(p){
+  const h=S.tdHist[p];
+  if(h.length===0) return {truth:true, dare:true, note:""};
+  if(h.length===1){ const o=h[0]==="truth"?"dare":"truth";
+    return {truth:o==="truth", dare:o==="dare", note:`${S.names[p]} əvvəlki cəzada „${TDN(h[0])}“ seçib, bu dəfə fərqlisini seçməlidir.`, lock:"Keçən dəfə seçmisən"}; }
+  return {truth:h[0]==="truth", dare:h[0]==="dare", note:`${S.names[p]} hər 3 raundu uduzdu, yalnız ilk seçdiyi „${TDN(h[0])}“ cəzasını ala bilər.`, lock:"Yalnız ilk seçimin"};
+}
+function setupTD(){
+  const al = allowedTD(S.loser);
+  [["tdTruth","truth"],["tdDare","dare"]].forEach(([id,t])=>{
+    $(id).disabled = !al[t];
+    const old=$(id).querySelector(".lock"); if(old) old.remove();
+    if(!al[t]) $(id).insertAdjacentHTML("beforeend",`<div class="lock">🔒 ${al.lock}</div>`);
+  });
+  $("tdNote").classList.toggle("hidden", !al.note);
+  $("tdNote").textContent = al.note;
+  S.tdPicked=false; $("nextRoundBtn").disabled = true;
+}
+function endRound(){
+  const [a,b]=S.scores;
+  $("reTitle").textContent = `Raund ${S.round} bitdi`;
+  $("reScore").textContent = `${S.names[0]} ${a} — ${b} ${S.names[1]}`;
+  $("reSummary").innerHTML = S.log.map(l=>`<div><span><span class="${l.p?'c2':'c1'}">●</span> ${S.names[l.p]} · <b style="text-transform:capitalize">${l.word}</b></span><span>${l.pts}</span></div>`).join("");
+  S.totals[0]+=a; S.totals[1]+=b;
+  $("taskBox").classList.add("hidden"); $("tdChoice").classList.remove("hidden"); $("matchBox").classList.add("hidden");
+  if(a===b){
+    $("reWinner").textContent="Bərabərlik!"; $("reWinner").className="turnbig";
+    S.loser = Math.random()<.5?0:1;
+    $("tdHead").innerHTML = `Püşk atıldı: <span class="${S.loser?'c2':'c1'}">${S.names[S.loser]}</span> seçir`;
+  } else {
+    const w = a>b?0:1; S.loser = 1-w; S.roundWins[w]++;
+    $("reWinner").textContent = `🏆 ${S.names[w]} qalib!`; $("reWinner").className="turnbig "+(w?"c2":"c1");
+    $("tdHead").innerHTML = `<span class="${S.loser?'c2':'c1'}">${S.names[S.loser]}</span>, cəzanı seç:`;
+  }
+  setupTD();
+  const last = S.round>=ROUNDS;
+  $("nextRoundBtn").textContent = last ? "Oyunun nəticəsi →" : "Növbəti raund →";
+  tutu("tRound","happy",104);
+  show("roundEnd"); sfx.ok();
+}
+let tdType;
+function pickTD(t){
+  if(S.tdPicked || !allowedTD(S.loser)[t]) return;
+  S.tdPicked=true; S.tdHist[S.loser].push(t);
+  const list = t==="truth"?TRUTHS:DARES;
+  $("taskLabel").textContent = TDN(t);
+  $("taskText").textContent = list[Math.floor(Math.random()*list.length)];
+  $("tdNote").classList.add("hidden");
+  $("tdChoice").classList.add("hidden"); $("taskBox").classList.remove("hidden");
+  $("nextRoundBtn").disabled = false;
+}
+function nextRound(){
+  if(!S.tdPicked) return;
+  if(S.round>=ROUNDS) return showMatch();
+  S.round++; newRound(); show("game");
+}
+function showMatch(){
+  const [w0,w1]=S.roundWins, [t0,t1]=S.totals;
+  let w = w0!==w1 ? (w0>w1?0:1) : (t0!==t1 ? (t0>t1?0:1) : -1);
+  $("mWinner").textContent = w<0 ? "Heç-heçə!" : `🏆 ${S.names[w]} oyunu qazandı!`;
+  $("mWinner").className = "turnbig " + (w<0?"":(w?"c2":"c1"));
+  $("mScore").textContent = `Raundlar: ${S.names[0]} ${w0} — ${w1} ${S.names[1]} · Ümumi xal: ${t0} — ${t1}` + (w0===w1 && w>=0 ? " (ümumi xalla)" : "");
+  tutu("tMatch","happy",88);
+  $("matchBox").classList.remove("hidden");
+  $("nextRoundBtn").classList.add("hidden");
+  $("matchBox").scrollIntoView({behavior:"smooth", block:"center"});
+}
+function newGame(){
+  clearInterval(S.timer);
+  Object.assign(S, {round:1, roundWins:[0,0], scores:[0,0], turn:0, used:new Set(), log:[], tdHist:[[],[]], totals:[0,0], tdPicked:false});
+  $("n1").value = S.names[0]; $("n2").value = S.names[1];
+  $("nextRoundBtn").classList.remove("hidden"); $("matchBox").classList.add("hidden");
+  $("roundPill").textContent = "Raund 1/"+ROUNDS;
+  show("setup"); window.scrollTo(0,0);
+}
+setDifficulty("normal");
+$("guess").addEventListener("keydown", e=>{ if(e.key==="Enter") submitGuess(); });
+document.addEventListener("keydown", e=>{
+  if(e.key!=="Enter" || document.activeElement===$("guess")) return;
+  if(!$("ready").classList.contains("hidden") && !$("game").classList.contains("hidden")) { e.preventDefault(); beginTurn(); }
+});
+</script>
+</body>
+</html>
