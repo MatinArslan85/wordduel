@@ -188,3 +188,1586 @@ stomach	body	noun	A2	stomach	mədə/qarın	mide	желудок	estómago	Magen	e
 forehead	body	noun	B1	forehead	alın	alın	лоб	frente	Stirn	front		The part of your face above your eyes.	He wiped his forehead.
 anxious	feelings	adj	B2	anxious	həyəcanlı/narahat	endişeli	тревожный	ansioso	ängstlich	anxieux		Feeling worried and nervous about something.	I felt anxious before the exam.
 jealous	feelings	adj	B1	jealous	qısqanc	kıskanç	ревнивый	celoso	eifersüchtig	jaloux		Unhappy because someone has something that you want.	She was jealous of her sister.
+go	actions	verb	A1	go	getmək	gitmek	идти	ir	gehen	aller			
+come	actions	verb	A1	come	gəlmək	gelmek	приходить	venir	kommen	venir			
+eat	actions	verb	A1	eat	yemək	yemek	есть	comer	essen	manger			
+drink	actions	verb	A1	drink	içmək	içmek	пить	beber	trinken	boire			
+sleep	actions	verb	A1	sleep	yatmaq	uyumak	спать	dormir	schlafen	dormir			
+walk	actions	verb	A1	walk	yerimək	yürümek	ходить	caminar	laufen	marcher			
+run	actions	verb	A1	run	qaçmaq	koşmak	бегать	correr	rennen	courir			
+sit	actions	verb	A1	sit	oturmaq	oturmak	сидеть	sentarse	sitzen	s'asseoir			
+stand	actions	verb	A1	stand	ayaq üstə durmaq	ayakta durmak	стоять	estar de pie	stehen	se tenir			
+read	actions	verb	A1	read	oxumaq	okumak	читать	leer	lesen	lire			
+write	actions	verb	A1	write	yazmaq	yazmak	писать	escribir	schreiben	écrire			
+speak	actions	verb	A1	speak	danışmaq	konuşmak	говорить	hablar	sprechen	parler			
+listen	actions	verb	A1	listen	dinləmək	dinlemek	слушать	escuchar	zuhören	écouter			
+look	actions	verb	A1	look	baxmaq	bakmak	смотреть	mirar	schauen	regarder			
+see	actions	verb	A1	see	görmək	görmek	видеть	ver	sehen	voir			
+hear	actions	verb	A1	hear	eşitmək	duymak	слышать	oír	hören	entendre			
+play	actions	verb	A1	play	oynamaq	oynamak	играть	jugar	spielen	jouer			
+work	actions	verb	A1	work	işləmək	çalışmak	работать	trabajar	arbeiten	travailler			
+live	actions	verb	A1	live	yaşamaq	yaşamak	жить	vivir	leben	vivre			
+love	actions	verb	A1	love	sevmək	sevmek	любить	amar	lieben	aimer			
+like	actions	verb	A1	like	bəyənmək	beğenmek	нравиться	gustar	mögen	apprécier			
+want	actions	verb	A1	want	istəmək	istemek	хотеть	querer	wollen	vouloir			
+need	actions	verb	A1	need	ehtiyacı olmaq	ihtiyacı olmak	нуждаться	necesitar	brauchen	avoir besoin			
+have	actions	verb	A1	have	malik olmaq	sahip olmak	иметь	tener	haben	avoir			
+give	actions	verb	A1	give	vermək	vermek	давать	dar	geben	donner			
+take	actions	verb	A1	take	almaq	almak	брать	tomar	nehmen	prendre			
+buy	actions	verb	A1	buy	satın almaq	satın almak	покупать	comprar	kaufen	acheter			
+sell	actions	verb	A1	sell	satmaq	satmak	продавать	vender	verkaufen	vendre			
+open	actions	verb	A1	open	açmaq	açmak	открывать	abrir	öffnen	ouvrir			
+close	actions	verb	A1	close	bağlamaq	kapatmak	закрывать	cerrar	schließen	fermer			
+start	actions	verb	A1	start	başlamaq	başlamak	начинать	empezar	anfangen	commencer			
+stop	actions	verb	A1	stop	dayanmaq	durmak	останавливаться	parar	aufhören	arrêter			
+wait	actions	verb	A1	wait	gözləmək	beklemek	ждать	esperar	warten	attendre			
+ask	actions	verb	A1	ask	soruşmaq	sormak	спрашивать	preguntar	fragen	demander			
+answer	actions	verb	A1	answer	cavab vermək	cevap vermek	отвечать	responder	antworten	répondre			
+help	actions	verb	A1	help	kömək etmək	yardım etmek	помогать	ayudar	helfen	aider			
+learn	actions	verb	A1	learn	öyrənmək	öğrenmek	учить	aprender	lernen	apprendre			
+teach	actions	verb	A1	teach	öyrətmək	öğretmek	преподавать	enseñar	unterrichten	enseigner			
+know	actions	verb	A1	know	bilmək	bilmek	знать	saber	kennen/wissen	savoir			
+think	actions	verb	A1	think	düşünmək	düşünmek	думать	pensar	denken	penser			
+understand	actions	verb	A1	understand	anlamaq	anlamak	понимать	entender	verstehen	comprendre			
+remember	actions	verb	A1	remember	xatırlamaq	hatırlamak	помнить	recordar	erinnern	se souvenir			
+forget	actions	verb	A1	forget	unutmaq	unutmak	забывать	olvidar	vergessen	oublier			
+find	actions	verb	A1	find	tapmaq	bulmak	находить	encontrar	finden	trouver			
+lose	actions	verb	A1	lose	itirmək	kaybetmek	терять	perder	verlieren	perdre			
+win	actions	verb	A1	win	qazanmaq	kazanmak	выигрывать	ganar	gewinnen	gagner			
+make	actions	verb	A1	make	düzəltmək	yapmak	делать	hacer	machen	faire			
+cook	actions	verb	A1	cook	bişirmək	pişirmek	готовить	cocinar	kochen	cuisiner			
+wash	actions	verb	A1	wash	yumaq	yıkamak	мыть	lavar	waschen	laver			
+clean	actions	verb	A1	clean	təmizləmək	temizlemek	убирать	limpiar	putzen	nettoyer			
+wear	actions	verb	A1	wear	geyinmək	giymek	носить	llevar puesto	anhaben	porter			
+call	actions	verb	A1	call	zəng etmək	aramak	звонить	llamar	anrufen	appeler			
+send	actions	verb	A1	send	göndərmək	göndermek	отправлять	enviar	senden	envoyer			
+bring	actions	verb	A1	bring	gətirmək	getirmek	приносить	traer	bringen	apporter			
+carry	actions	verb	A1	carry	daşımaq	taşımak	нести	cargar	tragen	transporter			
+put	actions	verb	A1	put	qoymaq	koymak	класть	poner	legen	mettre			
+push	actions	verb	A1	push	itələmək	itmek	толкать	empujar	schieben	pousser			
+pull	actions	verb	A1	pull	çəkmək	çekmek	тянуть	jalar	ziehen	tirer			
+cut	actions	verb	A1	cut	kəsmək	kesmek	резать	cortar	schneiden	couper			
+break	actions	verb	A1	break	sındırmaq	kırmak	ломать	romper	brechen	casser			
+fall	actions	verb	A1	fall	yıxılmaq	düşmek	падать	caer	fallen	tomber			
+jump	actions	verb	A1	jump	tullanmaq	zıplamak	прыгать	saltar	springen	sauter			
+swim	actions	verb	A1	swim	üzmək	yüzmek	плавать	nadar	schwimmen	nager			
+fly	actions	verb	A1	fly	uçmaq	uçmak	летать	volar	fliegen	voler			
+dance	actions	verb	A1	dance	rəqs etmək	dans etmek	танцевать	bailar	tanzen	danser			
+sing	actions	verb	A1	sing	mahnı oxumaq	şarkı söylemek	петь	cantar	singen	chanter			
+laugh	actions	verb	A1	laugh	gülmək	gülmek	смеяться	reír	lachen	rire			
+cry	actions	verb	A1	cry	ağlamaq	ağlamak	плакать	llorar	weinen	pleurer			
+wakeup	actions	verb	A1	wake up	oyanmaq	uyanmak	просыпаться	despertarse	aufwachen	se réveiller			
+rest	actions	verb	A1	rest	dincəlmək	dinlenmek	отдыхать	descansar	ausruhen	se reposer			
+hurry	actions	verb	A1	hurry	tələsmək	acele etmek	торопиться	apresurarse	sich beeilen	se dépêcher			
+meet	actions	verb	A1	meet	görüşmək	buluşmak	встречать	reunirse	treffen	rencontrer			
+visit	actions	verb	A1	visit	ziyarət etmək	ziyaret etmek	посещать	visitar	besuchen	visiter			
+leave	actions	verb	A1	leave	tərk etmək	ayrılmak	уходить	salir	verlassen	quitter			
+arrive	actions	verb	A1	arrive	çatmaq	varmak	прибывать	llegar	ankommen	arriver			
+return	actions	verb	A1	return	qayıtmaq	geri dönmek	возвращаться	volver	zurückkehren	revenir			
+enter	actions	verb	A1	enter	girmək	girmek	входить	entrar	eintreten	entrer			
+climb	actions	verb	A1	climb	dırmaşmaq	tırmanmak	лезть	escalar	klettern	grimper			
+turn	actions	verb	A1	turn	dönmək	dönmek	поворачивать	girar	drehen	tourner			
+choose	actions	verb	A1	choose	seçmək	seçmek	выбирать	elegir	wählen	choisir			
+draw	actions	verb	A1	draw	şəkil çəkmək	çizmek	рисовать	dibujar	zeichnen	dessiner			
+paint	actions	verb	A1	paint	boyamaq	boyamak	красить	pintar	malen	peindre			
+count	actions	verb	A1	count	saymaq	saymak	считать	contar	zählen	compter			
+pay	actions	verb	A1	pay	ödəmək	ödemek	платить	pagar	bezahlen	payer			
+save	actions	verb	A1	save	qənaət etmək	biriktirmek	копить	ahorrar	sparen	économiser			
+spend	actions	verb	A1	spend	xərcləmək	harcamak	тратить	gastar	ausgeben	dépenser			
+borrow	actions	verb	A1	borrow	borc almaq	ödünç almak	занимать	pedir prestado	ausleihen	emprunter			
+lend	actions	verb	A1	lend	borc vermək	ödünç vermek	одалживать	prestar	leihen	prêter			
+share	actions	verb	A1	share	bölüşmək	paylaşmak	делиться	compartir	teilen	partager			
+use	actions	verb	A1	use	istifadə etmək	kullanmak	использовать	usar	benutzen	utiliser			
+try	actions	verb	A1	try	cəhd etmək	denemek	пытаться	intentar	versuchen	essayer			
+agree	actions	verb	A2	agree	razılaşmaq	aynı fikirde olmak	соглашаться	estar de acuerdo	zustimmen	être d'accord			
+disagree	actions	verb	A2	disagree	razı olmamaq	katılmamak	не соглашаться	discrepar	widersprechen	désapprouver			
+allow	actions	verb	A2	allow	icazə vermək	izin vermek	разрешать	permitir	erlauben	permettre			
+forbid	actions	verb	A2	forbid	qadağan etmək	yasaklamak	запрещать	prohibir	verbieten	interdire			
+bake	actions	verb	A2	bake	çörək bişirmək	fırında pişirmek	печь	hornear	backen	cuire			
+boil	actions	verb	A2	boil	qaynatmaq	kaynatmak	кипятить	hervir	kochen lassen	bouillir			
+fry	actions	verb	A2	fry	qızartmaq	kızartmak	жарить	freír	braten	frire			
+pour	actions	verb	A2	pour	tökmək	dökmek	наливать	verter	gießen	verser			
+mix	actions	verb	A2	mix	qarışdırmaq	karıştırmak	смешивать	mezclar	mischen	mélanger			
+taste	actions	verb	A2	taste	dadmaq	tatmak	пробовать	probar	probieren	goûter			
+smell	actions	verb	A2	smell	iyləmək	koklamak	нюхать	oler	riechen	sentir			
+touch	actions	verb	A2	touch	toxunmaq	dokunmak	трогать	tocar	berühren	toucher			
+hold	actions	verb	A2	hold	tutmaq	tutmak	держать	sostener	halten	tenir			
+throw	actions	verb	A2	throw	atmaq	atmak	бросать	lanzar	werfen	jeter			
+catch	actions	verb	A2	catch	qapmaq	yakalamak	ловить	atrapar	fangen	attraper			
+hit	actions	verb	A2	hit	vurmaq	vurmak	ударять	golpear	schlagen	frapper			
+shake	actions	verb	A2	shake	silkələmək	sallamak	трясти	sacudir	schütteln	secouer			
+bend	actions	verb	A2	bend	əymək	bükmek	гнуть	doblar	biegen	plier			
+lift	actions	verb	A2	lift	qaldırmaq	kaldırmak	поднимать	levantar	heben	soulever			
+drop	actions	verb	A2	drop	salmaq	düşürmek	ронять	dejar caer	fallen lassen	laisser tomber			
+hide	actions	verb	A2	hide	gizlətmək	saklamak	прятать	esconder	verstecken	cacher			
+show	actions	verb	A2	show	göstərmək	göstermek	показывать	mostrar	zeigen	montrer			
+explain	actions	verb	A2	explain	izah etmək	açıklamak	объяснять	explicar	erklären	expliquer			
+describe	actions	verb	A2	describe	təsvir etmək	tanımlamak	описывать	describir	beschreiben	décrire			
+tell	actions	verb	A2	tell	söyləmək	söylemek	рассказывать	relatar	erzählen	raconter			
+say	actions	verb	A2	say	demək	demek	сказать	decir	sagen	dire			
+shout	actions	verb	A2	shout	qışqırmaq	bağırmak	кричать	gritar	schreien	crier			
+discuss	actions	verb	A2	discuss	müzakirə etmək	tartışmak	обсуждать	discutir	diskutieren	discuter			
+argue	actions	verb	A2	argue	mübahisə etmək	kavga etmek	спорить	pelear	streiten	se disputer			
+promise	actions	verb	A2	promise	söz vermək	söz vermek	обещать	prometer	versprechen	promettre			
+warn	actions	verb	A2	warn	xəbərdar etmək	uyarmak	предупреждать	advertir	warnen	avertir			
+suggest	actions	verb	A2	suggest	təklif etmək	önermek	предлагать	sugerir	vorschlagen	suggérer			
+accept	actions	verb	A2	accept	qəbul etmək	kabul etmek	принимать	aceptar	annehmen	accepter			
+refuse	actions	verb	A2	refuse	rədd etmək	reddetmek	отказывать	rechazar	ablehnen	refuser			
+join	actions	verb	A2	join	qoşulmaq	katılmak	присоединяться	unirse	beitreten	rejoindre			
+follow	actions	verb	A2	follow	izləmək	takip etmek	следовать	seguir	folgen	suivre			
+lead	actions	verb	A2	lead	rəhbərlik etmək	yönetmek	вести	dirigir	führen	diriger			
+guide	actions	verb	A2	guide	yol göstərmək	rehberlik etmek	направлять	guiar	leiten	guider			
+protect	actions	verb	A2	protect	qorumaq	korumak	защищать	proteger	schützen	protéger			
+rescue	actions	verb	A2	rescue	xilas etmək	kurtarmak	спасать	rescatar	retten	sauver			
+hurt	actions	verb	A2	hurt	incitmək	incitmek	ранить	herir	verletzen	blesser			
+heal	actions	verb	A2	heal	sağaltmaq	iyileştirmek	лечить	curar	heilen	guérir			
+cure	actions	verb	A2	cure	müalicə etmək	tedavi etmek	излечивать	sanar	kurieren	soigner			
+breathe	actions	verb	A2	breathe	nəfəs almaq	nefes almak	дышать	respirar	atmen	respirer			
+cough	actions	verb	A2	cough	öskürmək	öksürmek	кашлять	toser	husten	tousser			
+sneeze	actions	verb	A2	sneeze	asqırmaq	hapşırmak	чихать	estornudar	niesen	éternuer			
+bleed	actions	verb	A2	bleed	qanamaq	kanamak	кровоточить	sangrar	bluten	saigner			
+sweat	actions	verb	A2	sweat	tərləmək	terlemek	потеть	sudar	schwitzen	transpirer			
+yawn	actions	verb	A2	yawn	əsnəmək	esnemek	зевать	bostezar	gähnen	bâiller			
+hope	actions	verb	A2	hope	ümid etmək	ummak	надеяться	tener esperanza	hoffen	espérer			
+wish	actions	verb	A2	wish	arzulamaq	dilemek	желать	desear	wünschen	souhaiter			
+believe	actions	verb	A2	believe	inanmaq	inanmak	верить	creer	glauben	croire			
+doubt	actions	verb	A2	doubt	şübhə etmək	şüphe etmek	сомневаться	dudar	zweifeln	douter			
+guess	actions	verb	A2	guess	təxmin etmək	tahmin etmek	угадывать	adivinar	raten	deviner			
+imagine	actions	verb	A2	imagine	təsəvvür etmək	hayal etmek	представлять	imaginar	sich vorstellen	imaginer			
+decide	actions	verb	A2	decide	qərar vermək	karar vermek	решать	decidir	entscheiden	décider			
+plan	actions	verb	A2	plan	planlaşdırmaq	planlamak	планировать	planear	planen	planifier			
+prepare	actions	verb	A2	prepare	hazırlamaq	hazırlamak	подготовить	preparar	vorbereiten	préparer			
+practice	actions	verb	A2	practice	məşq etmək	pratik yapmak	практиковаться	practicar	üben	pratiquer			
+repeat	actions	verb	A2	repeat	təkrarlamaq	tekrarlamak	повторять	repetir	wiederholen	répéter			
+review	actions	verb	A2	review	təkrar etmək	gözden geçirmek	пересматривать	repasar	durchgehen	réviser			
+check	actions	verb	A2	check	yoxlamaq	kontrol etmek	проверять	comprobar	prüfen	vérifier			
+correct	actions	verb	A2	correct	təshih etmək	düzeltmek	исправлять	corregir	korrigieren	corriger			
+improve	actions	verb	A2	improve	yaxşılaşdırmaq	geliştirmek	улучшать	mejorar	verbessern	améliorer			
+grow	actions	verb	A2	grow	böyümək	büyümek	расти	crecer	wachsen	grandir			
+change	actions	verb	A2	change	dəyişmək	değişmek	менять	cambiar	ändern	changer			
+become	actions	verb	A2	become	olmaq	olmak	становиться	volverse	werden	devenir			
+happen	actions	verb	A2	happen	baş vermək	meydana gelmek	случаться	ocurrir	geschehen	se passer			
+continue	actions	verb	A2	continue	davam etmək	devam etmek	продолжать	continuar	fortsetzen	continuer			
+finish	actions	verb	A2	finish	bitirmək	bitirmek	заканчивать	terminar	beenden	finir			
+end	actions	verb	A2	end	sona çatmaq	sona ermek	кончаться	acabar	enden	se terminer			
+stay	actions	verb	A2	stay	qalmaq	kalmak	оставаться	quedarse	bleiben	rester			
+move	actions	verb	A2	move	köçmək	taşınmak	переезжать	mudarse	umziehen	déménager			
+drive	actions	verb	A2	drive	sürmək	araba sürmek	водить	conducir	fahren	conduire			
+ride	actions	verb	A2	ride	minmək	binmek	ехать верхом	montar	reiten	monter			
+park	actions	verb	A2	park	park etmək	park etmek	парковать	aparcar	parken	garer			
+fix	actions	verb	A2	fix	təmir etmək	tamir etmek	чинить	arreglar	reparieren	réparer			
+build	actions	verb	A2	build	tikmək	inşa etmek	строить	construir	bauen	construire			
+create	actions	verb	A2	create	yaratmaq	yaratmak	создавать	crear	erschaffen	créer			
+destroy	actions	verb	A2	destroy	məhv etmək	yok etmek	разрушать	destruir	zerstören	détruire			
+cover	actions	verb	A2	cover	örtmək	örtmek	накрывать	cubrir	bedecken	couvrir			
+fill	actions	verb	A2	fill	doldurmaq	doldurmak	наполнять	llenar	füllen	remplir			
+empty	actions	verb	A2	empty	boşaltmaq	boşaltmak	опустошать	vaciar	leeren	vider			
+connect	actions	verb	A2	connect	birləşdirmək	bağlamak	соединять	conectar	verbinden	connecter			
+separate	actions	verb	A2	separate	ayırmaq	ayırmak	разделять	separar	trennen	séparer			
+adapt	actions	verb	B1	adapt	uyğunlaşmaq	uyum sağlamak	адаптироваться	adaptarse	anpassen	s'adapter			
+admire	actions	verb	B1	admire	heyran olmaq	hayran olmak	восхищаться	admirar	bewundern	admirer			
+admit	actions	verb	B1	admit	etiraf etmək	itiraf etmek	признавать	admitir	zugeben	avouer			
+advise	actions	verb	B1	advise	məsləhət görmək	tavsiye etmek	советовать	aconsejar	raten (empfehlen)	conseiller			
+afford	actions	verb	B1	afford	imkanı olmaq	gücü yetmek	позволить себе	permitirse	sich leisten	se permettre			
+announce	actions	verb	B1	announce	elan etmək	duyurmak	объявлять	anunciar	ankündigen	annoncer			
+appear	actions	verb	B1	appear	görünmək	görünmek	появляться	aparecer	erscheinen	apparaître			
+apply	actions	verb	B1	apply	müraciət etmək	başvurmak	подавать заявку	solicitar	sich bewerben	postuler			
+arrange	actions	verb	B1	arrange	təşkil etmək	düzenlemek	устраивать	organizar	arrangieren	organiser			
+attach	actions	verb	B1	attach	bərkitmək	eklemek	прикреплять	adjuntar	anhängen	attacher			
+attack	actions	verb	B1	attack	hücum etmək	saldırmak	нападать	atacar	angreifen	attaquer			
+attend	actions	verb	B1	attend	iştirak etmək	katılmak (devam)	посещать (занятия)	asistir	teilnehmen	assister			
+avoid	actions	verb	B1	avoid	çəkinmək	kaçınmak	избегать	evitar	vermeiden	éviter			
+behave	actions	verb	B1	behave	özünü aparmaq	davranmak	вести себя	comportarse	sich benehmen	se comporter			
+belong	actions	verb	B1	belong	aid olmaq	ait olmak	принадлежать	pertenecer	gehören	appartenir			
+blame	actions	verb	B1	blame	günahlandırmaq	suçlamak	винить	culpar	beschuldigen	blâmer			
+calculate	actions	verb	B1	calculate	hesablamaq	hesaplamak	вычислять	calcular	berechnen	calculer			
+cancel	actions	verb	B1	cancel	ləğv etmək	iptal etmek	отменять	cancelar	absagen	annuler			
+celebrate	actions	verb	B1	celebrate	qeyd etmək	kutlamak	праздновать	celebrar	feiern	célébrer			
+chase	actions	verb	B1	chase	qovmaq	kovalamak	гнаться	perseguir	jagen	poursuivre			
+cheat	actions	verb	B1	cheat	aldatmaq	hile yapmak	обманывать (в игре)	hacer trampa	schummeln	tricher			
+complain	actions	verb	B1	complain	şikayət etmək	şikayet etmek	жаловаться	quejarse	sich beschweren	se plaindre			
+compare	actions	verb	B1	compare	müqayisə etmək	karşılaştırmak	сравнивать	comparar	vergleichen	comparer			
+compete	actions	verb	B1	compete	rəqabət aparmaq	rekabet etmek	соревноваться	competir	konkurrieren	rivaliser			
+complete	actions	verb	B1	complete	tamamlamaq	tamamlamak	завершать	completar	vervollständigen	compléter			
+confirm	actions	verb	B1	confirm	təsdiq etmək	onaylamak	подтверждать	confirmar	bestätigen	confirmer			
+consider	actions	verb	B1	consider	nəzərə almaq	dikkate almak	рассматривать	considerar	erwägen	considérer			
+copy	actions	verb	B1	copy	kopyalamaq	kopyalamak	копировать	copiar	kopieren	copier			
+deliver	actions	verb	B1	deliver	çatdırmaq	teslim etmek	доставлять	entregar	liefern	livrer			
+demand	actions	verb	B1	demand	tələb etmək	talep etmek	требовать	exigir	fordern	exiger			
+depend	actions	verb	B1	depend	asılı olmaq	bağlı olmak	зависеть	depender	abhängen	dépendre			
+deserve	actions	verb	B1	deserve	layiq olmaq	hak etmek	заслуживать	merecer	verdienen	mériter			
+design	actions	verb	B1	design	layihələndirmək	tasarlamak	проектировать	diseñar	entwerfen	concevoir			
+disappear	actions	verb	B1	disappear	yoxa çıxmaq	kaybolmak	исчезать	desaparecer	verschwinden	disparaître			
+discover	actions	verb	B1	discover	kəşf etmək	keşfetmek	открывать (для себя)	descubrir	entdecken	découvrir			
+divide	actions	verb	B1	divide	bölmək	bölmek	делить	dividir	teilen (dividieren)	diviser			
+double	actions	verb	B1	double	ikiqat artırmaq	ikiye katlamak	удваивать	duplicar	verdoppeln	doubler			
+download	actions	verb	B1	download	yükləmək	indirmek	скачивать	descargar	herunterladen	télécharger			
+earn	actions	verb	B1	earn	qazanmaq (pul)	kazanmak (para)	зарабатывать	ganar (dinero)	verdienen (Geld)	gagner (de l'argent)			
+employ	actions	verb	B1	employ	işə götürmək	işe almak	нанимать	emplear	einstellen	embaucher			
+encourage	actions	verb	B1	encourage	ruhlandırmaq	cesaretlendirmek	поощрять	animar	ermutigen	encourager			
+enjoy	actions	verb	B1	enjoy	zövq almaq	keyif almak	наслаждаться	disfrutar	genießen	profiter			
+escape	actions	verb	B1	escape	qaçmaq (xilas)	kaçmak (kurtulmak)	убегать	escapar	entkommen	s'échapper			
+examine	actions	verb	B1	examine	yoxlamaq (müayinə)	incelemek	осматривать	examinar	untersuchen	examiner			
+exist	actions	verb	B1	exist	mövcud olmaq	var olmak	существовать	existir	existieren	exister			
+expect	actions	verb	B1	expect	gözləmək (ümid)	beklemek (ummak)	ожидать	esperar (suponer)	erwarten	s'attendre à			
+experience	actions	verb	B1	experience	yaşamaq (təcrübə)	deneyimlemek	испытывать	experimentar	erleben	éprouver			
+explore	actions	verb	B1	explore	araşdırmaq	keşfetmek (gezip)	исследовать	explorar	erkunden	explorer			
+express	actions	verb	B1	express	ifadə etmək	ifade etmek	выражать	expresar	ausdrücken	exprimer			
+fail	actions	verb	B1	fail	uğursuz olmaq	başarısız olmak	терпеть неудачу	fracasar	scheitern	échouer			
+fear	actions	verb	B1	fear	qorxmaq	korkmak	бояться	temer	fürchten	craindre			
+feed	actions	verb	B1	feed	yedizdirmək	beslemek	кормить	alimentar	füttern	nourrir			
+fight	actions	verb	B1	fight	vuruşmaq	dövüşmek	драться	luchar	kämpfen	se battre			
+focus	actions	verb	B1	focus	diqqət yetirmək	yoğunlaşmak	фокусироваться	enfocar	fokussieren	se focaliser			
+forgive	actions	verb	B1	forgive	bağışlamaq	affetmek	прощать	perdonar	vergeben	pardonner			
+gain	actions	verb	B1	gain	qazanmaq (artırmaq)	elde etmek	получать	obtener	gewinnen (erlangen)	obtenir			
+gather	actions	verb	B1	gather	toplamaq	toplamak	собирать	reunir	sammeln	rassembler			
+greet	actions	verb	B1	greet	salamlamaq	selamlamak	приветствовать	saludar	begrüßen	saluer			
+handle	actions	verb	B1	handle	öhdəsindən gəlmək	idare etmek	справляться	manejar	handhaben	gérer			
+hate	actions	verb	B1	hate	nifrət etmək	nefret etmek	ненавидеть	odiar	hassen	détester			
+hesitate	actions	verb	B1	hesitate	tərəddüd etmək	tereddüt etmek	колебаться	dudar (vacilar)	zögern	hésiter			
+ignore	actions	verb	B1	ignore	nəzərə almamaq	görmezden gelmek	игнорировать	ignorar	ignorieren	ignorer			
+include	actions	verb	B1	include	daxil etmək	dahil etmek	включать	incluir	einschließen	inclure			
+increase	actions	verb	B1	increase	artırmaq	artırmak	увеличивать	aumentar	erhöhen	augmenter			
+inform	actions	verb	B1	inform	məlumat vermək	bilgilendirmek	информировать	informar	informieren	informer			
+insist	actions	verb	B1	insist	israr etmək	ısrar etmek	настаивать	insistir	bestehen auf	insister			
+introduce	actions	verb	B1	introduce	tanış etmək	tanıştırmak	представлять (знакомить)	presentar	vorstellen	présenter			
+invent	actions	verb	B1	invent	ixtira etmək	icat etmek	изобретать	inventar	erfinden	inventer			
+involve	actions	verb	B1	involve	cəlb etmək	dahil etmek (içine)	вовлекать	implicar	beteiligen	impliquer			
+judge	actions	verb	B1	judge	mühakimə etmək	yargılamak	судить	juzgar	urteilen	juger			
+keep	actions	verb	B1	keep	saxlamaq	tutmak (saklamak)	хранить	guardar	behalten	garder			
+lack	actions	verb	B1	lack	çatışmamaq	eksik olmak	не хватать	carecer	fehlen	manquer			
+lie	actions	verb	B1	lie	yalan danışmaq	yalan söylemek	лгать	mentir	lügen	mentir			
+limit	actions	verb	B1	limit	məhdudlaşdırmaq	sınırlamak	ограничивать	limitar	begrenzen	limiter			
+miss	actions	verb	B1	miss	darıxmaq	özlemek	скучать	extrañar	vermissen	manquer (à)			
+notice	actions	verb	B1	notice	fərq etmək	fark etmek	замечать	notar	bemerken	remarquer			
+obey	actions	verb	B1	obey	itaət etmək	itaat etmek	подчиняться	obedecer	gehorchen	obéir			
+observe	actions	verb	B1	observe	müşahidə etmək	gözlemlemek	наблюдать	observar	beobachten	observer			
+obtain	actions	verb	B1	obtain	əldə etmək	elde etmek (edinmek)	получать (добиться)	conseguir	erhalten	obtenir (acquérir)			
+occur	actions	verb	B1	occur	baş vermək (hadisə)	meydana gelmek (olay)	происходить	suceder	vorkommen	survenir			
+operate	actions	verb	B1	operate	idarə etmək (maşın)	çalıştırmak	управлять (машиной)	operar	bedienen	faire fonctionner			
+order	actions	verb	B1	order	sifariş vermək	sipariş vermek	заказывать	pedir	bestellen	commander			
+organize	actions	verb	B1	organize	təşkil etmək (tədbir)	organize etmek	организовывать	organizar (evento)	veranstalten	organiser (événement)			
+own	actions	verb	B1	own	sahib olmaq	sahip olmak (mal)	владеть	poseer	besitzen	posséder			
+perform	actions	verb	B1	perform	ifa etmək	sergilemek	выступать	actuar	auftreten	se produire			
+permit	actions	verb	B1	permit	icazə vermək (rəsmi)	izin vermek (resmi)	разрешать (офиц.)	autorizar	genehmigen	autoriser			
+persuade	actions	verb	B1	persuade	inandırmaq	ikna etmek	убеждать	persuadir	überzeugen	persuader			
+pick	actions	verb	B1	pick	seçib götürmək	toplamak (koparmak)	срывать	recoger	pflücken	cueillir			
+polish	actions	verb	B1	polish	cilalamaq	parlatmak	полировать	pulir	polieren	polir			
+predict	actions	verb	B1	predict	proqnozlaşdırmaq	tahmin etmek (öngörmek)	предсказывать	predecir	vorhersagen	prédire			
+prefer	actions	verb	B1	prefer	üstün tutmaq	tercih etmek	предпочитать	preferir	bevorzugen	préférer			
+press	actions	verb	B1	press	basmaq	basmak	нажимать	presionar	drücken	appuyer			
+prevent	actions	verb	B1	prevent	qarşısını almaq	önlemek	предотвращать	prevenir	verhindern	empêcher			
+produce	actions	verb	B1	produce	istehsal etmək	üretmek	производить	producir	herstellen	produire			
+provide	actions	verb	B1	provide	təmin etmək	sağlamak	обеспечивать	proporcionar	bereitstellen	fournir			
+publish	actions	verb	B1	publish	nəşr etmək	yayımlamak	публиковать	publicar	veröffentlichen	publier			
+punish	actions	verb	B1	punish	cəzalandırmaq	cezalandırmak	наказывать	castigar	bestrafen	punir			
+quit	actions	verb	B1	quit	tərk etmək (işi)	bırakmak	бросать (работу)	dejar (renunciar)	aufgeben (kündigen)	abandonner			
+raise	actions	verb	B1	raise	qaldırmaq (artırmaq)	yükseltmek	повышать	elevar	anheben	élever			
+realize	actions	verb	B1	realize	dərk etmək	fark etmek (anlamak)	осознавать	darse cuenta	erkennen	se rendre compte			
+recognize	actions	verb	B1	recognize	tanımaq	tanımak	узнавать	reconocer	wiedererkennen	reconnaître			
+recommend	actions	verb	B1	recommend	tövsiyə etmək	önermek (tavsiye)	рекомендовать	recomendar	empfehlen	recommander			
+record	actions	verb	B1	record	qeyd etmək (səs)	kaydetmek	записывать	grabar	aufnehmen	enregistrer			
+reduce	actions	verb	B1	reduce	azaltmaq	azaltmak	уменьшать	reducir	reduzieren	réduire			
+reflect	actions	verb	B1	reflect	əks etdirmək	yansıtmak	отражать	reflejar	widerspiegeln	refléter			
+relax	actions	verb	B1	relax	rahatlamaq	rahatlamak	расслабляться	relajarse	entspannen	se détendre			
+rely	actions	verb	B1	rely	etibar etmək	güvenmek	полагаться	confiar	sich verlassen	compter sur			
+rent	actions	verb	B1	rent	icarəyə götürmək	kiralamak	арендовать	alquilar	mieten	louer			
+replace	actions	verb	B1	replace	əvəz etmək	değiştirmek (yerine)	заменять	reemplazar	ersetzen	remplacer			
+reply	actions	verb	B1	reply	cavab yazmaq	yanıtlamak	отвечать (письмом)	contestar	erwidern	répliquer			
+represent	actions	verb	B1	represent	təmsil etmək	temsil etmek	представлять (интересы)	representar	vertreten	représenter			
+require	actions	verb	B1	require	tələb etmək (şərt)	gerektirmek	требовать (условие)	requerir	erfordern	nécessiter			
+respect	actions	verb	B1	respect	hörmət etmək	saygı duymak	уважать	respetar	respektieren	respecter			
+respond	actions	verb	B1	respond	reaksiya vermək	karşılık vermek	реагировать	reaccionar	reagieren	réagir			
+reveal	actions	verb	B1	reveal	aşkar etmək	ortaya çıkarmak	раскрывать	revelar	enthüllen	révéler			
+risk	actions	verb	B1	risk	risk etmək	riske girmek	рисковать	arriesgar	riskieren	risquer			
+roll	actions	verb	B1	roll	yuvarlanmaq	yuvarlanmak	катиться	rodar	rollen	rouler			
+satisfy	actions	verb	B1	satisfy	qane etmək	tatmin etmek	удовлетворять	satisfacer	zufriedenstellen	satisfaire			
+search	actions	verb	B1	search	axtarmaq	aramak (araştırmak)	искать	buscar	suchen	chercher			
+select	actions	verb	B1	select	seçmək (ayırmaq)	seçmek (ayırmak)	отбирать	seleccionar	auswählen	sélectionner			
+serve	actions	verb	B1	serve	xidmət etmək	hizmet etmek	обслуживать	servir	bedienen (Gäste)	servir			
+settle	actions	verb	B1	settle	məskunlaşmaq	yerleşmek	поселяться	establecerse	sich niederlassen	s'installer			
+shine	actions	verb	B1	shine	parıldamaq	parlamak	сиять	brillar	scheinen	briller			
+slip	actions	verb	B1	slip	sürüşmək	kaymak	скользить	resbalar	ausrutschen	glisser			
+spread	actions	verb	B1	spread	yaymaq	yaymak	распространять	extender	verbreiten	répandre			
+stick	actions	verb	B1	stick	yapışdırmaq	yapıştırmak	клеить	pegar	kleben	coller			
+stretch	actions	verb	B1	stretch	uzatmaq	esnemek (germek)	растягивать	estirar	dehnen	étirer			
+struggle	actions	verb	B1	struggle	mübarizə aparmaq	mücadele etmek	бороться	luchar (esforzarse)	ringen	lutter			
+suffer	actions	verb	B1	suffer	əziyyət çəkmək	acı çekmek	страдать	sufrir	leiden	souffrir			
+suppose	actions	verb	B1	suppose	fərz etmək	farz etmek	предполагать	suponer	annehmen (vermuten)	supposer			
+surprise	actions	verb	B1	surprise	təəccübləndirmək	şaşırtmak	удивлять	sorprender	überraschen	surprendre			
+survive	actions	verb	B1	survive	sağ qalmaq	hayatta kalmak	выживать	sobrevivir	überleben	survivre			
+swallow	actions	verb	B1	swallow	udmaq	yutmak	глотать	tragar	schlucken	avaler			
+tear	actions	verb	B1	tear	cırmaq	yırtmak	рвать	rasgar	reißen	déchirer			
+tend	actions	verb	B1	tend	meyilli olmaq	eğilim göstermek	иметь склонность	tender	neigen	avoir tendance			
+threaten	actions	verb	B1	threaten	hədələmək	tehdit etmek	угрожать	amenazar	bedrohen	menacer			
+trade	actions	verb	B1	trade	ticarət etmək	ticaret yapmak	торговать	comerciar	handeln	commercer			
+train	actions	verb	B1	train	məşq etmək (idman)	antrenman yapmak	тренироваться	entrenar	trainieren	s'entraîner			
+translate	actions	verb	B1	translate	tərcümə etmək	çevirmek	переводить	traducir	übersetzen	traduire			
+trust	actions	verb	B1	trust	güvənmək	güvenmek (inanmak)	доверять	confiar (en)	vertrauen	faire confiance			
+unite	actions	verb	B1	unite	birləşmək	birleşmek	объединяться	unir	vereinen	unir (s')			
+update	actions	verb	B1	update	yeniləmək	güncellemek	обновлять	actualizar	aktualisieren	mettre à jour			
+upload	actions	verb	B1	upload	yükləmək (göndərmək)	yüklemek	загружать	subir	hochladen	téléverser			
+value	actions	verb	B1	value	qiymətləndirmək	değer vermek	ценить	valorar	schätzen	apprécier (valeur)			
+wander	actions	verb	B1	wander	gəzmək (məqsədsiz)	dolaşmak	бродить	vagar	umherwandern	errer			
+waste	actions	verb	B1	waste	israf etmək	israf etmek	тратить впустую	desperdiciar	verschwenden	gaspiller			
+wave	actions	verb	B1	wave	əl yelləmək	el sallamak	махать	saludar con la mano	winken	faire signe			
+weigh	actions	verb	B1	weigh	çəkmək (çəki)	tartmak	взвешивать	pesar	wiegen	peser			
+wonder	actions	verb	B1	wonder	maraqlanmaq	merak etmek	интересоваться	preguntarse	sich fragen	se demander			
+worry	actions	verb	B1	worry	narahat olmaq	endişelenmek	волноваться	preocuparse	sich sorgen	s'inquiéter			
+wrap	actions	verb	B1	wrap	bükmək	sarmak	упаковывать	envolver	einpacken	emballer			
+big	describing	adj	A1	big	böyük	büyük	большой	grande	groß	grand			
+small	describing	adj	A1	small	kiçik	küçük	маленький	pequeño	klein	petit			
+long	describing	adj	A1	long	uzun	uzun	длинный	largo	lang	long			
+short	describing	adj	A1	short	qısa	kısa	короткий	corto	kurz	court			
+tall	describing	adj	A1	tall	hündür	uzun boylu	высокий	alto	hochgewachsen	grand (de taille)			
+low	describing	adj	A1	low	alçaq	alçak	низкий	bajo	niedrig	bas			
+high	describing	adj	A1	high	yüksək	yüksek	высокий (о цене)	elevado	hoch	élevé			
+wide	describing	adj	A1	wide	geniş	geniş	широкий	ancho	breit	large			
+narrow	describing	adj	A1	narrow	dar	dar	узкий	estrecho	schmal	étroit			
+thick	describing	adj	A1	thick	qalın	kalın	толстый	grueso	dick	épais			
+thin	describing	adj	A1	thin	nazik	ince	тонкий	delgado	dünn	mince			
+fat	describing	adj	A1	fat	kök	şişman	толстый (человек)	gordo	dick (Person)	gros			
+heavy	describing	adj	A1	heavy	ağır	ağır	тяжёлый	pesado	schwer	lourd			
+light	describing	adj	A1	light	yüngül	hafif	лёгкий	ligero	leicht	léger			
+fast	describing	adj	A1	fast	sürətli	hızlı	быстрый	rápido	schnell	rapide			
+slow	describing	adj	A1	slow	yavaş	yavaş	медленный	lento	langsam	lent			
+old	describing	adj	A1	old	qoca	yaşlı	старый	viejo	alt	vieux			
+young	describing	adj	A1	young	gənc	genç	молодой	joven	jung	jeune			
+new	describing	adj	A1	new	yeni	yeni	новый	nuevo	neu	nouveau			
+good	describing	adj	A1	good	yaxşı	iyi	хороший	bueno	gut	bon			
+bad	describing	adj	A1	bad	pis	kötü	плохой	malo	schlecht	mauvais			
+beautiful	describing	adj	A1	beautiful	gözəl	güzel	красивый	hermoso	schön	beau			
+ugly	describing	adj	A1	ugly	çirkin	çirkin	уродливый	feo	hässlich	laid			
+dirty	describing	adj	A1	dirty	çirkli	kirli	грязный	sucio	schmutzig	sale			
+hot	describing	adj	A1	hot	isti	sıcak	горячий	caliente	heiß	chaud			
+cold	describing	adj	A1	cold	soyuq	soğuk	холодный	frío	kalt	froid			
+warm	describing	adj	A1	warm	ilıq	ılık	тёплый	templado	warm	tiède			
+cool	describing	adj	A1	cool	sərin	serin	прохладный	fresco	kühl	frais			
+wet	describing	adj	A1	wet	yaş	ıslak	мокрый	mojado	nass	mouillé			
+dry	describing	adj	A1	dry	quru	kuru	сухой	seco	trocken	sec			
+full	describing	adj	A1	full	dolu	dolu	полный	lleno	voll	plein			
+easy	describing	adj	A1	easy	asan	kolay	лёгкий (простой)	fácil	einfach	facile			
+difficult	describing	adj	A1	difficult	çətin	zor	трудный	difícil	schwierig	difficile			
+cheap	describing	adj	A1	cheap	ucuz	ucuz	дешёвый	barato	billig	bon marché			
+expensive	describing	adj	A1	expensive	bahalı	pahalı	дорогой	caro	teuer	cher			
+rich	describing	adj	A1	rich	varlı	zengin	богатый	rico	reich	riche			
+poor	describing	adj	A1	poor	yoxsul	fakir	бедный	pobre	arm	pauvre			
+happy	describing	adj	A1	happy	xoşbəxt	mutlu	счастливый	feliz	glücklich	heureux			
+sad	describing	adj	A1	sad	kədərli	üzgün	грустный	triste	traurig	triste			
+tired	describing	adj	A1	tired	yorğun	yorgun	усталый	cansado	müde	fatigué			
+hungry	describing	adj	A1	hungry	ac	aç	голодный	hambriento	hungrig	affamé			
+thirsty	describing	adj	A1	thirsty	susuz	susamış	жаждущий	sediento	durstig	assoiffé			
+sick	describing	adj	A1	sick	xəstə	hasta	больной	enfermo	krank	malade			
+healthy	describing	adj	A1	healthy	sağlam	sağlıklı	здоровый	sano	gesund	en bonne santé			
+kind	describing	adj	A1	kind	mehriban	nazik	добрый	amable	freundlich	gentil			
+nice	describing	adj	A1	nice	xoş	hoş	приятный	agradable	nett	sympathique			
+rude	describing	adj	A1	rude	kobud	kaba	грубый	grosero	unhöflich	impoli			
+funny	describing	adj	A1	funny	gülməli	komik	смешной	gracioso	lustig	drôle			
+boring	describing	adj	A1	boring	darıxdırıcı	sıkıcı	скучный	aburrido	langweilig	ennuyeux			
+interesting	describing	adj	A1	interesting	maraqlı	ilginç	интересный	interesante	interessant	intéressant			
+famous	describing	adj	A1	famous	məşhur	ünlü	известный	famoso	berühmt	célèbre			
+busy	describing	adj	A1	busy	məşğul	meşgul	занятый	ocupado	beschäftigt	occupé			
+free	describing	adj	A1	free	azad	serbest	свободный	libre	frei	libre			
+ready	describing	adj	A1	ready	hazır	hazır	готовый	listo	bereit	prêt			
+late	describing	adj	A1	late	gec	geç	поздний	tarde	spät	tard			
+early	describing	adj	A1	early	erkən	erken	ранний	temprano	früh	tôt			
+right	describing	adj	A1	right	düz	doğru	правильный	correcto	richtig	correct			
+wrong	describing	adj	A1	wrong	yanlış	yanlış	неправильный	incorrecto	falsch	faux			
+true	describing	adj	A1	true	həqiqi	gerçek	истинный	verdadero	wahr	vrai			
+different	describing	adj	A1	different	fərqli	farklı	разный	diferente	verschieden	différent			
+same	describing	adj	A1	same	eyni	aynı	одинаковый	mismo	gleich	même			
+next	describing	adj	A1	next	növbəti	sonraki	следующий	siguiente	nächster	suivant			
+last	describing	adj	A1	last	son	son	последний	último	letzter	dernier			
+first	describing	adj	A1	first	ilk	ilk	первый	primero	erster	premier			
+closed	describing	adj	A1	closed	bağlı	kapalı	закрытый	cerrado	geschlossen	fermé			
+loud	describing	adj	A1	loud	yüksək səsli	gürültülü	громкий	ruidoso	laut	bruyant			
+dark	describing	adj	A1	dark	qaranlıq	karanlık	тёмный	oscuro	dunkel	sombre			
+bright	describing	adj	A1	bright	parlaq	parlak	яркий	brillante	hell	lumineux			
+soft	describing	adj	A1	soft	yumşaq	yumuşak	мягкий	suave	weich	doux			
+hard	describing	adj	A1	hard	bərk	sert	твёрдый	duro	hart	dur			
+sharp	describing	adj	A1	sharp	iti	keskin	острый	afilado	scharf	tranchant			
+smooth	describing	adj	A1	smooth	hamar	pürüzsüz	гладкий	liso	glatt	lisse			
+rough	describing	adj	A1	rough	kələ-kötür	pürüzlü	шероховатый	áspero	rau	rugueux			
+sour	describing	adj	A1	sour	turş	ekşi	кислый	ácido	sauer	acide			
+bitter	describing	adj	A1	bitter	acı	acı (tat)	горький	amargo	bitter	amer			
+ripe	describing	adj	A1	ripe	yetişmiş	olgun	спелый	maduro	reif	mûr			
+round	describing	adj	A1	round	dairəvi	yuvarlak	круглый	redondo	rund	rond			
+square	describing	adj	A1	square	kvadrat	kare	квадратный	cuadrado	quadratisch	carré			
+flat	describing	adj	A1	flat	düz (səth)	düz (yüzey)	плоский	plano	flach	plat			
+straight	describing	adj	A1	straight	düz (xətt)	dümdüz	прямой	recto	gerade	droit			
+afraid	describing	adj	A2	afraid	qorxmuş	korkmuş	испуганный	asustado	ängstlich (furchtsam)	effrayé			
+alone	describing	adj	A2	alone	tək	yalnız	один	solo	allein	seul			
+ancient	describing	adj	A2	ancient	qədim	antik	древний	antiguo	uralt	ancien			
+available	describing	adj	A2	available	mövcud	mevcut	доступный	disponible	verfügbar	disponible			
+awake	describing	adj	A2	awake	oyaq	uyanık	бодрствующий	despierto	wach	éveillé			
+aware	describing	adj	A2	aware	xəbərdar	farkında	осведомлённый	consciente	bewusst	conscient			
+bored	describing	adj	A2	bored	darıxmış	sıkılmış	скучающий	aburrido (estado)	gelangweilt	ennuyé			
+calm	describing	adj	A2	calm	sakit (təmkinli)	sakin	спокойный	tranquilo (persona)	ruhig (gelassen)	calme (posé)			
+careful	describing	adj	A2	careful	ehtiyatlı	dikkatli	осторожный	cuidadoso	vorsichtig	prudent			
+careless	describing	adj	A2	careless	diqqətsiz	dikkatsiz	небрежный	descuidado	nachlässig	négligent			
+certain	describing	adj	A2	certain	əmin	emin	уверенный	seguro	sicher	certain			
+cheerful	describing	adj	A2	cheerful	şən	neşeli	весёлый	alegre	fröhlich	joyeux			
+clever	describing	adj	A2	clever	ağıllı	zeki	умный	listo (inteligente)	klug	intelligent			
+clear	describing	adj	A2	clear	aydın	açık (net)	ясный	claro	klar	clair			
+comfortable	describing	adj	A2	comfortable	rahat	rahat (konforlu)	удобный	cómodo	bequem	confortable			
+common	describing	adj	A2	common	ümumi	yaygın	обычный	común	häufig	courant			
+crazy	describing	adj	A2	crazy	dəli	çılgın	сумасшедший	loco	verrückt	fou			
+crowded	describing	adj	A2	crowded	izdihamlı	kalabalık	многолюдный	abarrotado	überfüllt	bondé			
+curious	describing	adj	A2	curious	maraqlı (həvəskar)	meraklı	любопытный	curioso	neugierig	curieux			
+dangerous	describing	adj	A2	dangerous	təhlükəli	tehlikeli	опасный	peligroso	gefährlich	dangereux			
+dead	describing	adj	A2	dead	ölü	ölü	мёртвый	muerto	tot	mort			
+dear	describing	adj	A2	dear	əziz	sevgili	дорогой (близкий)	querido	lieb	cher (affectueux)			
+deep	describing	adj	A2	deep	dərin	derin	глубокий	profundo	tief	profond			
+delicious	describing	adj	A2	delicious	dadlı	lezzetli	вкусный	delicioso	lecker	délicieux			
+dull	describing	adj	A2	dull	küt	donuk	тупой	romo	stumpf	émoussé			
+eager	describing	adj	A2	eager	həvəsli	hevesli	усердный	ansioso (deseoso)	eifrig	impatient (désireux)			
+excited	describing	adj	A2	excited	həyəcanlı (sevinclə)	heyecanlı	взволнованный	emocionado	aufgeregt	excité			
+exciting	describing	adj	A2	exciting	həyəcan verici	heyecan verici	захватывающий	emocionante	aufregend	passionnant			
+fair	describing	adj	A2	fair	ədalətli	adil	справедливый	justo	gerecht	équitable			
+false	describing	adj	A2	false	yalan	yanlış (sahte)	ложный	falso	unwahr	faux (inexact)			
+familiar	describing	adj	A2	familiar	tanış	tanıdık	знакомый	familiar	vertraut	familier			
+fancy	describing	adj	A2	fancy	bəzəkli	süslü	модный (причудливый)	elegante	schick	chic			
+foreign	describing	adj	A2	foreign	xarici	yabancı	иностранный	extranjero	ausländisch	étranger			
+formal	describing	adj	A2	formal	rəsmi	resmi	формальный	formal	förmlich	formel			
+friendly	describing	adj	A2	friendly	dostcanlı	arkadaş canlısı	дружелюбный	simpático	freundlich (gesellig)	amical			
+frozen	describing	adj	A2	frozen	donmuş	donmuş (buz gibi)	замёрзший	congelado	gefroren	gelé			
+generous	describing	adj	A2	generous	səxavətli	cömert	щедрый	generoso	großzügig	généreux			
+gentle	describing	adj	A2	gentle	mülayim	yumuşak huylu	нежный	gentil (suave)	sanft	doux (tendre)			
+glad	describing	adj	A2	glad	şad	memnun	рад	contento	froh	content			
+golden	describing	adj	A2	golden	qızılı	altın renkli	золотой	dorado	golden	doré			
+grateful	describing	adj	A2	grateful	minnətdar	minnettar	благодарный	agradecido	dankbar	reconnaissant			
+guilty	describing	adj	A2	guilty	günahkar	suçlu	виновный	culpable	schuldig	coupable			
+handsome	describing	adj	A2	handsome	yaraşıqlı	yakışıklı	красивый (мужчина)	guapo	gutaussehend	beau (homme)			
+helpful	describing	adj	A2	helpful	köməkçi	yardımsever	полезный (о человеке)	servicial	hilfsbereit	serviable			
+huge	describing	adj	A2	huge	nəhəng	devasa	огромный	enorme	riesig	énorme			
+ill	describing	adj	A2	ill	naxoş	rahatsız	нездоровый	indispuesto	unwohl	souffrant			
+innocent	describing	adj	A2	innocent	günahsız	masum	невиновный	inocente	unschuldig	innocent			
+lonely	describing	adj	A2	lonely	tənha	yalnız (kimsesiz)	одинокий	solitario	einsam	solitaire			
+lovely	describing	adj	A2	lovely	sevimli	sevimli (hoş)	прекрасный	encantador	reizend	charmant			
+lucky	describing	adj	A2	lucky	şanslı	şanslı	удачливый	afortunado	glücklich (Glück)	chanceux			
+mad	describing	adj	A2	mad	hirsli (dəli)	kızgın (deli)	безумный	enfurecido	wütend (verrückt)	furieux			
+messy	describing	adj	A2	messy	dağınıq	dağınık	беспорядочный	desordenado	unordentlich	en désordre			
+modern	describing	adj	A2	modern	müasir	modern	современный	moderno	modern	moderne			
+nervous	describing	adj	A2	nervous	əsəbi (həyəcan)	gergin	нервный	nervioso	nervös	nerveux			
+normal	describing	adj	A2	normal	normal	normal	нормальный	normal	normal	normal			
+obvious	describing	adj	A2	obvious	aşkar	bariz	очевидный	obvio	offensichtlich	évident			
+odd	describing	adj	A2	odd	qəribə	tuhaf	странный	raro	seltsam	bizarre			
+ordinary	describing	adj	A2	ordinary	adi	sıradan	обыкновенный	ordinario	gewöhnlich	ordinaire			
+pale	describing	adj	A2	pale	solğun	soluk	бледный	pálido	blass	pâle			
+patient	describing	adj	A2	patient	səbirli	sabırlı	терпеливый	paciente	geduldig	patient			
+perfect	describing	adj	A2	perfect	mükəmməl	mükemmel	идеальный	perfecto	perfekt	parfait			
+plain	describing	adj	A2	plain	sadə	sade	простой (без украшений)	sencillo	schlicht	simple (sobre)			
+pleasant	describing	adj	A2	pleasant	xoşagələn	hoş (keyifli)	приятный (атмосфера)	ameno	angenehm	agréable			
+polite	describing	adj	A2	polite	nəzakətli	kibar	вежливый	educado	höflich	poli			
+popular	describing	adj	A2	popular	məşhur (sevilən)	popüler	популярный	popular	beliebt	populaire			
+possible	describing	adj	A2	possible	mümkün	mümkün	возможный	posible	möglich	possible			
+powerful	describing	adj	A2	powerful	qüdrətli	güçlü (etkili)	мощный	poderoso	mächtig	puissant			
+precious	describing	adj	A2	precious	qiymətli	değerli	драгоценный	precioso	kostbar	précieux			
+pretty	describing	adj	A2	pretty	şirin (gözəl)	tatlı (güzel)	симпатичный	bonito	hübsch	joli			
+private	describing	adj	A2	private	şəxsi	özel	частный	privado	privat	privé			
+proud	describing	adj	A2	proud	qürurlu	gururlu	гордый	orgulloso	stolz	fier			
+public	describing	adj	A2	public	ictimai	kamusal	общественный	público	öffentlich	public			
+pure	describing	adj	A2	pure	saf	saf	чистый (без примесей)	puro	rein	pur			
+quick	describing	adj	A2	quick	tez	çabuk	скорый	veloz	flink	vif			
+rare	describing	adj	A2	rare	nadir	nadir	редкий	raro (poco común)	selten	rare			
+raw	describing	adj	A2	raw	çiy	çiğ	сырой	crudo	roh	cru			
+real	describing	adj	A2	real	real	gerçek (reel)	настоящий	real	echt	réel			
+ridiculous	describing	adj	A2	ridiculous	gülünc	gülünç	нелепый	ridículo	lächerlich	ridicule			
+safe	describing	adj	A2	safe	təhlükəsiz	güvenli	безопасный	seguro (sin peligro)	sicher (geschützt)	sûr			
+scared	describing	adj	A2	scared	qorxmuş (ürkmüş)	ürkmüş	напуганный	asustado (miedoso)	erschrocken	apeuré			
+serious	describing	adj	A2	serious	ciddi	ciddi	серьёзный	serio	ernst	sérieux			
+shy	describing	adj	A2	shy	utancaq	utangaç	застенчивый	tímido	schüchtern	timide			
+silly	describing	adj	A2	silly	axmaq	aptalca	глупый	tonto	albern	bête			
+simple	describing	adj	A2	simple	sadə (asan)	basit	простой	simple	einfach (simpel)	simple (facile)			
+sleepy	describing	adj	A2	sleepy	yuxulu	uykulu	сонный	somnoliento	schläfrig	somnolent			
+slim	describing	adj	A2	slim	incə	ince yapılı	стройный	esbelto	schlank	svelte			
+smart	describing	adj	A2	smart	zirək	akıllı	смышлёный	inteligente	schlau	futé			
+special	describing	adj	A2	special	xüsusi	özel (ayrıcalıklı)	особенный	especial	besonders	spécial			
+spicy	describing	adj	A2	spicy	acı (ədviyyatlı)	acı (baharatlı)	острый (пряный)	picante	scharf (gewürzt)	épicé			
+strange	describing	adj	A2	strange	qəribə (yad)	garip	странный (чужой)	extraño	merkwürdig	étrange			
+strict	describing	adj	A2	strict	sərt (qaydalı)	katı	строгий	estricto	streng	strict			
+stupid	describing	adj	A2	stupid	səfeh	salak	тупой (глупый)	estúpido	dumm	stupide			
+sudden	describing	adj	A2	sudden	qəfil	ani	внезапный	repentino	plötzlich	soudain			
+sunny	describing	adj	A2	sunny	günəşli	güneşli	солнечный	soleado	sonnig	ensoleillé			
+sure	describing	adj	A2	sure	əminəm	emin (kesin)	уверен	seguro (cierto)	gewiss	sûr (certain)			
+tidy	describing	adj	A2	tidy	səliqəli	derli toplu	аккуратный	ordenado	ordentlich	rangé			
+tiny	describing	adj	A2	tiny	çox kiçik	minik	крошечный	diminuto	winzig	minuscule			
+tough	describing	adj	A2	tough	möhkəm (çətin)	dayanıklı (sert)	жёсткий	duro (resistente)	zäh	robuste			
+typical	describing	adj	A2	typical	tipik	tipik	типичный	típico	typisch	typique			
+unhappy	describing	adj	A2	unhappy	bədbəxt	mutsuz	несчастный	infeliz	unglücklich	malheureux			
+unusual	describing	adj	A2	unusual	qeyri-adi	olağandışı	необычный	inusual	ungewöhnlich	inhabituel			
+upset	describing	adj	A2	upset	pərişan	üzgün (bozulmuş)	расстроенный	disgustado	verärgert	contrarié			
+useful	describing	adj	A2	useful	faydalı	yararlı	полезный	útil	nützlich	utile			
+useless	describing	adj	A2	useless	faydasız	işe yaramaz	бесполезный	inútil	nutzlos	inutile			
+vast	describing	adj	A2	vast	geniş (nəhəng)	engin	обширный	vasto	riesig (weit)	vaste			
+violent	describing	adj	A2	violent	zorakı	şiddetli	жестокий	violento	gewalttätig	violent			
+weak	describing	adj	A2	weak	zəif	zayıf	слабый	débil	schwach	faible			
+welcome	describing	adj	A2	welcome	xoş gəldin	hoş geldin	желанный	bienvenido	willkommen	bienvenu			
+wild	describing	adj	A2	wild	vəhşi	vahşi	дикий	salvaje	wild	sauvage			
+wise	describing	adj	A2	wise	müdrik	bilge	мудрый	sabio	weise	sage			
+wonderful	describing	adj	A2	wonderful	möhtəşəm	harika	чудесный	maravilloso	wunderbar	merveilleux			
+worried	describing	adj	A2	worried	narahat	endişeli (kaygılı)	обеспокоенный	preocupado	besorgt	inquiet			
+worse	describing	adj	A2	worse	daha pis	daha kötü	хуже	peor	schlechter	pire			
+worth	describing	adj	A2	worth	dəyərində	değerinde	стоящий	valioso	wert	valable			
+absolute	describing	adj	B2	absolute	mütləq	mutlak	абсолютный	absoluto	absolut	absolu			
+abstract	describing	adj	B2	abstract	mücərrəd	soyut	абстрактный	abstracto	abstrakt	abstrait			
+accurate	describing	adj	B2	accurate	dəqiq	doğru (isabetli)	точный	preciso	genau	précis			
+adequate	describing	adj	B2	adequate	kafi	yeterli	адекватный	adecuado	angemessen	adéquat			
+aggressive	describing	adj	B2	aggressive	aqressiv	saldırgan	агрессивный	agresivo	aggressiv	agressif			
+ambitious	describing	adj	B2	ambitious	iddialı	hırslı	амбициозный	ambicioso	ehrgeizig	ambitieux			
+apparent	describing	adj	B2	apparent	aydın görünən	görünür	очевидный (видимый)	aparente	offenkundig	apparent			
+arrogant	describing	adj	B2	arrogant	təkəbbürlü	kibirli	высокомерный	arrogante	arrogant	arrogant (fier)			
+artificial	describing	adj	B2	artificial	süni	yapay	искусственный	artificial	künstlich	artificiel			
+automatic	describing	adj	B2	automatic	avtomatik	otomatik	автоматический	automático	automatisch	automatique			
+awful	describing	adj	B2	awful	dəhşətli	berbat	ужасный	horrible	furchtbar	affreux			
+balanced	describing	adj	B2	balanced	balanslı	dengeli	сбалансированный	equilibrado	ausgewogen	équilibré			
+basic	describing	adj	B2	basic	əsas	temel	базовый	básico	grundlegend	basique			
+beneficial	describing	adj	B2	beneficial	faydalı (xeyirli)	yararlı (faydalı)	благотворный	beneficioso	vorteilhaft	bénéfique			
+brief	describing	adj	B2	brief	qısa (müddət)	kısa (öz)	краткий	breve	kurz (knapp)	bref			
+brilliant	describing	adj	B2	brilliant	parlaq (istedadlı)	parlak (zeki)	блестящий	brillante (genial)	genial	brillant			
+capable	describing	adj	B2	capable	qabiliyyətli	yetenekli	способный	capaz	fähig	capable			
+casual	describing	adj	B2	casual	qeyri-rəsmi	rahat (gündelik)	неформальный	informal	lässig	décontracté			
+chief	describing	adj	B2	chief	baş	baş (ana)	главный	principal	Haupt-	principal			
+civil	describing	adj	B2	civil	mülki	medeni	гражданский	civil	bürgerlich	civil			
+classic	describing	adj	B2	classic	klassik	klasik	классический	clásico	klassisch	classique			
+complex	describing	adj	B2	complex	mürəkkəb	karmaşık	сложный	complejo	komplex	complexe			
+confident	describing	adj	B2	confident	inamlı	kendinden emin	уверенный в себе	seguro de sí	selbstbewusst	sûr de soi			
+conscious	describing	adj	B2	conscious	şüurlu (oyaq)	bilinçli (farkında)	сознающий	consciente (despierto)	bei Bewusstsein	conscient (éveillé)			
+constant	describing	adj	B2	constant	daimi	sürekli	постоянный	constante	ständig	constant			
+convenient	describing	adj	B2	convenient	əlverişli	elverişli	удобный (подходящий)	conveniente	bequem (günstig)	pratique			
+creative	describing	adj	B2	creative	yaradıcı	yaratıcı	творческий	creativo	kreativ	créatif			
+cruel	describing	adj	B2	cruel	qəddar	zalim	жестокий (злой)	cruel	grausam	cruel (méchant)			
+cultural	describing	adj	B2	cultural	mədəni	kültürel	культурный	cultural	kulturell	culturel			
+current	describing	adj	B2	current	cari	mevcut (güncel)	текущий	actual	aktuell	actuel			
+decent	describing	adj	B2	decent	layiqli	düzgün (ahlaklı)	порядочный	decente	anständig	décent			
+definite	describing	adj	B2	definite	qəti	kesin	определённый	definido	bestimmt	défini			
+delicate	describing	adj	B2	delicate	kövrək	hassas (narin)	хрупкий	delicado	zart	délicat			
+dense	describing	adj	B2	dense	sıx	yoğun	плотный	denso	dicht	dense			
+dramatic	describing	adj	B2	dramatic	dramatik	dramatik	драматичный	dramático	dramatisch	dramatique			
+dynamic	describing	adj	B2	dynamic	dinamik	dinamik	динамичный	dinámico	dynamisch	dynamique			
+economic	describing	adj	B2	economic	iqtisadi	ekonomik	экономический	económico	wirtschaftlich	économique			
+effective	describing	adj	B2	effective	səmərəli	etkili	эффективный	eficaz	wirksam	efficace			
+efficient	describing	adj	B2	efficient	məhsuldar	verimli	продуктивный	eficiente	effizient	efficace (rendement)			
+elderly	describing	adj	B2	elderly	yaşlı (qoca)	yaşlı (ihtiyar)	пожилой	anciano	betagt	âgé			
+elegant	describing	adj	B2	elegant	zərif	zarif	элегантный	elegante (fino)	elegant	élégant			
+essential	describing	adj	B2	essential	vacib (əsas)	temel (şart)	существенный	esencial	wesentlich	essentiel			
+eternal	describing	adj	B2	eternal	əbədi	ebedî	вечный	eterno	ewig	éternel			
+exact	describing	adj	B2	exact	dəqiq (düzgün)	tam (kesin)	точный (полностью)	exacto	exakt	exact			
+extreme	describing	adj	B2	extreme	ifrat	aşırı	крайний	extremo	extrem	extrême			
+flexible	describing	adj	B2	flexible	elastik	esnek	гибкий	flexible	flexibel	flexible			
+fundamental	describing	adj	B2	fundamental	fundamental	temel (esas)	фундаментальный	fundamental	grundlegend (essenziell)	fondamental			
+genuine	describing	adj	B2	genuine	əsl	hakiki	подлинный	genuino	echt (authentisch)	authentique			
+global	describing	adj	B2	global	qlobal	küresel	глобальный	global	global	mondial			
+gradual	describing	adj	B2	gradual	tədrici	kademeli	постепенный	gradual	allmählich	progressif			
+harmful	describing	adj	B2	harmful	zərərli	zararlı	вредный	dañino	schädlich	nuisible			
+hostile	describing	adj	B2	hostile	düşmən	düşmanca	враждебный	hostil	feindlich	hostile			
+humble	describing	adj	B2	humble	təvazökar	alçakgönüllü	скромный	humilde	bescheiden	humble			
+identical	describing	adj	B2	identical	eyni (tam)	özdeş	идентичный	idéntico	identisch	identique			
+illegal	describing	adj	B2	illegal	qanunsuz	yasadışı	незаконный	ilegal	illegal	illégal			
+immediate	describing	adj	B2	immediate	dərhal	derhal (acil)	немедленный	inmediato	unmittelbar	immédiat			
+immense	describing	adj	B2	immense	nəhəng (ölçü)	muazzam	необъятный	inmenso	enorm	immense			
+impossible	describing	adj	B2	impossible	qeyri-mümkün	imkânsız	невозможный	imposible	unmöglich	impossible			
+impressive	describing	adj	B2	impressive	təsirli	etkileyici	впечатляющий	impresionante	beeindruckend	impressionnant			
+independent	describing	adj	B2	independent	müstəqil	bağımsız	независимый	independiente	unabhängig	indépendant			
+individual	describing	adj	B2	individual	fərdi	bireysel	индивидуальный	individual	individuell	individuel			
+industrial	describing	adj	B2	industrial	sənaye	endüstriyel	промышленный	industrial	industriell	industriel			
+inevitable	describing	adj	B2	inevitable	qaçılmaz	kaçınılmaz	неизбежный	inevitable	unvermeidlich	inévitable			
+influential	describing	adj	B2	influential	nüfuzlu	nüfuzlu (etkili)	влиятельный	influyente	einflussreich	influent			
+initial	describing	adj	B2	initial	ilkin	ilk (başlangıç)	начальный	inicial	anfänglich	initial			
+intense	describing	adj	B2	intense	güclü (intensiv)	yoğun (şiddetli)	интенсивный	intenso	intensiv	intense			
+internal	describing	adj	B2	internal	daxili	iç	внутренний	interno	intern	interne			
+joint	describing	adj	B2	joint	birgə	ortak	совместный	conjunto	gemeinsam	conjoint			
+legal	describing	adj	B2	legal	qanuni	yasal	законный	legal	legal	légal			
+liberal	describing	adj	B2	liberal	liberal	liberal	либеральный	liberal	liberal	libéral			
+logical	describing	adj	B2	logical	məntiqi	mantıklı	логичный	lógico	logisch	logique			
+loyal	describing	adj	B2	loyal	sadiq	sadık	верный	leal	treu	loyal			
+magnificent	describing	adj	B2	magnificent	əzəmətli	muhteşem	великолепный	magnífico	prächtig	magnifique			
+massive	describing	adj	B2	massive	kütləvi	devasa (kütle)	массивный	masivo	massiv	massif			
+mature	describing	adj	B2	mature	yetkin	olgun (yetişkin)	зрелый	maduro (adulto)	reif (erwachsen)	mûr (adulte)			
+mental	describing	adj	B2	mental	zehni	zihinsel	умственный	mental	geistig	mental			
+minor	describing	adj	B2	minor	kiçik (əhəmiyyətsiz)	küçük (önemsiz)	незначительный	menor	geringfügig	mineur			
+moral	describing	adj	B2	moral	əxlaqi	ahlaki	моральный	moral	moralisch	moral			
+mutual	describing	adj	B2	mutual	qarşılıqlı	karşılıklı	взаимный	mutuo	gegenseitig	mutuel			
+naive	describing	adj	B2	naive	sadəlövh	saf (toy)	наивный	ingenuo	naiv	naïf			
+negative	describing	adj	B2	negative	mənfi	olumsuz	отрицательный	negativo	negativ	négatif			
+neutral	describing	adj	B2	neutral	neytral	tarafsız	нейтральный	neutral	neutral	neutre			
+noble	describing	adj	B2	noble	nəcib	asil	благородный	noble	edel	noble			
+optimistic	describing	adj	B2	optimistic	nikbin	iyimser	оптимистичный	optimista	optimistisch	optimiste			
+original	describing	adj	B2	original	orijinal	orijinal (özgün)	оригинальный	original	ursprünglich	original			
+overall	describing	adj	B2	overall	ümumi (bütöv)	genel (toplam)	общий	general (global)	gesamt	global (d'ensemble)			
+passive	describing	adj	B2	passive	passiv	pasif	пассивный	pasivo	passiv	passif			
+permanent	describing	adj	B2	permanent	daimi (sabit)	kalıcı	постоянный (навсегда)	permanente	dauerhaft	permanent			
+personal	describing	adj	B2	personal	şəxsi (fərdi)	kişisel	личный	personal	persönlich	personnel			
+pessimistic	describing	adj	B2	pessimistic	bədbin	kötümser	пессимистичный	pesimista	pessimistisch	pessimiste			
+physical	describing	adj	B2	physical	fiziki	fiziksel	физический	físico	physisch	physique			
+potential	describing	adj	B2	potential	potensial	potansiyel	потенциальный	potencial	potenziell	potentiel			
+precise	describing	adj	B2	precise	dəqiq (ətraflı)	kesin (ayrıntılı)	точный (подробный)	exacto (preciso)	präzise	précis (exact)			
+primary	describing	adj	B2	primary	ilkin (əsas)	birincil	первичный	primario	primär	primaire			
+prominent	describing	adj	B2	prominent	görkəmli	seçkin	выдающийся	prominente	prominent	éminent			
+proper	describing	adj	B2	proper	münasib	uygun	надлежащий	adecuado (apropiado)	angemessen (passend)	convenable			
+radical	describing	adj	B2	radical	radikal	radikal	радикальный	radical	radikal	radical			
+random	describing	adj	B2	random	təsadüfi	rastgele	случайный	aleatorio	zufällig	aléatoire			
+rapid	describing	adj	B2	rapid	sürətli (tez)	hızlı (çabuk)	стремительный	rápido (veloz)	rasant	rapide (prompt)			
+reasonable	describing	adj	B2	reasonable	ağlabatan	makul	разумный (обоснованный)	razonable	vernünftig	raisonnable			
+reliable	describing	adj	B2	reliable	etibarlı	güvenilir	надёжный	fiable	zuverlässig	fiable			
+remarkable	describing	adj	B2	remarkable	diqqətəlayiq	olağanüstü	замечательный	notable	bemerkenswert	remarquable			
+remote	describing	adj	B2	remote	uzaq (ucqar)	uzak (ücra)	отдалённый	remoto	abgelegen	éloigné			
+responsible	describing	adj	B2	responsible	məsuliyyətli	sorumlu	ответственный	responsable	verantwortlich	responsable			
+rigid	describing	adj	B2	rigid	sərt (əyilməz)	katı (esnemez)	жёсткий (негибкий)	rígido	starr	rigide			
+scientific	describing	adj	B2	scientific	elmi	bilimsel	научный	científico	wissenschaftlich	scientifique			
+secure	describing	adj	B2	secure	etibarlı (qorunan)	güvenceli	надёжный (защищённый)	protegido	gesichert	sécurisé			
+sensible	describing	adj	B2	sensible	ağıllı (düşünülmüş)	mantıklı (akıllıca)	благоразумный	sensato	vernünftig (klug)	sensé			
+sensitive	describing	adj	B2	sensitive	həssas	hassas (duyarlı)	чувствительный	sensible	empfindlich	sensible (émotif)			
+severe	describing	adj	B2	severe	ağır (sərt)	ağır (şiddetli)	суровый	severo	streng (hart)	sévère			
+sincere	describing	adj	B2	sincere	səmimi	samimi	искренний	sincero (cálido)	herzlich	cordial			
+slight	describing	adj	B2	slight	cüzi	hafif (az)	незначительный (лёгкий)	leve	geringfügig (leicht)	léger (faible)			
+social	describing	adj	B2	social	sosial	sosyal	социальный	social	sozial	social			
+solid	describing	adj	B2	solid	bərk (möhkəm)	sağlam (katı)	твёрдый (прочный)	sólido	fest (stabil)	solide			
+sophisticated	describing	adj	B2	sophisticated	mürəkkəb (təkmil)	sofistike	изощрённый	sofisticado	anspruchsvoll	sophistiqué			
+specific	describing	adj	B2	specific	konkret	belirli	конкретный	específico	spezifisch	spécifique			
+spiritual	describing	adj	B2	spiritual	mənəvi	manevi	духовный	espiritual	spirituell	spirituel			
+steady	describing	adj	B2	steady	davamlı (sabit)	düzenli (sabit)	ровный (устойчивый)	constante (firme)	gleichmäßig	régulier			
+sufficient	describing	adj	B2	sufficient	kifayət qədər	yeterli (kâfi)	достаточный	suficiente	ausreichend	suffisant			
+superior	describing	adj	B2	superior	üstün	üstün (daha iyi)	превосходящий	superior	überlegen	supérieur			
+suitable	describing	adj	B2	suitable	uyğun	elverişli (uygun)	подходящий	adecuado (apto)	geeignet	approprié			
+temporary	describing	adj	B2	temporary	müvəqqəti	geçici	временный	temporal	vorübergehend	temporaire			
+tense	describing	adj	B2	tense	gərgin	gergin (sıkı)	напряжённый	tenso	angespannt	tendu			
+thorough	describing	adj	B2	thorough	hərtərəfli	kapsamlı	тщательный	minucioso	gründlich	minutieux			
+trivial	describing	adj	B2	trivial	əhəmiyyətsiz	önemsiz (ufak)	тривиальный	trivial	belanglos	trivial			
+ultimate	describing	adj	B2	ultimate	son (yekun)	nihai	окончательный	definitivo	endgültig	ultime			
+unique	describing	adj	B2	unique	unikal	eşsiz	уникальный	único	einzigartig	unique			
+universal	describing	adj	B2	universal	universal	evrensel	всеобщий	universal	universell	universel			
+urgent	describing	adj	B2	urgent	təcili	acil	срочный	urgente	dringend	urgent			
+valid	describing	adj	B2	valid	etibarlı (qüvvədə)	geçerli	действительный	válido	gültig	valide			
+various	describing	adj	B2	various	müxtəlif	çeşitli	различный	diverso	verschieden (mehrere)	divers			
+vital	describing	adj	B2	vital	həyati	hayati	жизненно важный	vital	lebenswichtig	vital			
+vivid	describing	adj	B2	vivid	canlı (parlaq)	canlı (çarpıcı)	яркий (живой)	vívido	lebhaft	vif (éclatant)			
+voluntary	describing	adj	B2	voluntary	könüllü (iradi)	gönüllü (isteğe bağlı)	добровольный	voluntario	freiwillig	volontaire			
+vulnerable	describing	adj	B2	vulnerable	zəif (həssas)	savunmasız	уязвимый	vulnerable	verwundbar	vulnérable			
+mother	family	noun	A1	mother	ana	anne	мать	madre	Mutter	mère			
+father	family	noun	A1	father	ata	baba	отец	padre	Vater	père			
+parent	family	noun	A1	parent	valideyn	ebeveyn	родитель	progenitor	Elternteil	parent			
+son	family	noun	A1	son	oğul	oğul	сын	hijo	Sohn	fils			
+daughter	family	noun	A1	daughter	qız (övlad)	kız evlat	дочь	hija	Tochter	fille			
+brother	family	noun	A1	brother	qardaş	erkek kardeş	брат	hermano	Bruder	frère			
+sister	family	noun	A1	sister	bacı	kız kardeş	сестра	hermana	Schwester	sœur			
+grandmother	family	noun	A1	grandmother	nənə	büyükanne	бабушка	abuela	Großmutter	grand-mère			
+grandfather	family	noun	A1	grandfather	baba (nənənin əri)	büyükbaba	дедушка	abuelo	Großvater	grand-père			
+aunt	family	noun	A1	aunt	xala	teyze	тётя	tía	Tante	tante			
+cousin	family	noun	A1	cousin	əmioğlu	kuzen	двоюродный брат	primo	Cousin	cousin			
+nephew	family	noun	A1	nephew	qardaşoğlu	yeğen	племянник	sobrino	Neffe	neveu			
+niece	family	noun	A1	niece	qardaşqızı	yeğen (kız)	племянница	sobrina	Nichte	nièce			
+husband	family	noun	A1	husband	ər	koca	муж	marido	Ehemann	mari			
+wife	family	noun	A1	wife	arvad	karı	жена	esposa	Ehefrau	épouse			
+baby	family	noun	A1	baby	körpə	bebek	младенец	bebé	Baby	bébé			
+child	family	noun	A1	child	uşaq	çocuk	ребёнок	niño	Kind	enfant			
+boy	family	noun	A1	boy	oğlan	erkek çocuk	мальчик	chico	Junge	garçon			
+man	family	noun	A1	man	kişi	adam	мужчина	hombre	Mann	homme			
+woman	family	noun	A1	woman	qadın	kadın	женщина	mujer	Frau	femme			
+twin	family	noun	A1	twin	əkiz	ikiz	близнец	gemelo	Zwilling	jumeau			
+relative	family	noun	A1	relative	qohum	akraba	родственник	pariente	Verwandter	proche (famille)			
+family	family	noun	A1	family	ailə	aile	семья	familia	Familie	famille			
+guest	family	noun	A1	guest	qonaq	misafir	гость	invitado	Gast	invité			
+stranger	family	noun	A1	stranger	yad adam	yabancı kişi	незнакомец	desconocido	Fremder	inconnu			
+couple	family	noun	A1	couple	cütlük	çift	пара	pareja	Paar	couple			
+wedding	family	noun	A1	wedding	toy	düğün	свадьба	boda	Hochzeit	mariage			
+birthday	family	noun	A1	birthday	ad günü	doğum günü	день рождения	cumpleaños	Geburtstag	anniversaire			
+shirt	clothes	noun	A1	shirt	köynək	gömlek	рубашка	camisa	Hemd	chemise			
+tshirt	clothes	noun	A1	tshirt	futbolka	tişört	футболка	camiseta	T-Shirt	tee-shirt			
+trousers	clothes	noun	A1	trousers	şalvar	pantolon	брюки	pantalones	Hose	pantalon			
+jeans	clothes	noun	A1	jeans	cins	kot pantolon	джинсы	vaqueros	Jeans	jean			
+skirt	clothes	noun	A1	skirt	ətək	etek	юбка	falda	Rock	jupe			
+dress	clothes	noun	A1	dress	don	elbise	платье	vestido	Kleid	robe			
+coat	clothes	noun	A1	coat	palto	palto (mont)	пальто	abrigo	Mantel	manteau			
+sweater	clothes	noun	A1	sweater	sviter	kazak	свитер	suéter	Pullover	pull			
+shorts	clothes	noun	A1	shorts	şort	şort	шорты	pantalones cortos	kurze Hose	short			
+socks	clothes	noun	A1	socks	corab	çorap	носки	calcetines	Socken	chaussettes			
+shoes	clothes	noun	A1	shoes	ayaqqabı	ayakkabı	обувь	zapatos	Schuhe	chaussures			
+boots	clothes	noun	A1	boots	çəkmə	bot	ботинки	botas	Stiefel	bottes			
+sandals	clothes	noun	A1	sandals	səndəl	sandalet	сандалии	sandalias	Sandalen	sandales			
+sneakers	clothes	noun	A1	sneakers	idman ayaqqabısı	spor ayakkabı	кроссовки	zapatillas	Turnschuhe	baskets			
+slippers	clothes	noun	A1	slippers	tərlik	terlik	тапочки	zapatillas de casa	Hausschuhe	pantoufles			
+hat	clothes	noun	A1	hat	papaq	şapka	шляпа	sombrero	Hut	chapeau			
+cap	clothes	noun	A1	cap	kepka	kasket	кепка	gorra	Mütze	casquette			
+scarf	clothes	noun	A1	scarf	şərf	atkı	шарф	bufanda	Schal	écharpe			
+belt	clothes	noun	A1	belt	kəmər	kemer	ремень	cinturón	Gürtel	ceinture			
+tie	clothes	noun	A1	tie	qalstuk	kravat	галстук	corbata	Krawatte	cravate			
+suit	clothes	noun	A1	suit	kostyum	takım elbise	костюм	traje	Anzug	costume			
+uniform	clothes	noun	A1	uniform	forma	üniforma	форма	uniforme	Uniform	uniforme			
+pyjamas	clothes	noun	A1	pyjamas	pijama	pijama	пижама	pijama	Schlafanzug	pyjama			
+underwear	clothes	noun	A1	underwear	alt paltarı	iç çamaşırı	нижнее бельё	ropa interior	Unterwäsche	sous-vêtements			
+swimsuit	clothes	noun	A1	swimsuit	çimərlik paltarı	mayo	купальник	bañador	Badeanzug	maillot de bain			
+raincoat	clothes	noun	A1	raincoat	yağmurluq	yağmurluk	плащ	impermeable	Regenmantel	imperméable			
+watch	clothes	noun	A1	watch	qol saatı	kol saati	наручные часы	reloj	Armbanduhr	montre			
+ring	clothes	noun	A1	ring	üzük	yüzük	кольцо	anillo	Ring	bague			
+necklace	clothes	noun	A1	necklace	boyunbağı	kolye	ожерелье	collar	Halskette	collier			
+bracelet	clothes	noun	A1	bracelet	bilərzik	bileklik	браслет	pulsera	Armband	bracelet			
+earring	clothes	noun	A1	earring	sırğa	küpe	серьга	pendiente	Ohrring	boucle d'oreille			
+glasses	clothes	noun	A1	glasses	eynək	gözlük	очки	gafas	Brille	lunettes			
+sunglasses	clothes	noun	A1	sunglasses	günəş eynəyi	güneş gözlüğü	солнечные очки	gafas de sol	Sonnenbrille	lunettes de soleil			
+handbag	clothes	noun	A1	handbag	qadın çantası	el çantası	сумка	bolso	Handtasche	sac à main			
+button	clothes	noun	A1	button	düymə	düğme	пуговица	botón	Knopf	bouton			
+sleeve	clothes	noun	A1	sleeve	qol	kol (giysi)	рукав	manga	Ärmel	manche			
+collar	clothes	noun	A1	collar	yaxalıq	yaka	воротник	cuello (camisa)	Kragen	col			
+laundry	clothes	noun	A1	laundry	camaşır	çamaşır	стирка	colada	Wäsche	linge			
+size	clothes	noun	A1	size	ölçü	beden	размер	talla	Größe	taille			
+fashion	clothes	noun	A1	fashion	moda	moda	мода	moda	Mode	mode			
+engineer	jobs	noun	A2	engineer	mühəndis	mühendis	инженер	ingeniero	Ingenieur	ingénieur			
+lawyer	jobs	noun	A2	lawyer	vəkil	avukat	юрист	abogado	Anwalt	avocat			
+policeman	jobs	noun	A2	policeman	polis	polis memuru	полицейский	policía	Polizist	policier			
+firefighter	jobs	noun	A2	firefighter	yanğınsöndürən	itfaiyeci	пожарный	bombero	Feuerwehrmann	pompier			
+soldier	jobs	noun	A2	soldier	əsgər	asker	солдат	soldado	Soldat	soldat			
+pilot	jobs	noun	A2	pilot	pilot	pilot	пилот	piloto	Pilot	pilote			
+driver	jobs	noun	A2	driver	sürücü	şoför	водитель	conductor	Fahrer	chauffeur			
+farmer	jobs	noun	A2	farmer	fermer	çiftçi	фермер	agricultor	Bauer	agriculteur			
+baker	jobs	noun	A2	baker	çörəkçi	fırıncı	пекарь	panadero	Bäcker	boulanger			
+butcher	jobs	noun	A2	butcher	qəssab	kasap	мясник	carnicero	Metzger	boucher			
+waiter	jobs	noun	A2	waiter	ofisiant	garson	официант	camarero	Kellner	serveur			
+cashier	jobs	noun	A2	cashier	kassir	kasiyer	кассир	cajero	Kassierer	caissier			
+salesman	jobs	noun	A2	salesman	satıcı	satıcı (erkek)	продавец	vendedor	Verkäufer	vendeur			
+manager	jobs	noun	A2	manager	menecer	müdür	менеджер	gerente	Manager	directeur			
+secretary	jobs	noun	A2	secretary	katib	sekreter	секретарь	secretaria	Sekretärin	secrétaire			
+accountant	jobs	noun	A2	accountant	mühasib	muhasebeci	бухгалтер	contable	Buchhalter	comptable			
+banker	jobs	noun	A2	banker	bankir	bankacı	банкир	banquero	Bankier	banquier			
+journalist	jobs	noun	A2	journalist	jurnalist	gazeteci	журналист	periodista	Journalist	journaliste			
+writer	jobs	noun	A2	writer	yazıçı	yazar	писатель	escritor	Schriftsteller	écrivain			
+poet	jobs	noun	A2	poet	şair	şair (ozan)	поэт	poeta	Dichter	poète			
+painter	jobs	noun	A2	painter	rəssam	ressam	художник	pintor	Maler	peintre			
+musician	jobs	noun	A2	musician	musiqiçi	müzisyen	музыкант	músico	Musiker	musicien			
+singer	jobs	noun	A2	singer	müğənni	şarkıcı	певец	cantante	Sänger	chanteur			
+actor	jobs	noun	A2	actor	aktyor	aktör	актёр	actor	Schauspieler	acteur			
+dancer	jobs	noun	A2	dancer	rəqqas	dansçı	танцор	bailarín	Tänzer	danseur			
+photographer	jobs	noun	A2	photographer	fotoqraf	fotoğrafçı	фотограф	fotógrafo	Fotograf	photographe			
+architect	jobs	noun	A2	architect	memar	mimar	архитектор	arquitecto	Architekt	architecte			
+dentist	jobs	noun	A2	dentist	diş həkimi	diş hekimi	стоматолог	dentista	Zahnarzt	dentiste			
+pharmacist	jobs	noun	A2	pharmacist	əczaçı	eczacı	фармацевт	farmacéutico	Apotheker	pharmacien			
+vet	jobs	noun	A2	vet	baytar	veteriner	ветеринар	veterinario	Tierarzt	vétérinaire			
+electrician	jobs	noun	A2	electrician	elektrik	elektrikçi	электрик	electricista	Elektriker	électricien			
+plumber	jobs	noun	A2	plumber	santexnik	tesisatçı	сантехник	fontanero	Klempner	plombier			
+mechanic	jobs	noun	A2	mechanic	mexanik	tamirci	механик	mecánico	Mechaniker	mécanicien			
+carpenter	jobs	noun	A2	carpenter	dülgər	marangoz	плотник	carpintero	Tischler	menuisier			
+builder	jobs	noun	A2	builder	inşaatçı	inşaatçı (usta)	строитель	albañil	Bauarbeiter	maçon			
+tailor	jobs	noun	A2	tailor	dərzi	terzi	портной	sastre	Schneider	tailleur			
+hairdresser	jobs	noun	A2	hairdresser	bərbər	kuaför	парикмахер	peluquero	Friseur	coiffeur			
+sailor	jobs	noun	A2	sailor	dənizçi	denizci	моряк	marinero	Seemann	marin			
+fisherman	jobs	noun	A2	fisherman	balıqçı	balıkçı	рыбак	pescador	Fischer	pêcheur			
+translator	jobs	noun	A2	translator	tərcüməçi	tercüman	переводчик	traductor	Übersetzer	traducteur			
+programmer	jobs	noun	A2	programmer	proqramçı	programcı	программист	programador	Programmierer	programmeur			
+designer	jobs	noun	A2	designer	dizayner	tasarımcı	дизайнер	diseñador	Designer	designer			
+employee	jobs	noun	A2	employee	işçi	çalışan	сотрудник	empleado	Angestellter	employé			
+boss	jobs	noun	A2	boss	rəis	patron	начальник	jefe	Chef	patron			
+colleague	jobs	noun	A2	colleague	həmkar	meslektaş	коллега	colega	Kollege	collègue			
+worker	jobs	noun	A2	worker	fəhlə	işçi (emekçi)	рабочий	obrero	Arbeiter	ouvrier			
+job	jobs	noun	A2	job	iş	iş (meslek)	работа	trabajo	Arbeit	travail			
+career	jobs	noun	A2	career	karyera	kariyer	карьера	carrera	Karriere	carrière			
+salary	jobs	noun	A2	salary	maaş	maaş	зарплата	sueldo	Gehalt	salaire			
+office	jobs	noun	A2	office	ofis	ofis	офис	oficina	Büro	bureau			
+factory	jobs	noun	A2	factory	fabrik	fabrika	фабрика	fábrica	Fabrik	usine			
+meeting	jobs	noun	A2	meeting	iclas	toplantı	совещание	reunión	Besprechung	réunion			
+company	jobs	noun	A2	company	şirkət	şirket	компания	empresa	Firma	entreprise			
+street	city	noun	A1	street	küçə	sokak	улица	calle	Straße	rue			
+road	city	noun	A1	road	yol	yol (cadde)	дорога	carretera	Weg	route			
+shop	city	noun	A1	shop	dükan	dükkan	магазин	tienda	Laden	boutique			
+supermarket	city	noun	A1	supermarket	supermarket	süpermarket	супермаркет	supermercado	Supermarkt	supermarché			
+bank	city	noun	A1	bank	bank	banka	банк	banco	Bank	banque			
+post	city	noun	A1	post	poçt	postane	почта	correos	Post	poste			
+hospital	city	noun	A1	hospital	xəstəxana	hastane	больница	hospital	Krankenhaus	hôpital			
+pharmacy	city	noun	A1	pharmacy	aptek	eczane	аптека	farmacia	Apotheke	pharmacie			
+restaurant	city	noun	A1	restaurant	restoran	restoran	ресторан	restaurante	Restaurant	restaurant			
+bakery	city	noun	A1	bakery	çörək dükanı	fırın	пекарня	panadería	Bäckerei	boulangerie			
+cinema	city	noun	A1	cinema	kinoteatr	sinema	кинотеатр	cine	Kino	cinéma			
+theatre	city	noun	A1	theatre	teatr	tiyatro	театр	teatro	Theater	théâtre			
+museum	city	noun	A1	museum	muzey	müze	музей	museo	Museum	musée			
+church	city	noun	A1	church	kilsə	kilise	церковь	iglesia	Kirche	église			
+mosque	city	noun	A1	mosque	məscid	cami	мечеть	mezquita	Moschee	mosquée			
+station	city	noun	A1	station	stansiya	istasyon	станция	estación (tren)	Bahnhof	gare			
+traffic	city	noun	A1	traffic	nəqliyyat axını	trafik	движение	tráfico	Verkehr	circulation			
+crossing	city	noun	A1	crossing	keçid	geçit	переход	cruce	Überweg	passage piéton			
+corner	city	noun	A1	corner	künc	köşe	угол	esquina	Ecke	coin			
+building	city	noun	A1	building	bina	bina	здание	edificio	Gebäude	bâtiment			
+skyscraper	city	noun	A1	skyscraper	göydələn	gökdelen	небоскрёб	rascacielos	Wolkenkratzer	gratte-ciel			
+apartment	city	noun	A1	apartment	mənzil	daire	квартира	apartamento	Wohnung	appartement			
+neighborhood	city	noun	A1	neighborhood	məhəllə	mahalle	район	barrio	Viertel	quartier			
+downtown	city	noun	A1	downtown	şəhər mərkəzi	şehir merkezi	центр города	centro	Innenstadt	centre-ville			
+suburb	city	noun	A1	suburb	kənar məhəllə	banliyö	пригород	afueras	Vorort	banlieue			
+fountain	city	noun	A1	fountain	fəvvarə	çeşme	фонтан	fuente	Brunnen	fontaine			
+statue	city	noun	A1	statue	heykəl	heykel	статуя	estatua	Statue	statue			
+monument	city	noun	A1	monument	abidə	anıt	памятник	monumento	Denkmal	monument			
+tower	city	noun	A1	tower	qüllə	kule	башня	torre	Turm	tour			
+harbour	city	noun	A1	harbour	liman	liman	порт	puerto	Hafen	port			
+prison	city	noun	A1	prison	həbsxana	hapishane	тюрьма	cárcel	Gefängnis	prison			
+parking	city	noun	A1	parking	dayanacaq	otopark	парковка	aparcamiento	Parkplatz	parking			
+pavement	city	noun	A1	pavement	səki	kaldırım	тротуар	acera	Bürgersteig	trottoir			
+tunnel	city	noun	A1	tunnel	tunel	tünel	тоннель	túnel	Tunnel	tunnel			
+lamp	city	noun	A1	lamp	fənər (küçə)	sokak lambası	фонарь	farola	Laterne	lampadaire			
+sign	city	noun	A1	sign	lövhə	tabela	вывеска	letrero	Schild	panneau			
+address	city	noun	A1	address	ünvan	adres	адрес	dirección	Adresse	adresse			
+map	city	noun	A1	map	xəritə	harita	карта	mapa	Karte	carte			
+citizen	city	noun	A1	citizen	vətəndaş	vatandaş	гражданин	ciudadano	Bürger	citoyen			
+mayor	city	noun	A1	mayor	bələdiyyə sədri	belediye başkanı	мэр	alcalde	Bürgermeister	maire			
+car	transport	noun	A1	car	maşın	araba	машина	coche	Auto	voiture			
+bus	transport	noun	A1	bus	avtobus	otobüs	автобус	autobús	Bus	bus			
+tram	transport	noun	A1	tram	tramvay	tramvay	трамвай	tranvía	Straßenbahn	tramway			
+metro	transport	noun	A1	metro	metro	metro	метро	metro	U-Bahn	métro			
+taxi	transport	noun	A1	taxi	taksi	taksi	такси	taxi	Taxi	taxi			
+bicycle	transport	noun	A1	bicycle	velosiped	bisiklet	велосипед	bicicleta	Fahrrad	vélo			
+motorcycle	transport	noun	A1	motorcycle	motosiklet	motosiklet	мотоцикл	moto	Motorrad	moto (motocyclette)			
+truck	transport	noun	A1	truck	yük maşını	kamyon	грузовик	camión	Lastwagen	camion			
+van	transport	noun	A1	van	mikroavtobus	minibüs	фургон	furgoneta	Transporter	camionnette			
+plane	transport	noun	A1	plane	təyyarə	uçak	самолёт	avión	Flugzeug	avion			
+helicopter	transport	noun	A1	helicopter	helikopter	helikopter	вертолёт	helicóptero	Hubschrauber	hélicoptère			
+ship	transport	noun	A1	ship	gəmi	gemi	корабль	barco	Schiff	navire			
+boat	transport	noun	A1	boat	qayıq	tekne	лодка	bote	Boot	bateau			
+ferry	transport	noun	A1	ferry	bərə	feribot	паром	ferri	Fähre	ferry			
+submarine	transport	noun	A1	submarine	sualtı qayıq	denizaltı	подводная лодка	submarino	U-Boot	sous-marin			
+rocket	transport	noun	A1	rocket	raket	roket	ракета	cohete	Rakete	fusée			
+wheel	transport	noun	A1	wheel	təkər	tekerlek	колесо	rueda	Rad	roue			
+tyre	transport	noun	A1	tyre	şin	lastik	шина	neumático	Reifen	pneu			
+brake	transport	noun	A1	brake	əyləc	fren	тормоз	freno	Bremse	frein			
+horn	transport	noun	A1	horn	siqnal	korna	гудок	bocina	Hupe	klaxon			
+steeringwheel	transport	noun	A1	steering wheel	sükan	direksiyon	руль	volante	Lenkrad	volant			
+petrol	transport	noun	A1	petrol	benzin	benzin	бензин	gasolina	Benzin	essence			
+highway	transport	noun	A1	highway	magistral	otoyol	шоссе	autopista	Autobahn	autoroute			
+junction	transport	noun	A1	junction	yolayrıcı	kavşak	перекрёсток	cruce (vial)	Kreuzung	carrefour			
+trafficlight	transport	noun	A1	traffic light	işıqforu	trafik ışığı	светофор	semáforo	Ampel	feu rouge			
+speed	transport	noun	A1	speed	sürət	hız	скорость	velocidad	Geschwindigkeit	vitesse			
+passenger	transport	noun	A1	passenger	sərnişin	yolcu	пассажир	pasajero	Passagier	passager			
+platform	transport	noun	A1	platform	platforma	peron	платформа	andén	Bahnsteig	quai			
+timetable	transport	noun	A1	timetable	cədvəl	tarife	расписание	horario	Fahrplan	horaire			
+flight	transport	noun	A1	flight	uçuş	uçuş (sefer)	рейс	vuelo	Flug	vol			
+runway	transport	noun	A1	runway	uçuş zolağı	pist	взлётная полоса	pista	Landebahn	piste			
+boarding	transport	noun	A1	boarding	minmə	biniş	посадка	embarque	Einsteigen	embarquement			
+cabin	transport	noun	A1	cabin	kabina	kabin	салон	cabina	Kabine	cabine			
+captain	transport	noun	A1	captain	kapitan	kaptan	капитан	capitán	Kapitän	capitaine			
+anchor	transport	noun	A1	anchor	lövbər	çıpa	якорь	ancla	Anker	ancre			
+sail	transport	noun	A1	sail	yelkən	yelken	парус	vela (barco)	Segel	voile			
+football	sports	noun	A1	football	futbol	futbol	футбол	fútbol	Fußball	football			
+basketball	sports	noun	A1	basketball	basketbol	basketbol	баскетбол	baloncesto	Basketball	basket-ball			
+tennis	sports	noun	A1	tennis	tennis	tenis	теннис	tenis	Tennis	tennis			
+volleyball	sports	noun	A1	volleyball	voleybol	voleybol	волейбол	voleibol	Volleyball	volley-ball			
+cycling	sports	noun	A1	cycling	velosiped sürmə	bisiklet sürme	велоспорт	ciclismo	Radfahren	cyclisme			
+skiing	sports	noun	A1	skiing	xizək sürmə	kayak	лыжи	esquí	Skifahren	ski			
+boxing	sports	noun	A1	boxing	boks	boks	бокс	boxeo	Boxen	boxe			
+wrestling	sports	noun	A1	wrestling	güləş	güreş	борьба	lucha libre	Ringen (Sport)	lutte			
+golf	sports	noun	A1	golf	qolf	golf	гольф	golf	Golf	golf			
+chess	sports	noun	A1	chess	şahmat	satranç	шахматы	ajedrez	Schach	échecs			
+gymnastics	sports	noun	A1	gymnastics	gimnastika	jimnastik	гимнастика	gimnasia	Turnen	gymnastique			
+athletics	sports	noun	A1	athletics	atletika	atletizm	лёгкая атлетика	atletismo	Leichtathletik	athlétisme			
+yoga	sports	noun	A1	yoga	yoqa	yoga	йога	yoga	Yoga	yoga			
+fitness	sports	noun	A1	fitness	fitnes	fitness	фитнес	fitness	Fitness	remise en forme			
+exercise	sports	noun	A1	exercise	məşq (bədən)	egzersiz	упражнение	ejercicio	Übung (Sport)	exercice			
+match	sports	noun	A1	match	oyun (matç)	maç	матч	partido	Spiel (Wettkampf)	match			
+team	sports	noun	A1	team	komanda	takım	команда	equipo	Mannschaft	équipe			
+player	sports	noun	A1	player	oyunçu	oyuncu (sporcu)	игрок	jugador	Spieler	joueur			
+coach	sports	noun	A1	coach	məşqçi	antrenör	тренер	entrenador	Trainer	entraîneur			
+referee	sports	noun	A1	referee	hakim (idman)	hakem	судья (спорт)	árbitro	Schiedsrichter	arbitre			
+ball	sports	noun	A1	ball	top	top	мяч	pelota	Ball	ballon			
+racket	sports	noun	A1	racket	raket (tennis)	raket	ракетка	raqueta	Schläger	raquette			
+net	sports	noun	A1	net	tor	file	сетка	red	Netz	filet			
+stadium	sports	noun	A1	stadium	stadion	stadyum	стадион	estadio	Stadion	stade			
+pitch	sports	noun	A1	pitch	meydança	saha	поле	campo	Spielfeld	terrain			
+pool	sports	noun	A1	pool	hovuz	havuz	бассейн	piscina	Schwimmbad	piscine			
+medal	sports	noun	A1	medal	medal	madalya	медаль	medalla	Medaille	médaille			
+trophy	sports	noun	A1	trophy	kubok	kupa	кубок	trofeo	Pokal	trophée			
+champion	sports	noun	A1	champion	çempion	şampiyon	чемпион	campeón	Meister	champion			
+fan	sports	noun	A1	fan	azarkeş	taraftar	болельщик	aficionado	Fan	supporter			
+training	sports	noun	A1	training	təlim	antrenman	тренировка	entrenamiento	Training	entraînement			
+helmet	sports	noun	A1	helmet	dəbilqə	kask	шлем	casco	Helm	casque			
+skates	sports	noun	A1	skates	konki	paten	коньки	patines	Schlittschuhe	patins			
+ambulance	health	noun	A2	ambulance	təcili yardım	ambulans	скорая помощь	ambulancia	Krankenwagen	ambulance			
+medicine	health	noun	A2	medicine	dərman	ilaç	лекарство	medicina	Medikament	médicament			
+pill	health	noun	A2	pill	həb	hap	таблетка	pastilla	Tablette	comprimé			
+injection	health	noun	A2	injection	iynə vurma	iğne (enjeksiyon)	укол	inyección	Spritze	piqûre			
+vaccine	health	noun	A2	vaccine	peyvənd	aşı	вакцина	vacuna	Impfstoff	vaccin			
+bandage	health	noun	A2	bandage	bint	sargı	бинт	venda	Verband	bandage			
+fever	health	noun	A2	fever	hərarət	ateş	температура (жар)	fiebre	Fieber	fièvre			
+flu	health	noun	A2	flu	qrip	grip	грипп	gripe	Grippe	grippe			
+headache	health	noun	A2	headache	baş ağrısı	baş ağrısı (migren)	головная боль	dolor de cabeza	Kopfschmerzen	mal de tête			
+toothache	health	noun	A2	toothache	diş ağrısı	diş ağrısı (çürük)	зубная боль	dolor de muelas	Zahnschmerzen	mal de dents			
+stomachache	health	noun	A2	stomachache	qarın ağrısı	karın ağrısı	боль в животе	dolor de estómago	Bauchschmerzen	mal au ventre			
+pain	health	noun	A2	pain	ağrı	ağrı	боль	dolor	Schmerz	douleur			
+wound	health	noun	A2	wound	yara	yara	рана	herida	Wunde	blessure			
+injury	health	noun	A2	injury	zədə	yaralanma	травма	lesión	Verletzung	blessure grave			
+bruise	health	noun	A2	bruise	göyərmə	çürük (morluk)	синяк	moretón	Bluterguss	bleu			
+allergy	health	noun	A2	allergy	allergiya	alerji	аллергия	alergia	Allergie	allergie			
+infection	health	noun	A2	infection	infeksiya	enfeksiyon	инфекция	infección	Infektion	infection			
+disease	health	noun	A2	disease	xəstəlik	hastalık	болезнь	enfermedad	Krankheit	maladie			
+virus	health	noun	A2	virus	virus	virüs	вирус	virus	Virus	virus			
+symptom	health	noun	A2	symptom	simptom	belirti	симптом	síntoma	Symptom	symptôme			
+diagnosis	health	noun	A2	diagnosis	diaqnoz	teşhis	диагноз	diagnóstico	Diagnose	diagnostic			
+operation	health	noun	A2	operation	əməliyyat	ameliyat	операция	operación	Operation	opération			
+surgeon	health	noun	A2	surgeon	cərrah	cerrah	хирург	cirujano	Chirurg	chirurgien			
+clinic	health	noun	A2	clinic	klinika	klinik	клиника	clínica	Klinik	clinique			
+prescription	health	noun	A2	prescription	resept	reçete	рецепт (врача)	receta médica	Rezept	ordonnance			
+appointment	health	noun	A2	appointment	qəbul (həkimə)	randevu	приём (у врача)	cita	Termin	rendez-vous			
+thermometer	health	noun	A2	thermometer	termometr	termometre	градусник	termómetro	Thermometer	thermomètre			
+crutch	health	noun	A2	crutch	qoltuqağacı	koltuk değneği	костыль	muleta	Krücke	béquille			
+vitamin	health	noun	A2	vitamin	vitamin	vitamin	витамин	vitamina	Vitamin	vitamine			
+diet	health	noun	A2	diet	pəhriz	diyet	диета	dieta	Diät	régime			
+stress	health	noun	A2	stress	stress	stres	стресс	estrés	Stress	stress			
+exhaustion	health	noun	A2	exhaustion	tükənmə	bitkinlik	истощение	agotamiento	Erschöpfung	épuisement			
+recovery	health	noun	A2	recovery	sağalma	iyileşme	выздоровление	recuperación	Genesung	guérison			
+dentistry	health	noun	A2	dentistry	stomatologiya	diş hekimliği	стоматология	odontología	Zahnmedizin	dentisterie			
+cavity	health	noun	A2	cavity	diş çürüməsi	diş çürüğü	кариес	caries	Karies	carie			
+mask	health	noun	A2	mask	maska	maske	маска	mascarilla	Maske	masque			
+hygiene	health	noun	A2	hygiene	gigiyena	hijyen	гигиена	higiene	Hygiene	hygiène			
+face	body	noun	A2	face	üz	yüz	лицо	cara	Gesicht	visage			
+hair	body	noun	A2	hair	saç	saç	волосы	pelo	Haar	cheveu			
+eye	body	noun	A2	eye	göz	göz	глаз	ojo	Auge	œil			
+ear	body	noun	A2	ear	qulaq	kulak	ухо	oreja	Ohr	oreille			
+nose	body	noun	A2	nose	burun	burun	нос	nariz	Nase	nez			
+mouth	body	noun	A2	mouth	ağız	ağız	рот	boca	Mund	bouche			
+tooth	body	noun	A2	tooth	diş	diş	зуб	diente	Zahn	dent			
+lip	body	noun	A2	lip	dodaq	dudak	губа	labio	Lippe	lèvre			
+cheek	body	noun	A2	cheek	yanaq	yanak	щека	mejilla	Wange	joue			
+chin	body	noun	A2	chin	çənə	çene	подбородок	barbilla	Kinn	menton			
+neck	body	noun	A2	neck	boyun	boyun	шея	cuello	Hals	cou			
+throat	body	noun	A2	throat	boğaz	boğaz	горло	garganta	Rachen	gorge			
+hand	body	noun	A2	hand	əl	el	кисть	mano	Hand	main			
+wrist	body	noun	A2	wrist	bilək	bilek	запястье	muñeca	Handgelenk	poignet			
+thumb	body	noun	A2	thumb	baş barmaq	başparmak	большой палец	pulgar	Daumen	pouce			
+nail	body	noun	A2	nail	dırnaq	tırnak	ноготь	uña	Fingernagel	ongle			
+chest	body	noun	A2	chest	sinə	göğüs	грудь	pecho	Brust	poitrine			
+back	body	noun	A2	back	kürək	sırt	спина	espalda	Rücken	dos			
+waist	body	noun	A2	waist	bel	bel	талия	cintura	Taille	taille (corps)			
+hip	body	noun	A2	hip	çanaq	kalça	бедро (таз)	cadera	Hüfte	hanche			
+leg	body	noun	A2	leg	ayaq	bacak	нога	pierna	Bein	jambe			
+knee	body	noun	A2	knee	diz	diz	колено	rodilla	Knie	genou			
+ankle	body	noun	A2	ankle	topuq	ayak bileği	лодыжка	tobillo	Knöchel	cheville			
+foot	body	noun	A2	foot	pəncə	ayak	стопа	pie	Fuß	pied			
+toe	body	noun	A2	toe	ayaq barmağı	ayak parmağı	палец ноги	dedo del pie	Zeh	orteil			
+heel	body	noun	A2	heel	daban	topuk	пятка	talón	Ferse	talon			
+skin	body	noun	A2	skin	dəri	cilt	кожа	piel	Haut	peau			
+bone	body	noun	A2	bone	sümük	kemik	кость	hueso	Knochen	os			
+blood	body	noun	A2	blood	qan	kan	кровь	sangre	Blut	sang			
+brain	body	noun	A2	brain	beyin	beyin	мозг	cerebro	Gehirn	cerveau			
+lung	body	noun	A2	lung	ağciyər	akciğer	лёгкое	pulmón	Lunge	poumon			
+liver	body	noun	A2	liver	qaraciyər	karaciğer	печень	hígado	Leber	foie			
+kidney	body	noun	A2	kidney	böyrək	böbrek	почка	riñón	Niere	rein			
+vein	body	noun	A2	vein	damar	damar	вена	vena	Vene	veine			
+beard	body	noun	A2	beard	saqqal	sakal	борода	barba	Bart	barbe			
+moustache	body	noun	A2	moustache	bığ	bıyık	усы	bigote	Schnurrbart	moustache			
+eyelash	body	noun	A2	eyelash	kirpik	kirpik	ресница	pestaña	Wimper	cil			
+palm	body	noun	A2	palm	ovuc	avuç	ладонь	palma	Handfläche	paume			
+fist	body	noun	A2	fist	yumruq	yumruk	кулак	puño	Faust	poing			
+belly	body	noun	A2	belly	qarın	karın	живот	barriga	Bauch	ventre			
+phone	tech	noun	A2	phone	telefon	telefon	телефон	teléfono	Telefon	téléphone			
+tablet	tech	noun	A2	tablet	planşet	tablet	планшет	tableta	Tablet	tablette			
+screen	tech	noun	A2	screen	ekran	ekran	экран	pantalla	Bildschirm	écran			
+keyboard	tech	noun	A2	keyboard	klaviatura	klavye	клавиатура	teclado	Tastatur	clavier			
+mouse	tech	noun	A2	mouse	siçan (kompüter)	fare (bilgisayar)	мышь (компьютерная)	ratón (ordenador)	Maus (Computer)	souris (ordinateur)			
+printer	tech	noun	A2	printer	printer	yazıcı	принтер	impresora	Drucker	imprimante			
+headphones	tech	noun	A2	headphones	qulaqlıq	kulaklık	наушники	auriculares	Kopfhörer	casque audio			
+microphone	tech	noun	A2	microphone	mikrofon	mikrofon	микрофон	micrófono	Mikrofon	microphone			
+battery	tech	noun	A2	battery	batareya	pil	батарея	batería	Batterie	batterie			
+charger	tech	noun	A2	charger	şarj cihazı	şarj aleti	зарядка	cargador	Ladegerät	chargeur			
+cable	tech	noun	A2	cable	kabel	kablo	кабель	cable	Kabel	câble			
+plug	tech	noun	A2	plug	ştepsel	fiş	вилка (розетка)	enchufe	Stecker	prise (fiche)			
+socket	tech	noun	A2	socket	rozetka	priz	розетка	toma de corriente	Steckdose	prise murale			
+television	tech	noun	A2	television	televizor	televizyon	телевизор	televisión	Fernseher	télévision			
+radio	tech	noun	A2	radio	radio	radyo	радио	radio	Radio	radio			
+internet	tech	noun	A2	internet	internet	internet	интернет	internet	Internet	internet			
+website	tech	noun	A2	website	vebsayt	web sitesi	веб-сайт	sitio web	Webseite	site web			
+message	tech	noun	A2	message	mesaj	mesaj	сообщение	mensaje	Nachricht	message			
+password	tech	noun	A2	password	parol	şifre	пароль	contraseña	Passwort	mot de passe			
+username	tech	noun	A2	username	istifadəçi adı	kullanıcı adı	имя пользователя	nombre de usuario	Benutzername	nom d'utilisateur			
+account	tech	noun	A2	account	hesab	hesap	аккаунт	cuenta	Konto	compte			
+app	tech	noun	A2	app	tətbiq	uygulama	приложение	aplicación	App	application			
+program	tech	noun	A2	program	proqram	program	программа	programa	Programm	programme			
+file	tech	noun	A2	file	fayl	dosya	файл	archivo	Datei	fichier			
+folder	tech	noun	A2	folder	qovluq	klasör	папка	carpeta	Ordner	dossier			
+document	tech	noun	A2	document	sənəd	belge	документ	documento	Dokument	document			
+photo	tech	noun	A2	photo	foto	fotoğraf	фото	foto	Foto	photo			
+video	tech	noun	A2	video	video	video	видео	vídeo	Video	vidéo			
+icon	tech	noun	A2	icon	ikon	simge	значок	icono	Symbol	icône			
+menu	tech	noun	A2	menu	menyu	menü	меню	menú	Menü	menu			
+wifi	tech	noun	A2	wifi	Wi-Fi	Wi-Fi	вай-фай	wifi	WLAN	wifi			
+data	tech	noun	A2	data	məlumat	veri	данные	datos	Daten	données			
+database	tech	noun	A2	database	verilənlər bazası	veri tabanı	база данных	base de datos	Datenbank	base de données			
+code	tech	noun	A2	code	kod	kod	код	código	Code	code			
+robot	tech	noun	A2	robot	robot	robot	робот	robot	Roboter	robot			
+drone	tech	noun	A2	drone	dron	dron	дрон	dron	Drohne	drone			
+satellite	tech	noun	A2	satellite	peyk	uydu	спутник	satélite	Satellit	satellite			
+chip	tech	noun	A2	chip	çip	çip	чип	chip	Chip	puce			
+sensor	tech	noun	A2	sensor	sensor	sensör	датчик	sensor	Sensor	capteur			
+machine	tech	noun	A2	machine	maşın (aparat)	makine	машина (механизм)	máquina	Maschine	machine			
+device	tech	noun	A2	device	cihaz	cihaz (aygıt)	устройство	dispositivo	Gerät	appareil			
+tool	tech	noun	A2	tool	alət	alet	инструмент	herramienta	Werkzeug	outil			
+invention	tech	noun	A2	invention	ixtira	icat	изобретение	invento	Erfindung	invention			
+bulb	tech	noun	A2	bulb	lampa	ampul	лампочка	bombilla	Glühbirne	ampoule			
+switch	tech	noun	A2	switch	açar	anahtar (elektrik)	выключатель	interruptor	Schalter	interrupteur			
+wire	tech	noun	A2	wire	tel	tel (kablo)	провод	alambre	Draht	fil métallique			
+magnet	tech	noun	A2	magnet	maqnit	mıknatıs	магнит	imán	Magnet	aimant			
+laser	tech	noun	A2	laser	lazer	lazer	лазер	láser	Laser	laser			
+telescope	tech	noun	A2	telescope	teleskop	teleskop	телескоп	telescopio	Teleskop	télescope			
+microscope	tech	noun	A2	microscope	mikroskop	mikroskop	микроскоп	microscopio	Mikroskop	microscope			
+calculator	tech	noun	A2	calculator	kalkulyator	hesap makinesi	калькулятор	calculadora	Taschenrechner	calculatrice			
+clock	tech	noun	A2	clock	divar saatı	duvar saati	настенные часы	reloj de pared	Wanduhr	horloge			
+alarm	tech	noun	A2	alarm	zəngli saat	çalar saat	будильник	despertador	Wecker	réveil			
+online	tech	noun	A2	online	onlayn	çevrimiçi	онлайн	en línea	online	en ligne			
+digital	tech	noun	A2	digital	rəqəmsal	dijital	цифровой	digital	digital	numérique			
+second	time	noun	A1	second	saniyə	saniye	секунда	segundo	Sekunde	seconde			
+minute	time	noun	A1	minute	dəqiqə	dakika	минута	minuto	Minute	minute			
+hour	time	noun	A1	hour	saat (vaxt)	saat (süre)	час	hora	Stunde	heure			
+day	time	noun	A1	day	gün	gün	день	día	Tag	jour			
+week	time	noun	A1	week	həftə	hafta	неделя	semana	Woche	semaine			
+month	time	noun	A1	month	ay	ay (takvim)	месяц	mes	Monat	mois			
+year	time	noun	A1	year	il	yıl	год	año	Jahr	an			
+noon	time	noun	A1	noon	günorta	öğle	полдень	mediodía	Mittag	midi			
+evening	time	noun	A1	evening	axşam	akşam	вечер	noche (atardecer)	Abend	soir			
+night	time	noun	A1	night	gecə	gece	ночь	noche	Nacht	nuit			
+midnight	time	noun	A1	midnight	gecə yarısı	gece yarısı	полночь	medianoche	Mitternacht	minuit			
+today	time	noun	A1	today	bu gün	bugün	сегодня	hoy	heute	aujourd'hui			
+yesterday	time	noun	A1	yesterday	dünən	dün	вчера	ayer	gestern	hier			
+tonight	time	noun	A1	tonight	bu gecə	bu gece	сегодня вечером	esta noche	heute Nacht	ce soir			
+weekend	time	noun	A1	weekend	həftə sonu	hafta sonu	выходные	fin de semana	Wochenende	week-end			
+monday	time	noun	A1	Monday	bazar ertəsi	pazartesi	понедельник	lunes	Montag	lundi			
+tuesday	time	noun	A1	Tuesday	çərşənbə axşamı	salı	вторник	martes	Dienstag	mardi			
+wednesday	time	noun	A1	Wednesday	çərşənbə	çarşamba	среда	miércoles	Mittwoch	mercredi			
+thursday	time	noun	A1	Thursday	cümə axşamı	perşembe	четверг	jueves	Donnerstag	jeudi			
+friday	time	noun	A1	Friday	cümə	cuma	пятница	viernes	Freitag	vendredi			
+saturday	time	noun	A1	Saturday	şənbə	cumartesi	суббота	sábado	Samstag	samedi			
+january	time	noun	A1	January	yanvar	ocak	январь	enero	Januar	janvier			
+february	time	noun	A1	February	fevral	şubat	февраль	febrero	Februar	février			
+march	time	noun	A1	March	mart	mart	март	marzo	März	mars			
+april	time	noun	A1	April	aprel	nisan	апрель	abril	April	avril			
+may	time	noun	A1	May	may	mayıs	май	mayo	Mai	mai			
+june	time	noun	A1	June	iyun	haziran	июнь	junio	Juni	juin			
+july	time	noun	A1	July	iyul	temmuz	июль	julio	Juli	juillet			
+august	time	noun	A1	August	avqust	ağustos	август	agosto	August	août			
+september	time	noun	A1	September	sentyabr	eylül	сентябрь	septiembre	September	septembre			
+october	time	noun	A1	October	oktyabr	ekim	октябрь	octubre	Oktober	octobre			
+november	time	noun	A1	November	noyabr	kasım	ноябрь	noviembre	November	novembre			
+december	time	noun	A1	December	dekabr	aralık	декабрь	diciembre	Dezember	décembre			
+spring	time	noun	A1	spring	yaz əvvəli	ilkbahar	весна	primavera	Frühling	printemps			
+autumn	time	noun	A1	autumn	payız	sonbahar	осень	otoño	Herbst	automne			
+calendar	time	noun	A1	calendar	təqvim	takvim	календарь	calendario	Kalender	calendrier			
+moment	time	noun	A1	moment	an	an (lahza)	момент	momento	Augenblick	moment			
+past	time	noun	A1	past	keçmiş	geçmiş	прошлое	pasado	Vergangenheit	passé			
+present	time	noun	A1	present	indiki zaman	şimdiki zaman	настоящее	presente	Gegenwart	présent			
+century	time	noun	A1	century	əsr	yüzyıl	век	siglo	Jahrhundert	siècle			
+decade	time	noun	A1	decade	onillik	on yıl	десятилетие	década	Jahrzehnt	décennie			
+schedule	time	noun	A1	schedule	cədvəl (iş)	program (zaman)	график	calendario (horario)	Zeitplan	emploi du temps			
+deadline	time	noun	A1	deadline	son tarix	son tarih	срок	plazo	Frist	date limite			
+zero	time	noun	A1	zero	sıfır	sıfır	ноль	cero	null	zéro			
+two	time	noun	A1	two	iki	iki	два	dos	zwei	deux			
+three	time	noun	A1	three	üç	üç	три	tres	drei	trois			
+four	time	noun	A1	four	dörd	dört	четыре	cuatro	vier	quatre			
+five	time	noun	A1	five	beş	beş	пять	cinco	fünf	cinq			
+six	time	noun	A1	six	altı	altı	шесть	seis	sechs	six			
+seven	time	noun	A1	seven	yeddi	yedi	семь	siete	sieben	sept			
+eight	time	noun	A1	eight	səkkiz	sekiz	восемь	ocho	acht	huit			
+nine	time	noun	A1	nine	doqquz	dokuz	девять	nueve	neun	neuf			
+ten	time	noun	A1	ten	on	on	десять	diez	zehn	dix			
+twenty	time	noun	A1	twenty	iyirmi	yirmi	двадцать	veinte	zwanzig	vingt			
+thirty	time	noun	A1	thirty	otuz	otuz	тридцать	treinta	dreißig	trente			
+fifty	time	noun	A1	fifty	əlli	elli	пятьдесят	cincuenta	fünfzig	cinquante			
+thousand	time	noun	A1	thousand	min	bin	тысяча	mil	tausend	mille			
+million	time	noun	A1	million	milyon	milyon	миллион	millón	Million	million			
+half	time	noun	A1	half	yarım	yarım	половина	mitad	Hälfte	moitié			
+number	time	noun	A1	number	rəqəm	sayı	число	número	Zahl	nombre			
+percent	time	noun	A1	percent	faiz	yüzde	процент	por ciento	Prozent	pour cent			
+class	school	noun	A1	class	sinif	sınıf	класс	clase	Klasse	classe			
+classroom	school	noun	A1	classroom	sinif otağı	derslik	классная комната	aula	Klassenzimmer	salle de classe			
+homework	school	noun	A1	homework	ev tapşırığı	ev ödevi	домашнее задание	deberes	Hausaufgaben	devoirs			
+exam	school	noun	A1	exam	imtahan	sınav	экзамен	examen	Prüfung	examen (épreuve)			
+test	school	noun	A1	test	test	test	тест	prueba	Test	contrôle			
+mark	school	noun	A1	mark	qiymət	not	оценка	nota	Note	note (scolaire)			
+book	school	noun	A1	book	kitab	kitap	книга	libro	Buch	livre			
+notebook	school	noun	A1	notebook	dəftər	defter	тетрадь	cuaderno	Heft	cahier			
+page	school	noun	A1	page	səhifə	sayfa	страница	página	Seite	page			
+pen	school	noun	A1	pen	qələm	kalem (tükenmez)	ручка	bolígrafo	Kugelschreiber	stylo			
+eraser	school	noun	A1	eraser	pozan	silgi	ластик	goma de borrar	Radiergummi	gomme			
+ruler	school	noun	A1	ruler	xətkeş	cetvel	линейка	regla	Lineal	règle			
+scissors	school	noun	A1	scissors	qayçı	makas	ножницы	tijeras	Schere	ciseaux			
+glue	school	noun	A1	glue	yapışqan	yapıştırıcı	клей	pegamento	Kleber	colle			
+chalk	school	noun	A1	chalk	təbaşir	tebeşir	мел	tiza	Kreide	craie			
+desk	school	noun	A1	desk	parta	sıra	парта	pupitre	Schulbank	pupitre			
+chair	school	noun	A1	chair	stul	sandalye	стул	silla	Stuhl	chaise			
+dictionary	school	noun	A1	dictionary	lüğət	sözlük	словарь	diccionario	Wörterbuch	dictionnaire			
+grammar	school	noun	A1	grammar	qrammatika	dilbilgisi	грамматика	gramática	Grammatik	grammaire			
+vocabulary	school	noun	A1	vocabulary	söz ehtiyatı	kelime hazinesi	словарный запас	vocabulario	Wortschatz	vocabulaire			
+language	school	noun	A1	language	dil (nitq)	dil (konuşma)	язык (речь)	idioma	Sprache	langue (idiome)			
+word	school	noun	A1	word	söz	kelime	слово	palabra	Wort	mot			
+sentence	school	noun	A1	sentence	cümlə	cümle	предложение	oración	Satz	phrase			
+letter	school	noun	A1	letter	hərf	harf	буква	letra	Buchstabe	lettre			
+alphabet	school	noun	A1	alphabet	əlifba	alfabe	алфавит	alfabeto	Alphabet	alphabet			
+paragraph	school	noun	A1	paragraph	abzas	paragraf	абзац	párrafo	Absatz	paragraphe			
+essay	school	noun	A1	essay	esse	kompozisyon	сочинение	ensayo	Aufsatz	rédaction			
+poem	school	noun	A1	poem	şeir	şiir	стихотворение	poema	Gedicht	poème			
+subject	school	noun	A1	subject	fənn	ders (konu)	предмет	asignatura	Fach	matière			
+mathematics	school	noun	A1	mathematics	riyaziyyat	matematik	математика	matemáticas	Mathematik	mathématiques			
+chemistry	school	noun	A1	chemistry	kimya	kimya	химия	química	Chemie	chimie			
+biology	school	noun	A1	biology	biologiya	biyoloji	биология	biología	Biologie	biologie			
+geography	school	noun	A1	geography	coğrafiya	coğrafya	география	geografía	Geographie	géographie			
+literature	school	noun	A1	literature	ədəbiyyat	edebiyat	литература	literatura	Literatur	littérature			
+music	school	noun	A1	music	musiqi	müzik	музыка	música	Musik	musique			
+art	school	noun	A1	art	incəsənət	sanat	искусство	arte	Kunst	art			
+university	school	noun	A1	university	universitet	üniversite	университет	universidad	Universität	université			
+degree	school	noun	A1	degree	dərəcə	derece (diploma)	степень	título	Abschluss	diplôme			
+certificate	school	noun	A1	certificate	sertifikat	sertifika	сертификат	certificado	Zertifikat	certificat			
+scholarship	school	noun	A1	scholarship	təqaüd	burs	стипендия	beca	Stipendium	bourse			
+lecture	school	noun	A1	lecture	mühazirə	konferans (ders)	лекция	conferencia (clase)	Vorlesung	cours magistral			
+seminar	school	noun	A1	seminar	seminar	seminer	семинар	seminario	Seminar	séminaire			
+course	school	noun	A1	course	kurs	kurs	курс	curso	Kurs	cours (formation)			
+playground	school	noun	A1	playground	oyun meydançası	oyun alanı	игровая площадка	patio de recreo	Spielplatz	cour de récréation			
+principal	school	noun	A1	principal	direktor (məktəb)	okul müdürü	директор школы	director	Schulleiter	directeur d'école			
+kindergarten	school	noun	A1	kindergarten	uşaq bağçası	anaokulu	детский сад	jardín de infancia	Kindergarten	maternelle			
+cash	shopping	noun	A1	cash	nağd pul	nakit para	наличные деньги	dinero en efectivo	Bargeld (Geld)	argent liquide			
+coin	shopping	noun	A1	coin	sikkə	madeni para	монета	moneda	Münze	pièce			
+note	shopping	noun	A1	note	əskinas	banknot	банкнота	billete (dinero)	Geldschein	billet de banque			
+bill	shopping	noun	A1	bill	hesab (restoran)	hesap (fatura)	счёт	cuenta (restaurante)	Rechnung	addition			
+receipt	shopping	noun	A1	receipt	çek	fiş (makbuz)	чек	recibo	Quittung	reçu			
+discount	shopping	noun	A1	discount	endirim	indirim	скидка	descuento	Rabatt	réduction			
+sale	shopping	noun	A1	sale	satış (endirim)	satış (indirim)	распродажа	rebajas	Ausverkauf	soldes			
+customer	shopping	noun	A1	customer	müştəri	müşteri	покупатель	cliente	Kunde	client			
+shopkeeper	shopping	noun	A1	shopkeeper	dükançı	esnaf	торговец	tendero	Ladenbesitzer	commerçant			
+basket	shopping	noun	A1	basket	səbət	sepet	корзина	cesta	Korb	panier			
+trolley	shopping	noun	A1	trolley	alış-veriş arabası	market arabası	тележка	carrito	Einkaufswagen	chariot			
+queue	shopping	noun	A1	queue	növbə	kuyruk	очередь	cola	Schlange	file d'attente			
+shelf	shopping	noun	A1	shelf	rəf	raf	полка	estante	Regal	étagère			
+label	shopping	noun	A1	label	etiket	etiket	этикетка	etiqueta	Etikett	étiquette			
+brand	shopping	noun	A1	brand	marka	marka	бренд	marca	Marke	marque			
+delivery	shopping	noun	A1	delivery	çatdırılma	teslimat	доставка	entrega	Lieferung	livraison			
+refund	shopping	noun	A1	refund	geri ödəmə	iade	возврат денег	reembolso	Rückerstattung	remboursement			
+guarantee	shopping	noun	A1	guarantee	zəmanət	garanti	гарантия	garantía	Garantie	garantie			
+shoppingmall	shopping	noun	A1	shopping mall	ticarət mərkəzi	alışveriş merkezi	торговый центр	centro comercial	Einkaufszentrum	centre commercial			
+store	shopping	noun	A1	store	mağaza	mağaza	магазин (сеть)	almacén	Geschäft	magasin			
+stall	shopping	noun	A1	stall	piştaxta	tezgâh	прилавок	puesto	Stand	étal			
+bargain	shopping	noun	A1	bargain	sərfəli alış	kelepir	выгодная покупка	ganga	Schnäppchen	bonne affaire			
+cheque	shopping	noun	A1	cheque	çek (bank)	çek (banka)	чек (банковский)	cheque	Scheck	chèque			
+tax	shopping	noun	A1	tax	vergi	vergi	налог	impuesto	Steuer	impôt			
+debt	shopping	noun	A1	debt	borc	borç	долг	deuda	Schulden	dette			
+income	shopping	noun	A1	income	gəlir (maaş)	gelir	доход	ingresos	Einkommen	revenu			
+cost	shopping	noun	A1	cost	dəyər (xərc)	maliyet	стоимость	coste	Kosten	coût			
+shopping	shopping	noun	A1	shopping	alış-veriş	alışveriş	шоппинг	compras	Einkaufen	courses			
+visa	travel	noun	A2	visa	viza	vize	виза	visa	Visum	visa			
+border	travel	noun	A2	border	sərhəd	sınır	граница	frontera	Grenze	frontière			
+tour	travel	noun	A2	tour	tur	tur	тур	excursión	Rundfahrt	visite guidée			
+trip	travel	noun	A2	trip	səfər	gezi	поездка (короткая)	viaje corto	Ausflug	excursion			
+cruise	travel	noun	A2	cruise	kruiz	gemi turu	круиз	crucero	Kreuzfahrt	croisière			
+camping	travel	noun	A2	camping	düşərgə	kamp	кемпинг	camping	Zelten	camping			
+tent	travel	noun	A2	tent	çadır	çadır	палатка	tienda de campaña	Zelt	tente			
+sleepingbag	travel	noun	A2	sleeping bag	yataq kisəsi	uyku tulumu	спальный мешок	saco de dormir	Schlafsack	sac de couchage			
+compass	travel	noun	A2	compass	kompas	pusula	компас	brújula	Kompass	boussole			
+beach	travel	noun	A2	beach	çimərlik	plaj	пляж	playa	Strand	plage			
+coast	travel	noun	A2	coast	sahil	kıyı	побережье	costa	Küste	côte			
+reception	travel	noun	A2	reception	resepsiya	resepsiyon	ресепшен	recepción	Rezeption	réception			
+room	travel	noun	A2	room	otaq	oda	комната	habitación	Zimmer	chambre			
+view	travel	noun	A2	view	mənzərə	manzara	вид	vista	Aussicht	vue			
+ticketoffice	travel	noun	A2	ticket office	bilet kassası	bilet gişesi	касса	taquilla	Kasse (Fahrkarten)	guichet			
+guidebook	travel	noun	A2	guidebook	bələdçi kitabı	rehber kitap	путеводитель	guía de viaje	Reiseführer	guide de voyage			
+postcard	travel	noun	A2	postcard	açıqca	kartpostal	открытка	postal	Postkarte	carte postale			
+adventure	travel	noun	A2	adventure	macəra	macera	приключение	aventura	Abenteuer	aventure			
+explorer	travel	noun	A2	explorer	kaşif	kâşif	исследователь	explorador	Entdecker	explorateur			
+local	travel	noun	A2	local	yerli	yerli (bölgesel)	местный	local	einheimisch	local (du pays)			
+native	travel	noun	A2	native	doğma	yerli (doğuştan)	коренной	nativo	gebürtig	natif			
+currency	travel	noun	A2	currency	valyuta	döviz	валюта	divisa	Währung	devise			
+exchange	travel	noun	A2	exchange	mübadilə	değişim	обмен	cambio de divisas	Umtausch	change (devises)			
+delay	travel	noun	A2	delay	gecikmə	gecikme	задержка	retraso	Verspätung	retard			
+arrival	travel	noun	A2	arrival	gəliş	varış (geliş)	прибытие	llegada	Ankunft	arrivée			
+waterfall	travel	noun	A2	waterfall	şəlalə	şelale	водопад	cascada	Wasserfall	cascade			
+cave	travel	noun	A2	cave	mağara	mağara	пещера	cueva	Höhle	grotte			
+volcano	travel	noun	A2	volcano	vulkan	yanardağ	вулкан	volcán	Vulkan	volcan			
+glacier	travel	noun	A2	glacier	buzlaq	buzul	ледник	glaciar	Gletscher	glacier			
+canyon	travel	noun	A2	canyon	kanyon	kanyon	каньон	cañón	Schlucht	canyon			
+cliff	travel	noun	A2	cliff	qaya	uçurum	утёс	acantilado	Klippe	falaise			
+bay	travel	noun	A2	bay	körfəz	körfez	залив	bahía	Bucht	baie			
+peninsula	travel	noun	A2	peninsula	yarımada	yarımada	полуостров	península	Halbinsel	péninsule			
+capital	travel	noun	A2	capital	paytaxt	başkent	столица	capital	Hauptstadt	capitale			
+country	travel	noun	A2	country	ölkə	ülke	страна	país	Land	pays			
+continent	travel	noun	A2	continent	qitə	kıta	континент	continente	Kontinent	continent			
+bread	food	noun	A1	bread	çörək	ekmek	хлеб	pan	Brot	pain			
+rice	food	noun	A1	rice	düyü	pirinç	рис	arroz	Reis	riz			
+pasta	food	noun	A1	pasta	makaron	makarna	макароны	pasta	Nudeln	pâtes			
+soup	food	noun	A1	soup	şorba	çorba	суп	sopa	Suppe	soupe			
+salad	food	noun	A1	salad	salat	salata	салат	ensalada	Salat	salade			
+sandwich	food	noun	A1	sandwich	sendviç	sandviç	бутерброд	bocadillo	Sandwich	sandwich			
+pizza	food	noun	A1	pizza	pizza	pizza	пицца	pizza	Pizza	pizza			
+egg	food	noun	A1	egg	yumurta	yumurta	яйцо	huevo	Ei	œuf			
+meat	food	noun	A1	meat	ət	et	мясо	carne	Fleisch	viande			
+beef	food	noun	A1	beef	mal əti	dana eti	говядина	ternera	Rindfleisch	bœuf			
+lamb	food	noun	A1	lamb	quzu əti	kuzu eti	баранина	cordero	Lammfleisch	agneau			
+pork	food	noun	A1	pork	donuz əti	domuz eti	свинина	cerdo	Schweinefleisch	porc			
+fish	food	noun	A1	fish	balıq	balık	рыба	pescado	Fisch	poisson			
+shrimp	food	noun	A1	shrimp	krevet	karides	креветка	gamba	Garnele	crevette			
+sausage	food	noun	A1	sausage	kolbasa	sosis	колбаса	salchicha	Wurst	saucisse			
+ham	food	noun	A1	ham	vetçina	jambon	ветчина	jamón	Schinken	jambon			
+milk	food	noun	A1	milk	süd	süt	молоко	leche	Milch	lait			
+yogurt	food	noun	A1	yogurt	qatıq	yoğurt	йогурт	yogur	Joghurt	yaourt			
+cream	food	noun	A1	cream	qaymaq	krema	сливки	nata	Sahne	crème			
+icecream	food	noun	A1	ice cream	dondurma	dondurma	мороженое	helado	Eis	glace			
+cake	food	noun	A1	cake	tort	pasta (kek)	торт	tarta	Kuchen	gâteau			
+biscuit	food	noun	A1	biscuit	peçenye	bisküvi	печенье	galleta	Keks	biscuit			
+candy	food	noun	A1	candy	konfet	şeker (tatlı)	конфета	caramelo	Bonbon	bonbon			
+jam	food	noun	A1	jam	mürəbbə	reçel	варенье	mermelada	Marmelade	confiture			
+flour	food	noun	A1	flour	un	un	мука	harina	Mehl	farine			
+oil	food	noun	A1	oil	yağ (bitki)	sıvı yağ	масло (растительное)	aceite	Öl	huile			
+vinegar	food	noun	A1	vinegar	sirkə	sirke	уксус	vinagre	Essig	vinaigre			
+sauce	food	noun	A1	sauce	sous	sos	соус	salsa	Soße	sauce			
+garlic	food	noun	A1	garlic	sarımsaq	sarımsak	чеснок	ajo	Knoblauch	ail			
+potato	food	noun	A1	potato	kartof	patates	картофель	patata	Kartoffel	pomme de terre			
+tomato	food	noun	A1	tomato	pomidor	domates	помидор	tomate	Tomate	tomate			
+carrot	food	noun	A1	carrot	yerkökü	havuç	морковь	zanahoria	Karotte	carotte			
+eggplant	food	noun	A1	eggplant	badımcan	patlıcan	баклажан	berenjena	Aubergine	aubergine			
+cauliflower	food	noun	A1	cauliflower	gül kələm	karnabahar	цветная капуста	coliflor	Blumenkohl	chou-fleur			
+spinach	food	noun	A1	spinach	ispanaq	ıspanak	шпинат	espinaca	Spinat	épinard			
+lettuce	food	noun	A1	lettuce	kahı	marul	салат-латук	lechuga	Kopfsalat	laitue			
+mushroom	food	noun	A1	mushroom	göbələk	mantar	гриб	champiñón	Pilz	champignon			
+corn	food	noun	A1	corn	qarğıdalı	mısır	кукуруза	maíz	Mais	maïs			
+bean	food	noun	A1	bean	lobya	fasulye	фасоль	judía	Bohne	haricot			
+pea	food	noun	A1	pea	noxud	bezelye	горох	guisante	Erbse	petit pois			
+pumpkin	food	noun	A1	pumpkin	boranı	balkabağı	тыква	calabaza	Kürbis	citrouille			
+orange	food	noun	A1	orange	portağal	portakal	апельсин	naranja	Orange	orange			
+banana	food	noun	A1	banana	banan	muz	банан	plátano	Banane	banane			
+grape	food	noun	A1	grape	üzüm	üzüm	виноград	uva	Traube	raisin			
+pear	food	noun	A1	pear	armud	armut	груша	pera	Birne	poire			
+peach	food	noun	A1	peach	şaftalı	şeftali	персик	melocotón	Pfirsich	pêche			
+plum	food	noun	A1	plum	gavalı	erik	слива	ciruela	Pflaume	prune			
+cherry	food	noun	A1	cherry	albalı	kiraz	вишня	cereza	Kirsche	cerise			
+apricot	food	noun	A1	apricot	ərik	kayısı	абрикос	albaricoque	Aprikose	abricot			
+pomegranate	food	noun	A1	pomegranate	nar	nar	гранат	granada	Granatapfel	grenade			
+watermelon	food	noun	A1	watermelon	qarpız	karpuz	арбуз	sandía	Wassermelone	pastèque			
+melon	food	noun	A1	melon	yemiş	kavun	дыня	melón	Honigmelone	melon			
+fig	food	noun	A1	fig	əncir	incir	инжир	higo	Feige	figue			
+walnut	food	noun	A1	walnut	qoz	ceviz	грецкий орех	nuez	Walnuss	noix			
+almond	food	noun	A1	almond	badam	badem	миндаль	almendra	Mandel	amande			
+hazelnut	food	noun	A1	hazelnut	fındıq	fındık	фундук	avellana	Haselnuss	noisette			
+peanut	food	noun	A1	peanut	yer fındığı	yer fıstığı	арахис	cacahuete	Erdnuss	cacahuète			
+raisin	food	noun	A1	raisin	kişmiş	kuru üzüm	изюм	pasa	Rosine	raisin sec			
+water	food	noun	A1	water	su	su	вода	agua	Wasser	eau			
+tea	food	noun	A1	tea	çay (içki)	çay (içecek)	чай	té	Tee	thé			
+juice	food	noun	A1	juice	şirə	meyve suyu	сок	zumo	Saft	jus			
+soda	food	noun	A1	soda	qazlı su	gazoz	газировка	refresco	Limonade	soda			
+beer	food	noun	A1	beer	pivə	bira	пиво	cerveza	Bier	bière			
+wine	food	noun	A1	wine	şərab	şarap	вино	vino	Wein	vin			
+lunch	food	noun	A1	lunch	nahar	öğle yemeği	обед	almuerzo	Mittagessen	déjeuner			
+dinner	food	noun	A1	dinner	şam yeməyi	akşam yemeği	ужин	cena	Abendessen	dîner			
+snack	food	noun	A1	snack	qəlyanaltı	atıştırmalık	закуска (перекус)	tentempié	Imbiss	en-cas			
+dessert	food	noun	A1	dessert	desert (şirniyyat)	tatlı	десерт	postre	Nachtisch	dessert			
+meal	food	noun	A1	meal	yemək (vədə)	öğün	приём пищи	comida (ración)	Mahlzeit	repas			
+recipe	food	noun	A1	recipe	resept (yemək)	yemek tarifi	рецепт (кулинарный)	receta de cocina	Rezept (Kochen)	recette			
+kebab	food	noun	A1	kebab	kabab	kebap	шашлык	brocheta	Kebab	kebab			
+dumpling	food	noun	A1	dumpling	düşbərə	mantı	пельмень	empanadilla	Teigtasche	raviole			
+honeycomb	food	noun	A1	honeycomb	bal pətəyi	bal peteği	соты	panal	Wabe	rayon de miel			
+house	home	noun	A1	house	ev	ev (müstakil)	дом	casa	Haus	maison			
+home	home	noun	A1	home	yuva	yuva (ev)	домашний очаг	hogar	Zuhause	foyer			
+bedroom	home	noun	A1	bedroom	yataq otağı	yatak odası	спальня	dormitorio	Schlafzimmer	chambre à coucher			
+bathroom	home	noun	A1	bathroom	vanna otağı	banyo	ванная	baño	Badezimmer	salle de bain			
+livingroom	home	noun	A1	living room	qonaq otağı	oturma odası	гостиная	salón	Wohnzimmer	salon			
+diningroom	home	noun	A1	dining room	yemək otağı	yemek odası	столовая	comedor	Esszimmer	salle à manger			
+toilet	home	noun	A1	toilet	tualet	tuvalet	туалет	inodoro	Toilette	toilettes			
+hall	home	noun	A1	hall	dəhliz	koridor	коридор	pasillo	Flur	couloir			
+door	home	noun	A1	door	qapı	kapı	дверь	puerta	Tür	porte			
+floor	home	noun	A1	floor	döşəmə	zemin	пол	suelo	Boden	sol			
+ceiling	home	noun	A1	ceiling	tavan	tavan	потолок	techo	Decke (Raum)	plafond			
+roof	home	noun	A1	roof	dam	çatı	крыша	tejado	Dach	toit			
+stairs	home	noun	A1	stairs	pilləkən	merdiven (iç)	лестница (в доме)	escaleras	Treppe	escalier			
+balcony	home	noun	A1	balcony	balkon	balkon	балкон	balcón	Balkon	balcon			
+basement	home	noun	A1	basement	zirzəmi	bodrum	подвал	sótano	Keller	sous-sol			
+attic	home	noun	A1	attic	çardaq	çatı katı	чердак	desván	Dachboden	grenier			
+fence	home	noun	A1	fence	hasar	çit	забор	valla	Zaun	clôture			
+yard	home	noun	A1	yard	həyət	avlu	двор	patio	Hof	cour			
+chimney	home	noun	A1	chimney	baca	baca	дымоход	chimenea	Schornstein	cheminée			
+furniture	home	noun	A1	furniture	mebel	mobilya	мебель	muebles	Möbel	meubles			
+table	home	noun	A1	table	masa	masa	стол	mesa	Tisch	table			
+sofa	home	noun	A1	sofa	divan	kanepe	диван	sofá	Sofa	canapé			
+armchair	home	noun	A1	armchair	kreslo	koltuk	кресло	sillón	Sessel	fauteuil			
+bed	home	noun	A1	bed	çarpayı	yatak	кровать	cama	Bett	lit			
+mattress	home	noun	A1	mattress	döşək	şilte	матрас	colchón	Matratze	matelas			
+wardrobe	home	noun	A1	wardrobe	şkaf	gardırop	шкаф	armario	Kleiderschrank	armoire			
+drawer	home	noun	A1	drawer	siyirtmə	çekmece	ящик	cajón	Schublade	tiroir			
+carpet	home	noun	A1	carpet	xalça	halı	ковёр	alfombra	Teppich	tapis			
+curtain	home	noun	A1	curtain	pərdə	perde	занавеска	cortina	Vorhang	rideau			
+cushion	home	noun	A1	cushion	yastıqcıq	minder	подушка (диванная)	cojín	Kissen (Sofa)	coussin			
+fridge	home	noun	A1	fridge	soyuducu	buzdolabı	холодильник	nevera	Kühlschrank	réfrigérateur			
+freezer	home	noun	A1	freezer	dondurucu	derin dondurucu	морозильник	congelador	Gefrierschrank	congélateur			
+microwave	home	noun	A1	microwave	mikrodalğalı soba	mikrodalga fırın	микроволновка	microondas	Mikrowelle	micro-ondes			
+kettle	home	noun	A1	kettle	çaydan	su ısıtıcısı	чайник	hervidor	Wasserkocher	bouilloire			
+teapot	home	noun	A1	teapot	dəm çaynik	demlik	заварочный чайник	tetera	Teekanne	théière			
+pot	home	noun	A1	pot	qazan	tencere	кастрюля	olla	Topf	casserole			
+pan	home	noun	A1	pan	tava	tava	сковорода	sartén	Pfanne	poêle			
+plate	home	noun	A1	plate	boşqab	tabak	тарелка	plato	Teller	assiette			
+bowl	home	noun	A1	bowl	kasa	kase	миска	cuenco	Schüssel	bol			
+cup	home	noun	A1	cup	fincan	fincan	чашка	taza	Tasse	tasse			
+glass	home	noun	A1	glass	stəkan	bardak	стакан	vaso	Glas	verre			
+fork	home	noun	A1	fork	çəngəl	çatal	вилка	tenedor	Gabel	fourchette			
+spoon	home	noun	A1	spoon	qaşıq	kaşık	ложка	cuchara	Löffel	cuillère			
+chopsticks	home	noun	A1	chopsticks	çubuqlar	yemek çubukları	палочки	palillos	Stäbchen	baguettes			
+tray	home	noun	A1	tray	sini	tepsi	поднос	bandeja	Tablett	plateau			
+jar	home	noun	A1	jar	banka	kavanoz	банка	tarro	Glas (Gefäß)	bocal			
+lid	home	noun	A1	lid	qapaq	kapak	крышка	tapa	Deckel	couvercle			
+sink	home	noun	A1	sink	rakovina	lavabo	раковина	fregadero	Spüle	évier			
+tap	home	noun	A1	tap	kran	musluk	кран	grifo	Wasserhahn	robinet			
+bath	home	noun	A1	bath	vanna	küvet	ванна	bañera	Badewanne	baignoire			
+shower	home	noun	A1	shower	duş	duş	душ	ducha	Dusche	douche			
+towel	home	noun	A1	towel	dəsmal	havlu	полотенце	toalla	Handtuch	serviette			
+soap	home	noun	A1	soap	sabun	sabun	мыло	jabón	Seife	savon			
+shampoo	home	noun	A1	shampoo	şampun	şampuan	шампунь	champú	Shampoo	shampooing			
+toothbrush	home	noun	A1	toothbrush	diş fırçası	diş fırçası	зубная щётка	cepillo de dientes	Zahnbürste	brosse à dents			
+toothpaste	home	noun	A1	toothpaste	diş pastası	diş macunu	зубная паста	pasta de dientes	Zahnpasta	dentifrice			
+comb	home	noun	A1	comb	daraq	tarak	расчёска	peine	Kamm	peigne			
+razor	home	noun	A1	razor	ülgüc	jilet	бритва	maquinilla	Rasierer	rasoir			
+brush	home	noun	A1	brush	fırça	fırça	щётка	cepillo	Bürste	brosse			
+sponge	home	noun	A1	sponge	süngər	sünger	губка	esponja	Schwamm	éponge			
+broom	home	noun	A1	broom	süpürgə	süpürge	метла	escoba	Besen	balai			
+bucket	home	noun	A1	bucket	vedrə	kova	ведро	cubo	Eimer	seau			
+rubbish	home	noun	A1	rubbish	zibil	çöp	мусор	basura	Müll	ordures			
+bin	home	noun	A1	bin	zibil qutusu	çöp kutusu	мусорное ведро	papelera	Mülleimer	poubelle			
+washingmachine	home	noun	A1	washing machine	paltaryuyan maşın	çamaşır makinesi	стиральная машина	lavadora	Waschmaschine	machine à laver			
+iron	home	noun	A1	iron	ütü	ütü (alet)	утюг	plancha	Bügeleisen	fer à repasser			
+heater	home	noun	A1	heater	qızdırıcı	ısıtıcı	обогреватель	calefactor	Heizung	chauffage			
+frame	home	noun	A1	frame	çərçivə	çerçeve	рамка	marco	Rahmen	cadre			
+vase	home	noun	A1	vase	güldan	vazo	ваза	jarrón	Vase	vase			
+painting	home	noun	A1	painting	rəsm əsəri	tablo	картина (живопись)	cuadro	Gemälde	tableau (peinture)			
+toy	home	noun	A1	toy	oyuncaq	oyuncak	игрушка	juguete	Spielzeug	jouet			
+teddybear	home	noun	A1	teddy bear	ayıcıq	oyuncak ayı	плюшевый мишка	osito de peluche	Teddybär	nounours			
+puzzle	home	noun	A1	puzzle	tapmaca	yapboz	пазл	rompecabezas	Puzzle	puzzle			
+dice	home	noun	A1	dice	zər	zar	кубик	dado	Würfel	dé			
+cards	home	noun	A1	cards	kartlar (oyun)	iskambil	игральные карты	naipes	Spielkarten	cartes à jouer			
+balloon	home	noun	A1	balloon	şar	balon	воздушный шар	globo	Luftballon	ballon (gonflable)			
+kite	home	noun	A1	kite	uçurtma	uçurtma	воздушный змей	cometa	Drachen	cerf-volant			
+swing	home	noun	A1	swing	yelləncək	salıncak	качели	columpio	Schaukel	balançoire			
+slide	home	noun	A1	slide	sürüşkən	kaydırak	горка	tobogán	Rutsche	toboggan			
+rope	home	noun	A1	rope	ip	ip	верёвка	cuerda	Seil	corde			
+string	home	noun	A1	string	sap	sicim	нитка	hilo	Faden	ficelle			
+thread	home	noun	A1	thread	sap (tikiş)	dikiş ipliği	нитки (для шитья)	hilo de coser	Nähgarn	fil à coudre			
+tape	home	noun	A1	tape	lent	bant	скотч	cinta adhesiva	Klebeband	ruban adhésif			
+paper	home	noun	A1	paper	kağız	kâğıt	бумага	papel	Papier	papier			
+envelope	home	noun	A1	envelope	zərf	zarf	конверт	sobre	Umschlag	enveloppe			
+stamp	home	noun	A1	stamp	marka (poçt)	pul (posta)	марка	sello	Briefmarke	timbre			
+parcel	home	noun	A1	parcel	bağlama	koli	посылка	paquete	Paket	colis			
+box	home	noun	A1	box	qutu	kutu	коробка	caja	Kiste	boîte			
+lock	home	noun	A1	lock	qıfıl	kilit	замок (дверной)	cerradura	Schloss (Tür)	serrure			
+screw	home	noun	A1	screw	vint	vida	винт	tornillo	Schraube	vis			
+saw	home	noun	A1	saw	mişar	testere	пила	sierra	Säge	scie			
+drill	home	noun	A1	drill	buruq	matkap	дрель	taladro	Bohrer	perceuse			
+axe	home	noun	A1	axe	balta	balta	топор	hacha	Axt	hache			
+rake	home	noun	A1	rake	dırmıq	tırmık	грабли	rastrillo	Harke	râteau			
+hose	home	noun	A1	hose	şlanq	hortum	шланг	manguera	Schlauch	tuyau			
+wheelbarrow	home	noun	A1	wheelbarrow	araba (bağ)	el arabası	тачка	carretilla	Schubkarre	brouette			
+torch	home	noun	A1	torch	fənər	el feneri	фонарик	linterna	Taschenlampe	lampe de poche			
+sun	nature	noun	A1	sun	günəş	güneş	солнце	sol	Sonne	soleil			
+moon	nature	noun	A1	moon	ay (səma)	ay (gök)	луна	luna	Mond	lune			
+star	nature	noun	A1	star	ulduz	yıldız	звезда	estrella	Stern	étoile			
+sky	nature	noun	A1	sky	səma	gökyüzü	небо	cielo	Himmel	ciel			
+earth	nature	noun	A1	earth	yer kürəsi	dünya	земля	tierra	Erde	terre			
+world	nature	noun	A1	world	dünya (aləm)	dünya (cihan)	мир	mundo	Welt	monde			
+sea	nature	noun	A1	sea	dəniz	deniz	море	mar	Meer	mer			
+lake	nature	noun	A1	lake	göl	göl	озеро	lago	See	lac			
+pond	nature	noun	A1	pond	gölməçə	gölet	пруд	estanque	Teich	étang			
+stream	nature	noun	A1	stream	çay (kiçik)	dere	ручей	arroyo	Bach	ruisseau			
+tide	nature	noun	A1	tide	qabarma	gelgit	прилив	marea	Gezeiten	marée			
+sand	nature	noun	A1	sand	qum	kum	песок	arena	Sand	sable			
+stone	nature	noun	A1	stone	daş	taş	камень	piedra	Stein	pierre			
+rock	nature	noun	A1	rock	qaya (böyük)	kaya	скала	roca	Fels	roche			
+hill	nature	noun	A1	hill	təpə	tepe	холм	colina	Hügel	colline			
+field	nature	noun	A1	field	tarla	tarla	поле (сельское)	campo (agrícola)	Feld	champ			
+meadow	nature	noun	A1	meadow	çəmən	çayır	луг	prado	Wiese	prairie			
+grass	nature	noun	A1	grass	ot	çimen	трава	hierba	Gras	herbe			
+tree	nature	noun	A1	tree	ağac	ağaç	дерево	árbol	Baum	arbre			
+leaf	nature	noun	A1	leaf	yarpaq	yaprak	лист	hoja	Blatt	feuille			
+branch	nature	noun	A1	branch	budaq	dal	ветка	rama	Ast	branche			
+trunk	nature	noun	A1	trunk	gövdə	gövde	ствол	tronco	Stamm	tronc			
+seed	nature	noun	A1	seed	toxum	tohum	семя	semilla	Samen	graine			
+bush	nature	noun	A1	bush	kol	çalı	куст	arbusto	Busch	buisson			
+rose	nature	noun	A1	rose	gül	gül (çiçek)	роза	rosa	Rose	rose			
+tulip	nature	noun	A1	tulip	lalə	lale	тюльпан	tulipán	Tulpe	tulipe			
+sunflower	nature	noun	A1	sunflower	günəbaxan	ayçiçeği	подсолнух	girasol	Sonnenblume	tournesol			
+daisy	nature	noun	A1	daisy	çobanyastığı	papatya	ромашка	margarita	Gänseblümchen	marguerite			
+oak	nature	noun	A1	oak	palıd	meşe	дуб	roble	Eiche	chêne			
+pine	nature	noun	A1	pine	şam ağacı	çam	сосна	pino	Kiefer	pin			
+palmtree	nature	noun	A1	palm tree	xurma ağacı	palmiye	пальма	palmera	Palme	palmier			
+moss	nature	noun	A1	moss	mamır	yosun (karada)	мох	musgo	Moos	mousse			
+wood	nature	noun	A1	wood	odun	odun	древесина	madera	Holz	bois			
+air	nature	noun	A1	air	hava (nəfəs)	hava (soluk)	воздух	aire	Luft	air			
+wind	nature	noun	A1	wind	külək	rüzgâr	ветер	viento	Wind	vent			
+storm	nature	noun	A1	storm	fırtına	fırtına	буря	tormenta	Sturm	tempête			
+rain	nature	noun	A1	rain	yağış	yağmur	дождь	lluvia	Regen	pluie			
+snow	nature	noun	A1	snow	qar	kar	снег	nieve	Schnee	neige			
+ice	nature	noun	A1	ice	buz	buz	лёд	hielo	Eis (gefroren)	glace (gelée)			
+fog	nature	noun	A1	fog	duman	sis	туман	niebla	Nebel	brouillard			
+frost	nature	noun	A1	frost	şaxta	ayaz	мороз	escarcha	Frost	gel			
+flood	nature	noun	A1	flood	sel	sel (taşkın)	наводнение	inundación	Überschwemmung	inondation			
+drought	nature	noun	A1	drought	quraqlıq	kuraklık	засуха	sequía	Dürre	sécheresse			
+smoke	nature	noun	A1	smoke	tüstü	duman (is)	дым	humo	Rauch	fumée			
+ash	nature	noun	A1	ash	kül	kül	пепел	ceniza	Asche	cendre			
+dust	nature	noun	A1	dust	toz	toz	пыль	polvo	Staub	poussière			
+mud	nature	noun	A1	mud	palçıq	çamur	грязь	barro	Schlamm	boue			
+puddle	nature	noun	A1	puddle	gölməçə (yağış)	su birikintisi	лужа	charco	Pfütze	flaque			
+climate	nature	noun	A1	climate	iqlim	iklim	климат	clima (región)	Klima	climat			
+sunrise	nature	noun	A1	sunrise	gün doğuşu	gün doğumu	восход	amanecer	Sonnenaufgang	lever du soleil			
+sunset	nature	noun	A1	sunset	gün batımı	gün batımı (gurup)	закат	atardecer	Sonnenuntergang	coucher du soleil			
+darkness	nature	noun	A1	darkness	qaranlıq (gecə)	karanlık (gece)	темнота	oscuridad	Dunkelheit	obscurité			
+galaxy	nature	noun	A1	galaxy	qalaktika	gökada	галактика	galaxia	Galaxie	galaxie			
+space	nature	noun	A1	space	kosmos	uzay	космос	espacio	Weltraum	espace			
+astronaut	nature	noun	A1	astronaut	astronavt	astronot	астронавт	astronauta	Astronaut	astronaute			
+wildlife	nature	noun	A1	wildlife	vəhşi təbiət	yaban hayatı	дикая природа	fauna silvestre	Wildtiere	faune sauvage			
+landscape	nature	noun	A1	landscape	mənzərə (təbiət)	peyzaj	пейзаж	paisaje	Landschaft	paysage			
+horizon	nature	noun	A1	horizon	üfüq	ufuk	горизонт	horizonte	Horizont	horizon			
+dog	animals	noun	A1	dog	it	it	собака	perro	Hund	chien			
+cat	animals	noun	A1	cat	pişik	kedi	кошка	gato	Katze	chat			
+horse	animals	noun	A1	horse	at	at	лошадь	caballo	Pferd	cheval			
+cow	animals	noun	A1	cow	inək	inek	корова	vaca	Kuh	vache			
+sheep	animals	noun	A1	sheep	qoyun	koyun	овца	oveja	Schaf	mouton			
+goat	animals	noun	A1	goat	keçi	keçi	коза	cabra	Ziege	chèvre			
+pig	animals	noun	A1	pig	donuz	domuz	свинья	cerdo (animal)	Schwein	cochon			
+donkey	animals	noun	A1	donkey	eşşək	eşek	осёл	burro	Esel	âne			
+duck	animals	noun	A1	duck	ördək	ördek	утка	pato	Ente	canard			
+goose	animals	noun	A1	goose	qaz	kaz	гусь	ganso	Gans	oie			
+turkey	animals	noun	A1	turkey	hindtoyuğu	hindi	индюк	pavo	Truthahn	dinde			
+bird	animals	noun	A1	bird	quş	kuş	птица	pájaro	Vogel	oiseau			
+rat	animals	noun	A1	rat	siçovul	sıçan	крыса	rata	Ratte	rat			
+bear	animals	noun	A1	bear	ayı	ayı	медведь	oso	Bär	ours			
+fox	animals	noun	A1	fox	tülkü	tilki	лиса	zorro	Fuchs	renard			
+deer	animals	noun	A1	deer	maral	geyik	олень	ciervo	Hirsch	cerf			
+hare	animals	noun	A1	hare	dovşan (çöl)	yabani tavşan	заяц	liebre	Hase	lièvre			
+hedgehog	animals	noun	A1	hedgehog	kirpi	kirpi	ёж	erizo	Igel	hérisson			
+bat	animals	noun	A1	bat	yarasa	yarasa	летучая мышь	murciélago	Fledermaus	chauve-souris			
+frog	animals	noun	A1	frog	qurbağa	kurbağa	лягушка	rana	Frosch	grenouille			
+snake	animals	noun	A1	snake	ilan	yılan	змея	serpiente	Schlange (Tier)	serpent			
+lizard	animals	noun	A1	lizard	kərtənkələ	kertenkele	ящерица	lagarto	Eidechse	lézard			
+crocodile	animals	noun	A1	crocodile	timsah	timsah	крокодил	cocodrilo	Krokodil	crocodile			
+whale	animals	noun	A1	whale	balina	balina	кит	ballena	Wal	baleine			
+seal	animals	noun	A1	seal	suitisi	fok	тюлень	foca	Robbe	phoque			
+octopus	animals	noun	A1	octopus	səkkizayaqlı	ahtapot	осьминог	pulpo	Krake	pieuvre			
+crab	animals	noun	A1	crab	xərçəng (dəniz)	yengeç	краб	cangrejo	Krabbe	crabe			
+jellyfish	animals	noun	A1	jellyfish	meduza	denizanası	медуза	medusa	Qualle	méduse			
+starfish	animals	noun	A1	starfish	dəniz ulduzu	deniz yıldızı	морская звезда	estrella de mar	Seestern	étoile de mer			
+salmon	animals	noun	A1	salmon	qızıl balıq	somon	лосось	salmón	Lachs	saumon			
+goldfish	animals	noun	A1	goldfish	qızıl balıqcıq	japon balığı	золотая рыбка	pez dorado	Goldfisch	poisson rouge			
+bee	animals	noun	A1	bee	arı	arı	пчела	abeja	Biene	abeille			
+ant	animals	noun	A1	ant	qarışqa	karınca	муравей	hormiga	Ameise	fourmi			
+mosquito	animals	noun	A1	mosquito	ağcaqanad	sivrisinek	комар	mosquito	Mücke	moustique			
+wasp	animals	noun	A1	wasp	eşşəkarısı	eşek arısı	оса	avispa	Wespe	guêpe			
+beetle	animals	noun	A1	beetle	böcək (qabıqlı)	böcek (zırhlı)	жук	escarabajo	Käfer	scarabée			
+worm	animals	noun	A1	worm	qurd	solucan	червь	gusano	Wurm	ver			
+snail	animals	noun	A1	snail	ilbiz	salyangoz	улитка	caracol	Schnecke	escargot			
+ladybird	animals	noun	A1	ladybird	gün böcəyi	uğur böceği	божья коровка	mariquita	Marienkäfer	coccinelle			
+cricket	animals	noun	A1	cricket	çəyirtkə	cırcır böceği	сверчок	grillo	Grille	grillon			
+grasshopper	animals	noun	A1	grasshopper	cırcırama	çekirge	кузнечик	saltamontes	Heuschrecke	sauterelle			
+dragonfly	animals	noun	A1	dragonfly	iynəcə	yusufçuk	стрекоза	libélula	Libelle	libellule			
+owl	animals	noun	A1	owl	bayquş	baykuş	сова	búho	Eule	hibou			
+crow	animals	noun	A1	crow	qarğa	karga	ворона	cuervo	Krähe	corbeau			
+pigeon	animals	noun	A1	pigeon	göyərçin	güvercin	голубь	paloma	Taube	pigeon			
+sparrow	animals	noun	A1	sparrow	sərçə	serçe	воробей	gorrión	Spatz	moineau			
+swan	animals	noun	A1	swan	qu quşu	kuğu	лебедь	cisne	Schwan	cygne			
+stork	animals	noun	A1	stork	leylək	leylek	аист	cigüeña	Storch	cigogne			
+peacock	animals	noun	A1	peacock	tovuz quşu	tavus kuşu	павлин	pavo real	Pfau	paon			
+nightingale	animals	noun	A1	nightingale	bülbül	bülbül	соловей	ruiseñor	Nachtigall	rossignol			
+seagull	animals	noun	A1	seagull	qağayı	martı	чайка	gaviota	Möwe	mouette			
+hawk	animals	noun	A1	hawk	şahin	şahin (kuş)	ястреб	halcón	Habicht	faucon			
+vulture	animals	noun	A1	vulture	leş quşu	akbaba	гриф	buitre	Geier	vautour			
+bull	animals	noun	A1	bull	buğa	boğa	бык	toro	Stier	taureau			
+calf	animals	noun	A1	calf	dana	buzağı	телёнок	ternero	Kalb	veau			
+puppy	animals	noun	A1	puppy	küçük it	köpek yavrusu	щенок	cachorro (perro)	Welpe	chiot			
+kitten	animals	noun	A1	kitten	pişik balası	kedi yavrusu	котёнок	gatito	Kätzchen	chaton			
+foal	animals	noun	A1	foal	quzu at balası	tay	жеребёнок	potro	Fohlen	poulain			
+rooster	animals	noun	A1	rooster	xoruz	horoz	петух	gallo	Hahn	coq			
+hen	animals	noun	A1	hen	ana toyuq	tavuk (dişi)	курица (самка)	gallina	Henne	poule			
+chick	animals	noun	A1	chick	cücə	civciv	цыплёнок	pollito	Küken	poussin			
+sheepdog	animals	noun	A1	sheepdog	çoban iti	çoban köpeği	овчарка	perro pastor	Schäferhund	chien de berger			
+cheetah	animals	noun	A1	cheetah	bəbir (sürətli)	çita	гепард	guepardo	Gepard	guépard			
+leopard	animals	noun	A1	leopard	bəbir	leopar	леопард	leopardo	Leopard	léopard			
+panther	animals	noun	A1	panther	panter	panter	пантера	pantera	Panther	panthère			
+jaguar	animals	noun	A1	jaguar	yaquar	jaguar	ягуар	jaguar	Jaguar	jaguar			
+rhinoceros	animals	noun	A1	rhinoceros	kərgədan	gergedan	носорог	rinoceronte	Nashorn	rhinocéros			
+hippopotamus	animals	noun	A1	hippopotamus	begemot	su aygırı	бегемот	hipopótamo	Nilpferd	hippopotame			
+gorilla	animals	noun	A1	gorilla	qorilla	goril	горилла	gorila	Gorilla	gorille			
+chimpanzee	animals	noun	A1	chimpanzee	şimpanze	şempanze	шимпанзе	chimpancé	Schimpanse	chimpanzé			
+kangaroo	animals	noun	A1	kangaroo	kenquru	kanguru	кенгуру	canguro	Känguru	kangourou			
+koala	animals	noun	A1	koala	koala	koala	коала	koala	Koala	koala			
+panda	animals	noun	A1	panda	panda	panda	панда	panda	Panda	panda			
+polarbear	animals	noun	A1	polar bear	ağ ayı	kutup ayısı	белый медведь	oso polar	Eisbär	ours polaire			
+reindeer	animals	noun	A1	reindeer	şimal maralı	ren geyiği	северный олень	reno	Rentier	renne			
+buffalo	animals	noun	A1	buffalo	camış	manda	буйвол	búfalo	Büffalo	buffle			
+moose	animals	noun	A1	moose	sığın	büyük geyik	лось	alce	Elch	élan			
+otter	animals	noun	A1	otter	su samuru	su samuru (susamuru)	выдра	nutria	Otter	loutre			
+beaver	animals	noun	A1	beaver	qunduz	kunduz	бобёр	castor	Biber	castor			
+mole	animals	noun	A1	mole	köstəbək	köstebek	крот	topo	Maulwurf	taupe			
+raccoon	animals	noun	A1	raccoon	yenot	rakun	енот	mapache	Waschbär	raton laveur			
+animal	animals	noun	A1	animal	heyvan	hayvan	животное	animal	Tier	animal			
+wildanimal	animals	noun	A1	wild animal	vəhşi heyvan	yabani hayvan	дикое животное	animal salvaje	Wildtier	animal sauvage			
+zoo	animals	noun	A1	zoo	zoopark	hayvanat bahçesi	зоопарк	zoo	Zoo	zoo			
+cage	animals	noun	A1	cage	qəfəs	kafes	клетка	jaula	Käfig	cage			
+nest	animals	noun	A1	nest	yuva (quş)	yuva (kuş)	гнездо	nido	Nest	nid			
+wing	animals	noun	A1	wing	qanad	kanat	крыло	ala	Flügel	aile			
+paw	animals	noun	A1	paw	pəncə (heyvan)	pati	лапа	pata	Pfote	patte			
+claw	animals	noun	A1	claw	caynaq	pençe	коготь	garra	Kralle	griffe			
+beak	animals	noun	A1	beak	dimdik	gaga	клюв	pico	Schnabel	bec			
+fur	animals	noun	A1	fur	xəz	kürk	мех	pelaje	Fell	fourrure			
+tusk	animals	noun	A1	tusk	dişdiş	fildişi	бивень	colmillo	Stoßzahn	défense			
+fin	animals	noun	A1	fin	üzgəc	yüzgeç	плавник	aleta	Flosse	nageoire			
+scale	animals	noun	A1	scale	pul (balıq)	pul (balık)	чешуя	escama	Schuppe	écaille			
+person	people	noun	A2	person	şəxs	kişi (insan)	человек	persona	Person	personne			
+people	people	noun	A2	people	insanlar	insanlar	люди	gente	Leute	gens			
+adult	people	noun	A2	adult	böyük (yetkin)	yetişkin	взрослый	adulto	Erwachsener	adulte			
+teenager	people	noun	A2	teenager	yeniyetmə	genç (ergen)	подросток	adolescente	Teenager	adolescent			
+elder	people	noun	A2	elder	ağsaqqal	yaşlı kişi	старейшина	anciano (respetado)	Älterer	aîné			
+leader	people	noun	A2	leader	lider	lider	лидер	líder	Anführer	chef (meneur)			
+king	people	noun	A2	king	padşah	kral	король	rey	König	roi			
+prince	people	noun	A2	prince	şahzadə	prens	принц	príncipe	Prinz	prince			
+princess	people	noun	A2	princess	şahzadə qız	prenses	принцесса	princesa	Prinzessin	princesse			
+president	people	noun	A2	president	prezident	cumhurbaşkanı	президент	presidente	Präsident	président			
+minister	people	noun	A2	minister	nazir	bakan	министр	ministro	Minister	ministre			
+member	people	noun	A2	member	üzv	üye	член	miembro	Mitglied	membre			
+group	people	noun	A2	group	qrup	grup	группа	grupo	Gruppe	groupe			
+tribe	people	noun	A2	tribe	qəbilə	kabile	племя	tribu	Stamm (Volk)	tribu			
+nation	people	noun	A2	nation	millət	ulus	народ (нация)	nación	Nation	nation			
+hero	people	noun	A2	hero	qəhrəman	kahraman	герой	héroe	Held	héros			
+villain	people	noun	A2	villain	şər	kötü adam	злодей	villano	Bösewicht	méchant			
+giant	people	noun	A2	giant	nəhəng (əfsanə)	dev	великан	gigante	Riese	géant			
+witch	people	noun	A2	witch	cadugər	cadı	ведьма	bruja	Hexe	sorcière			
+wizard	people	noun	A2	wizard	sehrbaz	büyücü	волшебник	mago	Zauberer	magicien			
+fairy	people	noun	A2	fairy	pəri	peri	фея	hada	Fee	fée			
+angel	people	noun	A2	angel	mələk	melek	ангел	ángel	Engel	ange			
+devil	people	noun	A2	devil	şeytan	şeytan	дьявол	diablo	Teufel	diable			
+pirate	people	noun	A2	pirate	dəniz quldurı	korsan	пират	pirata	Pirat	pirate			
+thief	people	noun	A2	thief	oğru	hırsız	вор	ladrón	Dieb	voleur			
+criminal	people	noun	A2	criminal	cinayətkar	suçlu (kişi)	преступник	criminal	Verbrecher	criminel			
+victim	people	noun	A2	victim	qurban	kurban (mağdur)	жертва	víctima	Opfer	victime			
+witness	people	noun	A2	witness	şahid	tanık	свидетель	testigo	Zeuge	témoin			
+detective	people	noun	A2	detective	detektiv	dedektif	детектив	detective	Detektiv	détective			
+spy	people	noun	A2	spy	casus	casus	шпион	espía	Spion	espion			
+prisoner	people	noun	A2	prisoner	məhbus	mahkûm	заключённый	preso	Gefangener	prisonnier			
+genius	people	noun	A2	genius	dahi	deha	гений	genio	Genie	génie			
+beginner	people	noun	A2	beginner	yeni başlayan	acemi	новичок	principiante	Anfänger	débutant			
+expert	people	noun	A2	expert	ekspert	uzman	эксперт	experto	Experte	expert			
+traveller	people	noun	A2	traveller	səyyah	seyyah	странник	caminante	Wanderer	marcheur			
+immigrant	people	noun	A2	immigrant	mühacir	göçmen	иммигрант	inmigrante	Einwanderer	immigré			
+refugee	people	noun	A2	refugee	qaçqın	mülteci	беженец	refugiado	Flüchtling	réfugié			
+inhabitant	people	noun	A2	inhabitant	sakin	sakin (oturan)	житель	habitante	Einwohner	habitant			
+owner	people	noun	A2	owner	sahib	sahip	владелец	propietario	Besitzer	propriétaire			
+tenant	people	noun	A2	tenant	kirayəçi	kiracı	арендатор	inquilino	Mieter	locataire			
+landlord	people	noun	A2	landlord	ev sahibi	ev sahibi (mal sahibi)	хозяин (жилья)	casero	Vermieter	propriétaire (bailleur)			
+servant	people	noun	A2	servant	qulluqçu	hizmetçi	слуга	criado	Diener	domestique			
+joy	feelings	noun	A2	joy	sevinc	sevinç	радость	alegría	Freude	joie			
+sorrow	feelings	noun	A2	sorrow	hüzn	keder	печаль	pena	Kummer	chagrin			
+anger	feelings	noun	A2	anger	qəzəb	öfke	гнев	ira	Zorn	colère			
+shame	feelings	noun	A2	shame	utanc	utanç	стыд	vergüenza	Scham	honte			
+envy	feelings	noun	A2	envy	paxıllıq	kıskançlık	зависть	envidia	Neid	envie			
+kindness	feelings	noun	A2	kindness	mehribanlıq	nezaket	доброта	bondad	Güte	gentillesse			
+friendship	feelings	noun	A2	friendship	dostluq	arkadaşlık	дружба	amistad	Freundschaft	amitié			
+loneliness	feelings	noun	A2	loneliness	tənhalıq	yalnızlık	одиночество	soledad	Einsamkeit	solitude			
+happiness	feelings	noun	A2	happiness	xoşbəxtlik	mutluluk	счастье	felicidad	Glück (Zustand)	bonheur			
+sadness	feelings	noun	A2	sadness	kədər	üzüntü	грусть	tristeza	Traurigkeit	tristesse			
+excitement	feelings	noun	A2	excitement	həyəcan (sevinc)	heyecan	волнение	emoción	Aufregung	excitation			
+boredom	feelings	noun	A2	boredom	can sıxıntısı	can sıkıntısı	скука	aburrimiento	Langeweile	ennui			
+calmness	feelings	noun	A2	calmness	sakitlik	sakinlik	спокойствие	calma	Gelassenheit	sérénité			
+peace	feelings	noun	A2	peace	sülh	barış	мир (без войны)	paz	Frieden	paix			
+satisfaction	feelings	noun	A2	satisfaction	razılıq	memnuniyet	удовлетворение	satisfacción	Zufriedenheit	satisfaction			
+disappointment	feelings	noun	A2	disappointment	məyusluq	hayal kırıklığı	разочарование	decepción	Enttäuschung	déception			
+confusion	feelings	noun	A2	confusion	çaşqınlıq	şaşkınlık (karışıklık)	растерянность	confusión	Verwirrung	confusion			
+curiosity	feelings	noun	A2	curiosity	maraq	merak	любопытство	curiosidad	Neugier	curiosité			
+enthusiasm	feelings	noun	A2	enthusiasm	şövq	coşku	энтузиазм	entusiasmo	Begeisterung	enthousiasme			
+sympathy	feelings	noun	A2	sympathy	rəğbət	sempati	сочувствие	compasión	Mitgefühl	sympathie			
+gratitude	feelings	noun	A2	gratitude	minnətdarlıq	minnet	благодарность	gratitud	Dankbarkeit	gratitude			
+regret	feelings	noun	A2	regret	peşmanlıq	pişmanlık	сожаление	arrepentimiento	Reue	regret			
+guilt	feelings	noun	A2	guilt	günah hissi	suçluluk	вина	culpa	Schuldgefühl	culpabilité			
+temper	feelings	noun	A2	temper	xasiyyət	huy	нрав	carácter (genio)	Temperament	tempérament			
+mood	feelings	noun	A2	mood	əhval	ruh hali	настроение	humor	Stimmung	humeur			
+emotion	feelings	noun	A2	emotion	duyğu	duygu	эмоция	emoción (sentimiento)	Gefühl	émotion			
+feeling	feelings	noun	A2	feeling	hiss	his	чувство	sensación	Empfindung	sensation			
+laughter	feelings	noun	A2	laughter	gülüş	kahkaha	смех	risa	Gelächter	rire (éclat)			
+hug	feelings	noun	A2	hug	qucaqlama	sarılma	объятие	abrazo	Umarmung	câlin			
+kiss	feelings	noun	A2	kiss	öpüş	öpücük	поцелуй	beso	Kuss	baiser			
