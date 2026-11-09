@@ -318,6 +318,15 @@ final class AppStore {
     private let legacyKeys = ["wordduel.persisted.v2", "sozduel.persisted.v1"]
     static let appGroup = "group.com.matinarslan.sozduel"
 
+    /// The owner's own Xcode (Debug) build is always Premium. Release/App Store builds never define OWNER_PREMIUM.
+    static let ownerPremium: Bool = {
+        #if OWNER_PREMIUM
+        return true
+        #else
+        return false
+        #endif
+    }()
+
     /// State lives in a JSON file (not UserDefaults): it grows with every word learnt and is rewritten atomically, off the main thread.
     nonisolated(unsafe) static var storageURL: URL = {
         let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("WordDuel", isDirectory: true)
@@ -339,6 +348,7 @@ final class AppStore {
             legacyKeys.forEach { ud.removeObject(forKey: $0) }                       // migrated: stop keeping a second copy
         } else { data = Persisted() }
         TrustedClock.floor(to: data.trustedStamp)
+        if Self.ownerPremium { data.premium = true }
         #if DEBUG
         let args = ProcessInfo.processInfo.arguments
         if args.contains("-dbgFresh") { data = Persisted() }
@@ -768,7 +778,10 @@ final class AppStore {
         update { switch s.kind { case .color: $0.color = s.id; case .hat: $0.hat = s.id; case .face: $0.face = s.id } }
     }
 
-    func setPremium(_ on: Bool) { if data.premium != on { update { $0.premium = on } } }
+    func setPremium(_ on: Bool) {
+        if Self.ownerPremium { return }          // owner build: StoreKit refreshes must not switch Premium off
+        if data.premium != on { update { $0.premium = on } }
+    }
 
     func resetAll() {
         let keep = data.settings
