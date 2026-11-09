@@ -19,6 +19,7 @@ struct PlayTab: View {
             ScrollView {
                 VStack(spacing: 16) {
                     topBar
+                    CourseStrip()
                     planCard
                     weekCard
                     QuickStartRow(quick: quickGame, last: playCategory)
@@ -35,6 +36,7 @@ struct PlayTab: View {
                         }
                     }
                     Button { open(.online) } label: { onlineCard }.buttonStyle(PressStyle())
+                    AccountPromo()
                     Text(L("home.energyHint")).font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center).padding(.top, 4)
                 }
                 .padding(.horizontal, 16).padding(.bottom, 24).contentWidth()

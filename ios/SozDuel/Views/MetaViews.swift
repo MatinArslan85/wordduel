@@ -110,6 +110,7 @@ struct ProfileTab: View {
                 Button { showLang = true } label: {
                     row("globe", L("lang.title"), "\(store.native.flag) → \(store.target.flag)", .brand)
                 }.buttonStyle(PressStyle())
+                NavigationLink { AccountView() } label: { row("person.crop.circle.fill", L("account.title"), store.isSignedIn ? "@" + store.data.account : nil, .blue) }.buttonStyle(PressStyle())
                 NavigationLink { PremiumView() } label: { row("crown.fill", "Premium", store.isPremium ? "✓" : nil, .yellow) }.buttonStyle(PressStyle())
                 NavigationLink { FriendsView() } label: { row("person.2.fill", L("friends.title"), nil, .indigo) }.buttonStyle(PressStyle())
                 Button { showTest = true } label: {

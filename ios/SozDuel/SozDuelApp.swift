@@ -33,13 +33,29 @@ struct SozDuelApp: App {
                 .onChange(of: scenePhase) { _, phase in
                     switch phase {
                     case .active:
-                        Task { await Online.syncTime(); store.publishSnapshot() }
+                        Task { await Online.syncTime(); store.publishSnapshot(); if store.isSignedIn { await store.syncPull() } }
                     case .inactive, .background:
                         store.flush()
+                        if phase == .background, store.isSignedIn, !store.dirtyCourses.isEmpty { Task { await store.syncPush() } }
                         if phase == .background, !store.data.onlineDuels.isEmpty { DuelWatcher.schedule() }
                     @unknown default: break
                     }
                 }
+                #if DEBUG
+                .task {
+                    let a = ProcessInfo.processInfo.arguments
+                    if let i = a.firstIndex(of: "-dbgAuth"), i + 1 < a.count {
+                        let p = a[i + 1].split(separator: ":").map(String.init)
+                        if p.count == 3 {
+                            do {
+                                let s = p[0] == "signup" ? try await AccountAPI.signup(username: p[1], password: p[2]) : try await AccountAPI.login(username: p[1], password: p[2])
+                                await store.finishSignIn(s)
+                                print("DBGAUTH ok", s.username, "courses", store.learningCourses.map(\.rawValue), "err", store.syncError ?? "-")
+                            } catch { print("DBGAUTH failed", error.localizedDescription) }
+                        }
+                    }
+                }
+                #endif
                 .onAppear { DiagnosticsCollector.shared.uploadEnabled = { [store] in store.data.settings.sendCrashReports } }
         }
     }

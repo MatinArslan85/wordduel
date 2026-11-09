@@ -41,6 +41,9 @@ struct MainTabView: View {
                     switch item.id {
                     case "friends": FriendsView()
                     case "premium": PremiumView()
+                    case "auth": AuthView(mode: .signup, allowGuest: true)
+                    case "authlogin": AuthView(mode: .login)
+                    case "account": AccountView()
                     case "shop": ShopView()
                     case "online": OnlineDuelView { _ in }
                     case "placement": PlacementView(native: store.native, target: store.target) { _ in }
@@ -70,6 +73,7 @@ struct OnboardingView: View {
     @Environment(AppStore.self) private var store
     @State private var step = 0
     @State private var showTest = false
+    @State private var showAuth = false
     @State private var native: Lang = Lang.device
     @State private var target: Lang = Lang.device == .en ? .es : .en
 
@@ -121,7 +125,11 @@ struct OnboardingView: View {
                 feature("person.2.fill", L("onb.f3"), .pink)
             }.padding(.top, 8)
             Spacer()
+            if OnlineConfig.isConfigured {
+                Button { showAuth = true } label: { Text(L("onb.haveAccount")).font(.subheadline.weight(.semibold)) }
+            }
         }
+        .sheet(isPresented: $showAuth) { AuthView(mode: .login, allowGuest: true).environment(store) }
     }
 
     private func feature(_ icon: String, _ text: String, _ c: Color) -> some View {
@@ -176,7 +184,7 @@ struct OnboardingView: View {
     }
 
     private func finalize(_ level: String) {
-        store.update { $0.settings.native = native; $0.settings.target = target; $0.settings.placement = level; $0.settings.onboarded = true }
+        store.update { $0.settings.native = native; $0.settings.target = target; $0.settings.placement = level; $0.settings.onboarded = true; if !$0.courses.contains(target.rawValue) { $0.courses.append(target.rawValue) } }
         Haptics.success()
         Notifier.requestPermission()
     }

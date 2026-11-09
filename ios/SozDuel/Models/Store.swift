@@ -206,6 +206,9 @@ struct Persisted: Codable {
     var reviewDate = "", reviewCount = 0       // flashcards reviewed today
     var planBonusDate = ""                      // day the daily-plan bonus was claimed
     var lastCategory = ""                       // category of the last category game (for Quick start)
+    var account = ""                            // username when signed in (the session token lives in the Keychain)
+    var courses: [String] = []                  // languages the player learns (profiles), in display order
+    var metaModified = Date(timeIntervalSince1970: 0)   // last local change (account sync)
 
     init() {}
 
@@ -239,6 +242,9 @@ struct Persisted: Codable {
         reviewCount = (try? c.decode(Int.self, forKey: .reviewCount)) ?? 0
         planBonusDate = (try? c.decode(String.self, forKey: .planBonusDate)) ?? ""
         lastCategory = (try? c.decode(String.self, forKey: .lastCategory)) ?? ""
+        account = (try? c.decode(String.self, forKey: .account)) ?? ""
+        courses = (try? c.decode([String].self, forKey: .courses)) ?? []
+        metaModified = (try? c.decode(Date.self, forKey: .metaModified)) ?? Date(timeIntervalSince1970: 0)
         owned = (try? c.decode(Set<String>.self, forKey: .owned)) ?? ["color.green", "hat.none", "face.none"]
         color = (try? c.decode(String.self, forKey: .color)) ?? "color.green"
         hat = (try? c.decode(String.self, forKey: .hat)) ?? "hat.none"
@@ -247,7 +253,7 @@ struct Persisted: Codable {
     }
     enum Keys: String, CodingKey {
         case stats, progress, found, wordStats, daily, settings, coins, xp, goalDate, goalCount, energy, energyRef
-        case earnDate, earnCount, freezes, premium, dailyHistory, friendResults, onlineDuels, blocked, trustedStamp, achievements, owned, color, hat, face, customTasks, activeDays, reviewDate, reviewCount, planBonusDate, lastCategory
+        case earnDate, earnCount, freezes, premium, dailyHistory, friendResults, onlineDuels, blocked, trustedStamp, achievements, owned, color, hat, face, customTasks, activeDays, reviewDate, reviewCount, planBonusDate, lastCategory, account, courses, metaModified
     }
 
     /// v1 stored bare English words; v2 prefixes them with the language code.
@@ -324,6 +330,12 @@ final class AppStore {
 
     var data: Persisted
     var toast: String?
+    // Account sync state (not persisted)
+    var syncing = false
+    var lastSynced: Date?
+    var syncError: String?
+    var dirtyCourses: Set<String> = []
+    var syncTask: Task<Void, Never>?
     private let legacyKeys = ["wordduel.persisted.v2", "sozduel.persisted.v1"]
     static let appGroup = "group.com.matinarslan.sozduel"
 
@@ -391,6 +403,22 @@ final class AppStore {
                 data.progress[AppStore.pk(data.settings.target, w.id)] = pr
             }
         }
+        if args.contains("-dbgCourses") {      // several learning profiles with some progress in each
+            let n = data.settings.native
+            let list = Lang.allCases.filter { $0 != n }.prefix(3)
+            data.courses = list.map(\.rawValue)
+            data.settings.target = list.first ?? data.settings.target
+            for (ci, l) in list.enumerated() {
+                for w in WordBank.playable(native: n, target: l).prefix(6 + ci * 4) {
+                    var st = WordStat(); st.add(win: true, secs: 12, limit: 60, hints: 0, wrong: 0)
+                    data.wordStats[AppStore.pk(l, w.id)] = st
+                    data.found.insert(AppStore.pk(l, w.id))
+                    var pr = WordProgress(); pr.review(rating: 3, now: Date().addingTimeInterval(-86400 * 2))
+                    data.progress[AppStore.pk(l, w.id)] = pr
+                }
+            }
+            data.xp = 180; data.coins = 40
+        }
         #endif
         applySettings()
     }
@@ -399,6 +427,8 @@ final class AppStore {
         f(&data)
         let stamp = TrustedClock.now
         if stamp > data.trustedStamp { data.trustedStamp = stamp }
+        data.metaModified = stamp
+        if !data.account.isEmpty { dirtyCourses.insert(data.settings.target.rawValue); scheduleSync() }
         scheduleSave()
         applySettings()
         publishSnapshot()
@@ -442,8 +472,45 @@ final class AppStore {
     var isPremium: Bool { data.premium }
 
     func setLanguages(native: Lang, target: Lang) {
-        update { $0.settings.native = native; $0.settings.target = (target == native ? (native == .en ? .es : .en) : target) }
+        update {
+            $0.settings.native = native
+            let t = (target == native ? (native == .en ? Lang.es : Lang.en) : target)
+            $0.settings.target = t
+            if !$0.courses.contains(t.rawValue) { $0.courses.append(t.rawValue) }
+        }
     }
+
+    // MARK: Learning profiles (one per language learned)
+
+    /// Languages being learned, in display order (never contains the native language; always contains the current target).
+    var learningCourses: [Lang] {
+        var l = data.courses.compactMap(Lang.init(rawValue:)).filter { $0 != native }
+        if !l.contains(target) { l.insert(target, at: 0) }
+        return l
+    }
+    func switchCourse(_ l: Lang) {
+        guard l != native, l != target else { return }
+        update { $0.settings.target = l; if !$0.courses.contains(l.rawValue) { $0.courses.append(l.rawValue) } }
+        Haptics.tap()
+    }
+    func addCourse(_ l: Lang) { switchCourse(l); if l == native { return }; update { if !$0.courses.contains(l.rawValue) { $0.courses.append(l.rawValue) } } }
+    /// Removes a language from the list. Its words and progress stay saved (adding it again restores them).
+    func removeCourse(_ l: Lang) {
+        let rest = learningCourses.filter { $0 != l }
+        guard !rest.isEmpty else { return }
+        update { $0.courses = rest.map(\.rawValue); if $0.settings.target == l { $0.settings.target = rest[0] } }
+    }
+    /// Found words, due reviews and total words seen for one language.
+    func courseSummary(_ l: Lang) -> (found: Int, due: Int, seen: Int) {
+        let pre = l.rawValue + "."
+        let now = Date()
+        let found = data.found.reduce(0) { $0 + ($1.hasPrefix(pre) ? 1 : 0) }
+        var due = 0
+        for (k, v) in data.progress where k.hasPrefix(pre) && v.due <= now { due += 1 }
+        let seen = data.wordStats.keys.reduce(0) { $0 + ($1.hasPrefix(pre) ? 1 : 0) }
+        return (found, due, seen)
+    }
+
 
     // MARK: Energy
 

@@ -23,6 +23,11 @@ struct OnlineError: LocalizedError {
         case "update_required": return L("online.err.update")
         case "rate_limited": return L("online.err.rate")
         case "bad_score": return L("online.err.badScore")
+        case "bad_credentials": return L("auth.err.credentials")
+        case "bad_username": return L("auth.err.username")
+        case "bad_password": return L("auth.err.password")
+        case "username_taken": return L("auth.err.taken")
+        case "unauthorized": return L("auth.err.session")
         default: return L("online.err.generic")
         }
     }
@@ -122,7 +127,7 @@ struct DuelState: Decodable, Identifiable {
 enum Online {
     private static var registeredAs: String?
 
-    private static func call(_ fn: String, _ body: [String: Any]) async throws -> Data {
+    static func call(_ fn: String, _ body: [String: Any]) async throws -> Data {
         guard OnlineConfig.isConfigured, let url = URL(string: OnlineConfig.url + "/rest/v1/rpc/" + fn) else { throw OnlineError(message: "unavailable") }
         var req = URLRequest(url: url, timeoutInterval: 15)
         req.httpMethod = "POST"
