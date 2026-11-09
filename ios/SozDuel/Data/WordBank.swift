@@ -21,7 +21,7 @@ enum WordBank {
             guard c.count >= 11, let cat = WordCategory(rawValue: c[1]), !seen.contains(c[0]) else { continue }
             seen.insert(c[0])
             var w = Word(id: c[0], category: cat, pos: c[2], level: c[3],
-                         definition: c.count > 12 ? c[12] : "", example: c.count > 13 ? c[13] : "",
+                         definition: (c.count > 12 && !c[12].isEmpty) ? c[12] : (defsEN[c[0]] ?? ""), example: c.count > 13 ? c[13] : "",
                          forms: Array(c[4..<11]), esSpain: c.count > 11 ? c[11] : "")
             w.defs = defs[c[0]] ?? []
             w.emoji = emojis[c[0]] ?? ""
@@ -36,6 +36,16 @@ enum WordBank {
         for line in loadText("definitions", env: "WORDDUEL_DEFS").split(separator: "\n") where !line.hasPrefix("#") {
             let c = line.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
             if c.count == 7 { d[c[0]] = Array(c[1...]) }
+            else if c.count == 8 { d[c[0]] = Array(c[2...]) }       // 8 columns: id, en, az … fr
+        }
+        return d
+    }()
+    /// English definitions for words that have none in words.tsv (8-column rows of definitions.tsv).
+    private static let defsEN: [String: String] = {
+        var d: [String: String] = [:]
+        for line in loadText("definitions", env: "WORDDUEL_DEFS").split(separator: "\n") where !line.hasPrefix("#") {
+            let c = line.split(separator: "\t", omittingEmptySubsequences: false).map(String.init)
+            if c.count == 8 { d[c[0]] = c[1] }
         }
         return d
     }()
