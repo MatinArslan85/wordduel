@@ -4,6 +4,12 @@ import SwiftUI
 struct SozDuelApp: App {
     @State private var store = AppStore()
     @State private var premium = PremiumStore()
+    @Environment(\.scenePhase) private var scenePhase
+
+    init() {
+        DuelWatcher.register()
+        DiagnosticsCollector.shared.start()
+    }
 
     var body: some Scene {
         WindowGroup {
@@ -24,6 +30,17 @@ struct SozDuelApp: App {
                     }
                 }
                 .animation(.spring, value: store.toast)
+                .onChange(of: scenePhase) { _, phase in
+                    switch phase {
+                    case .active:
+                        Task { await Online.syncTime(); store.publishSnapshot() }
+                    case .inactive, .background:
+                        store.flush()
+                        if phase == .background, !store.data.onlineDuels.isEmpty { DuelWatcher.schedule() }
+                    @unknown default: break
+                    }
+                }
+                .onAppear { DiagnosticsCollector.shared.uploadEnabled = { [store] in store.data.settings.sendCrashReports } }
         }
     }
 }

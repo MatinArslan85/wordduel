@@ -19,6 +19,10 @@ struct OnlineError: LocalizedError {
         case "full": return L("online.err.full")
         case "too_many_duels": return L("online.err.tooMany")
         case "unavailable": return L("online.err.unavailable")
+        case "bad_name": return L("online.err.badName")
+        case "update_required": return L("online.err.update")
+        case "rate_limited": return L("online.err.rate")
+        case "bad_score": return L("online.err.badScore")
         default: return L("online.err.generic")
         }
     }
@@ -67,6 +71,7 @@ struct BoardRow: Decodable, Identifiable {
     let hints: Int
     let points: Int
     let is_me: Bool?
+    let pid: String?
     var id: String { "\(rank)-\(name)-\(secs)-\(hints)" }
 }
 
@@ -76,6 +81,7 @@ struct WeeklyRow: Decodable, Identifiable {
     let total: Int
     let days: Int
     let is_me: Bool?
+    let pid: String?
     var id: String { "\(rank)-\(name)" }
 }
 
@@ -168,13 +174,13 @@ enum Online {
 
     static func createDuel(lang: Lang, deck: [String], name: String) async throws -> String {
         try await register(name: name)
-        let data = try await call("wd_create_duel", auth(["p_lang": lang.rawValue, "p_deck": deck]))
+        let data = try await call("wd_create_duel", auth(["p_lang": lang.rawValue, "p_deck": deck, "p_bank": WordBank.version]))
         return try decode(data, String.self)
     }
 
     static func joinDuel(code: String, name: String) async throws -> DuelInfo {
         try await register(name: name)
-        return try decode(try await call("wd_join_duel", auth(["p_code": code])), DuelInfo.self)
+        return try decode(try await call("wd_join_duel", auth(["p_code": code, "p_bank": WordBank.version])), DuelInfo.self)
     }
 
     static func duelState(code: String) async throws -> DuelState {
@@ -184,6 +190,25 @@ enum Online {
 
     static func submitDuel(code: String, score: Int, found: Int) async throws -> DuelState {
         try decode(try await call("wd_submit_duel", auth(["p_code": code, "p_score": score, "p_found": found])), DuelState.self)
+    }
+
+    /// Anchors the trusted clock to server time (undoes device-clock changes made while the app was closed).
+    static func syncTime() async {
+        guard let data = try? await call("wd_now", [:]), let text = try? decode(data, String.self), let d = TrustedClock.parse(text) else { return }
+        TrustedClock.adopt(server: d)
+    }
+
+    static func report(player pid: String, reason: String) async throws {
+        _ = try await call("wd_report", auth(["p_target": pid, "p_reason": reason]))
+    }
+
+    /// Anonymous "this translation looks wrong" note for the content team.
+    static func reportWord(id: String, lang: Lang, note: String) async throws {
+        _ = try await call("wd_report_word", ["p_word": id, "p_lang": lang.rawValue, "p_note": note])
+    }
+
+    static func sendCrash(_ body: String) async {
+        _ = try? await call("wd_crash", ["p_body": body])
     }
 
     /// Erases everything the server holds about this device and forgets the identity.

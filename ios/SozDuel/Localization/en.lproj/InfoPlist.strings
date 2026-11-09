@@ -1,0 +1,3 @@
+"CFBundleDisplayName" = "WordDuel";
+"NSMicrophoneUsageDescription" = "WordDuel listens to you say a word so it can check your pronunciation.";
+"NSSpeechRecognitionUsageDescription" = "WordDuel uses speech recognition to check how you pronounce words.";

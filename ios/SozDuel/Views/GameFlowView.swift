@@ -16,7 +16,7 @@ struct GameFlowView: View {
         ZStack {
             Color(.systemGroupedBackground).ignoresSafeArea()
             VStack(spacing: 0) {
-                topBar
+                topBar.contentWidth()
                 Group {
                     switch engine.phase {
                     case .ready: ReadyView(engine: engine)
@@ -26,7 +26,8 @@ struct GameFlowView: View {
                     case .matchEnd: MatchEndView(engine: engine, close: { dismiss() })
                     }
                 }
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .contentWidth()
+                .frame(maxHeight: .infinity)
                 .transition(.opacity)
             }
         }
@@ -39,7 +40,10 @@ struct GameFlowView: View {
         }
         #endif
         .confirmationDialog(L("exit.title"), isPresented: $confirmExit, titleVisibility: .visible) {
-            Button(L("exit.yes"), role: .destructive) { dismiss() }
+            Button(L("exit.yes"), role: .destructive) {
+                if engine.canRefundEnergy { store.refundEnergy() }      // left before the first word: nothing was used
+                dismiss()
+            }
             Button(L("exit.continue"), role: .cancel) {}
         } message: { Text(L("exit.msg")) }
     }
@@ -67,6 +71,7 @@ struct GameFlowView: View {
             if engine.players.count > 1 && engine.phase != .matchEnd { Scoreboard(engine: engine) }
         }
         .padding(.horizontal, 16).padding(.top, 8).padding(.bottom, 6)
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)     // the HUD must never push the clue off the screen
     }
 }
 
@@ -140,6 +145,7 @@ struct ReadyView: View {
 
 struct PlayView: View {
     @Environment(AppStore.self) private var store
+    @Environment(\.scenePhase) private var scenePhase
     let engine: GameEngine
     @State private var guess = ""
     @FocusState private var focused: Bool
@@ -159,6 +165,7 @@ struct PlayView: View {
                             TimerRing(left: engine.left, total: engine.timeLimit)
                         }
             .padding(.horizontal, 16).padding(.bottom, 6)
+            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
             ScrollView {
                 VStack(spacing: 16) {
                     Card {
@@ -222,8 +229,10 @@ struct PlayView: View {
                     BigButton(title: L("play.check"), icon: "checkmark", tint: Color.player(engine.playerIndex), action: submit)
                 }
                 .padding(.horizontal, 16).padding(.vertical, 8)
+                .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                 .background(.bar)
             }
+            .onChange(of: scenePhase) { _, p in if p == .active { focused = true } }
             .onAppear { focused = true; guess = ""; if c.usesAudio { Speech.shared.say(c.answer, lang: c.target) } }
             .onChange(of: c.word.id) { _, _ in
                 guess = ""; focused = true
@@ -283,6 +292,7 @@ struct ResultView: View {
                             HStack {
                                 Text(engine.native.flag + " ").font(.title3) + Text(r.word.clue(engine.native)).font(.title3.bold())
                                 Spacer()
+                                ReportWordButton(word: r.word, lang: r.target)
                                 SpeakButton(text: r.answer, lang: r.target)
                             }
                             Text("\(L(r.word.posKey)) · \(r.word.level) · \(r.word.category.title)").font(.caption).foregroundStyle(.secondary)

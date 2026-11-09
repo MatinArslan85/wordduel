@@ -140,6 +140,10 @@ struct AppSettings: Codable {
     var adaptive = true
     var placement = ""     // CEFR level from the placement test ("" = not taken)
     var leaderboardName = ""   // non-empty = the player joined the global leaderboard under this name
+    var spanishSpain = false   // Spanish vocabulary: Spain instead of Latin America
+    var strictAccents = false  // answers must carry the exact accents
+    var sendCrashReports = false   // opt-in anonymous crash reports
+    var tutorialSeen = false
 
     init() {}
 
@@ -163,9 +167,13 @@ struct AppSettings: Codable {
         adaptive = (try? c.decode(Bool.self, forKey: .adaptive)) ?? true
         placement = (try? c.decode(String.self, forKey: .placement)) ?? ""
         leaderboardName = (try? c.decode(String.self, forKey: .leaderboardName)) ?? ""
+        spanishSpain = (try? c.decode(Bool.self, forKey: .spanishSpain)) ?? false
+        strictAccents = (try? c.decode(Bool.self, forKey: .strictAccents)) ?? false
+        sendCrashReports = (try? c.decode(Bool.self, forKey: .sendCrashReports)) ?? false
+        tutorialSeen = (try? c.decode(Bool.self, forKey: .tutorialSeen)) ?? false
     }
     private static let defaults = AppSettings()
-    enum Keys: String, CodingKey { case onboarded, native, target, sound, haptics, autoSpeak, theme, rounds, perPlayer, timeScale, names, energyReminder, dailyGoal, adaptive, placement, leaderboardName }
+    enum Keys: String, CodingKey { case onboarded, native, target, sound, haptics, autoSpeak, theme, rounds, perPlayer, timeScale, names, energyReminder, dailyGoal, adaptive, placement, leaderboardName, spanishSpain, strictAccents, sendCrashReports, tutorialSeen }
 }
 
 struct Persisted: Codable {
@@ -188,6 +196,8 @@ struct Persisted: Codable {
     var dailyHistory: [ChallengeResult] = []    // my own daily results
     var friendResults: [ChallengeResult] = []   // imported from friends' challenge codes
     var onlineDuels: [String] = []              // codes of my recent online duels (newest first)
+    var blocked: [String] = []                  // player ids I blocked on the leaderboards
+    var trustedStamp = Date(timeIntervalSince1970: 0)   // latest trusted time seen (clock cannot move before it)
     var achievements: Set<String> = []
     var owned: Set<String> = ["color.green", "hat.none", "face.none"]
     var color = "color.green", hat = "hat.none", face = "face.none"
@@ -217,6 +227,8 @@ struct Persisted: Codable {
         dailyHistory = (try? c.decode([ChallengeResult].self, forKey: .dailyHistory)) ?? []
         friendResults = (try? c.decode([ChallengeResult].self, forKey: .friendResults)) ?? []
         onlineDuels = (try? c.decode([String].self, forKey: .onlineDuels)) ?? []
+        blocked = (try? c.decode([String].self, forKey: .blocked)) ?? []
+        trustedStamp = (try? c.decode(Date.self, forKey: .trustedStamp)) ?? Date(timeIntervalSince1970: 0)
         achievements = (try? c.decode(Set<String>.self, forKey: .achievements)) ?? []
         owned = (try? c.decode(Set<String>.self, forKey: .owned)) ?? ["color.green", "hat.none", "face.none"]
         color = (try? c.decode(String.self, forKey: .color)) ?? "color.green"
@@ -226,7 +238,7 @@ struct Persisted: Codable {
     }
     enum Keys: String, CodingKey {
         case stats, progress, found, wordStats, daily, settings, coins, xp, goalDate, goalCount, energy, energyRef
-        case earnDate, earnCount, freezes, premium, dailyHistory, friendResults, onlineDuels, achievements, owned, color, hat, face, customTasks
+        case earnDate, earnCount, freezes, premium, dailyHistory, friendResults, onlineDuels, blocked, trustedStamp, achievements, owned, color, hat, face, customTasks
     }
 
     /// v1 stored bare English words; v2 prefixes them with the language code.
@@ -303,26 +315,39 @@ final class AppStore {
 
     var data: Persisted
     var toast: String?
-    private let key = "wordduel.persisted.v2"
-    private let legacyKey = "sozduel.persisted.v1"
+    private let legacyKeys = ["wordduel.persisted.v2", "sozduel.persisted.v1"]
     static let appGroup = "group.com.matinarslan.sozduel"
+
+    /// State lives in a JSON file (not UserDefaults): it grows with every word learnt and is rewritten atomically, off the main thread.
+    nonisolated(unsafe) static var storageURL: URL = {
+        let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("WordDuel", isDirectory: true)
+        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        return dir.appendingPathComponent("state-v3.json")
+    }()
+    private let saveQueue = DispatchQueue(label: "wordduel.save", qos: .utility)
+    private var pendingSave: DispatchWorkItem?
+    private var lastSnapshot: SharedSnapshot?
 
     init() {
         let ud = UserDefaults.standard
-        if let raw = ud.data(forKey: key) ?? ud.data(forKey: legacyKey), let p = try? JSONDecoder().decode(Persisted.self, from: raw) {
+        if let raw = try? Data(contentsOf: Self.storageURL), let p = try? JSONDecoder().decode(Persisted.self, from: raw) {
+            data = p
+        } else if let key = legacyKeys.first(where: { ud.data(forKey: $0) != nil }), let raw = ud.data(forKey: key), let p = try? JSONDecoder().decode(Persisted.self, from: raw) {
             data = p
             // Players of the first (Azerbaijani-only) version skip onboarding with sensible defaults.
-            if ud.data(forKey: key) == nil { data.settings.native = .az; data.settings.target = .en; data.settings.onboarded = true }
+            if key == "sozduel.persisted.v1" { data.settings.native = .az; data.settings.target = .en; data.settings.onboarded = true }
+            legacyKeys.forEach { ud.removeObject(forKey: $0) }                       // migrated: stop keeping a second copy
         } else { data = Persisted() }
+        TrustedClock.floor(to: data.trustedStamp)
         #if DEBUG
         let args = ProcessInfo.processInfo.arguments
         if args.contains("-dbgFresh") { data = Persisted() }
-        if let i = args.firstIndex(of: "-dbgNative"), i + 1 < args.count, let l = Lang(rawValue: args[i + 1]) { data.settings.native = l; data.settings.onboarded = true }
+        if let i = args.firstIndex(of: "-dbgNative"), i + 1 < args.count, let l = Lang(rawValue: args[i + 1]) { data.settings.native = l; data.settings.onboarded = true; data.settings.tutorialSeen = true }
         if let i = args.firstIndex(of: "-dbgTarget"), i + 1 < args.count, let l = Lang(rawValue: args[i + 1]) { data.settings.target = l }
-        if let i = args.firstIndex(of: "-dbgEnergy"), i + 1 < args.count, let e = Int(args[i + 1]) { data.energy = e; data.energyRef = Date().addingTimeInterval(-1500) }
+        if let i = args.firstIndex(of: "-dbgEnergy"), i + 1 < args.count, let e = Int(args[i + 1]) { data.energy = e; data.energyRef = TrustedClock.now.addingTimeInterval(-1500) }
         if args.contains("-dbgPremium") { data.premium = true }
-        if let i = args.firstIndex(of: "-dbgJoin"), i + 1 < args.count { data.settings.leaderboardName = args[i + 1] }
         if args.contains("-dbgCoins") { data.coins = 500 }
+        if let i = args.firstIndex(of: "-dbgJoin"), i + 1 < args.count { data.settings.leaderboardName = args[i + 1] }
         if args.contains("-dbgSeedFriends") {
             let day = GameEngine.dayNumber(), l = data.settings.target.rawValue
             data.dailyHistory = [ChallengeResult(name: "Matin", day: day, lang: l, win: true, secs: 31, hints: 1, mine: true),
@@ -353,21 +378,41 @@ final class AppStore {
 
     func update(_ f: (inout Persisted) -> Void) {
         f(&data)
-        if let raw = try? JSONEncoder().encode(data) { UserDefaults.standard.set(raw, forKey: key) }
+        let stamp = TrustedClock.now
+        if stamp > data.trustedStamp { data.trustedStamp = stamp }
+        scheduleSave()
         applySettings()
         publishSnapshot()
+    }
+
+    private func scheduleSave() {
+        pendingSave?.cancel()
+        let snapshot = data, url = Self.storageURL
+        let item = DispatchWorkItem { if let raw = try? JSONEncoder().encode(snapshot) { try? raw.write(to: url, options: .atomic) } }
+        pendingSave = item
+        saveQueue.asyncAfter(deadline: .now() + 0.4, execute: item)
+    }
+
+    /// Writes immediately (called when the app goes to the background).
+    func flush() {
+        pendingSave?.cancel()
+        let snapshot = data, url = Self.storageURL
+        saveQueue.sync { if let raw = try? JSONEncoder().encode(snapshot) { try? raw.write(to: url, options: .atomic) } }
     }
 
     func applySettings() {
         SFX.enabled = data.settings.sound
         Haptics.enabled = data.settings.haptics
         L10n.lang = data.settings.native
+        Lang.spanishFromSpain = data.settings.spanishSpain
     }
 
-    /// Small summary for widgets, Live Activities and Shortcuts (shared app-group defaults).
+    /// Small summary for widgets, Live Activities and Shortcuts (shared app-group defaults). Only written when it changed.
     func publishSnapshot() {
         let snap = SharedSnapshot(energy: data.energy, energyRef: data.energyRef, premium: data.premium, streak: currentStreak,
                                   coins: data.coins, dailyDone: dailyDoneToday, native: data.settings.native.rawValue)
+        guard snap != lastSnapshot else { return }
+        lastSnapshot = snap
         snap.save()
         WidgetBridge.reload()
     }
@@ -384,7 +429,7 @@ final class AppStore {
     // MARK: Energy
 
     /// Current energy and seconds until the next point, computed from timestamps (works while the app is closed).
-    func energyState(at now: Date = Date()) -> (count: Int, nextIn: TimeInterval?) {
+    func energyState(at now: Date = TrustedClock.now) -> (count: Int, nextIn: TimeInterval?) {
         let max = Self.maxEnergy
         if data.premium || data.energy >= max { return (max, nil) }
         let elapsed = max0(now.timeIntervalSince(data.energyRef))
@@ -401,7 +446,7 @@ final class AppStore {
     @discardableResult
     func spendEnergy() -> Bool {
         if data.premium { return true }
-        let now = Date()
+        let now = TrustedClock.now
         let st = energyState(at: now)
         guard st.count >= 1 else { return false }
         var ref = data.energyRef
@@ -416,12 +461,18 @@ final class AppStore {
 
     /// Adds one point, keeping the regeneration timer of the points that are still missing.
     private func addEnergyPoint() {
-        let now = Date()
+        let now = TrustedClock.now
         let st = energyState(at: now)
         let ref = now.addingTimeInterval(-(Self.regenSeconds - (st.nextIn ?? Self.regenSeconds)))
         update { $0.energy = st.count + 1; $0.energyRef = ref }
         scheduleEnergyReminder(remaining: st.count + 1, ref: ref)
         EnergyActivity.sync(remaining: st.count + 1, ref: ref)
+    }
+
+    /// Gives back the point of a round that was left before the first word was shown.
+    func refundEnergy() {
+        guard !data.premium, energyState().count < Self.maxEnergy else { return }
+        addEnergyPoint()
     }
 
     @discardableResult
@@ -591,7 +642,7 @@ final class AppStore {
 
     // MARK: Daily word, streak and freezes
 
-    static func dayString(_ d: Date = Date()) -> String {
+    static func dayString(_ d: Date = TrustedClock.now) -> String {
         let f = DateFormatter(); f.dateFormat = "yyyy-MM-dd"; f.locale = Locale(identifier: "en_US_POSIX"); return f.string(from: d)
     }
     static func daysBetween(_ a: String, _ b: String) -> Int? {
@@ -665,6 +716,10 @@ final class AppStore {
         let name = data.settings.leaderboardName
         Task { try? await Online.submitDaily(r, name: name) }
     }
+
+    func isBlocked(_ pid: String?) -> Bool { pid.map { data.blocked.contains($0) } ?? false }
+    func block(_ pid: String) { update { if !$0.blocked.contains(pid) { $0.blocked.append(pid) } } }
+    func unblockAll() { update { $0.blocked = [] } }
 
     func rememberDuel(_ code: String) {
         update { p in

@@ -5,7 +5,7 @@ import ActivityKit
 
 /// Compact app state shared with the widget extension, Live Activity and Shortcuts through an App Group.
 /// This file is compiled into both the app and the widget extension.
-struct SharedSnapshot: Codable {
+struct SharedSnapshot: Codable, Equatable {
     static let group = "group.com.matinarslan.sozduel"
     static let key = "wordduel.snapshot"
     static let maxEnergy = 7

@@ -113,6 +113,11 @@ final class GameEngine {
     var onlineFound = 0
 
     private var botTask: Task<Void, Never>?
+    /// Wall-clock deadline of the current word (or of the whole speed run): the countdown survives suspension and cannot be paused.
+    private var endsAt: ContinuousClock.Instant = .now
+    /// True until the first word of the game is shown: leaving now refunds the energy point.
+    private(set) var refundable = true
+    var canRefundEnergy: Bool { refundable && config.mode.costsEnergy && round == 1 }
 
     var native: Lang { config.native }
     var target: Lang { config.target }
@@ -190,8 +195,16 @@ final class GameEngine {
         var p = candidates(true, true)
         if p.count < totalTurns { usedWords.removeAll(); p = candidates(true, true) }
         var d = Array(ordered(p).prefix(totalTurns))
-        for (lv, ct) in [(false, true), (true, false), (false, false)] where d.count < totalTurns {
-            for w in ordered(candidates(lv, ct)) where !d.contains(w) && d.count < totalTurns { d.append(w) }
+        if config.category != nil {
+            // A chosen category is never mixed with others: widen the difficulty filter inside it, then shorten the round.
+            if d.count < totalTurns { for w in ordered(candidates(false, true)) where !d.contains(w) && d.count < totalTurns { d.append(w) } }
+            let per = max(1, players.count)
+            if d.count < totalTurns { totalTurns = max(per, d.count - d.count % per); d = Array(d.prefix(totalTurns)) }
+            if d.isEmpty { d = Array(ordered(candidates(false, false)).prefix(totalTurns)) }
+        } else {
+            for (lv, ct) in [(false, true), (true, false), (false, false)] where d.count < totalTurns {
+                for w in ordered(candidates(lv, ct)) where !d.contains(w) && d.count < totalTurns { d.append(w) }
+            }
         }
         deck = d
         d.forEach { usedWords.insert($0.id) }
@@ -210,7 +223,7 @@ final class GameEngine {
     private func startDaily() {
         timeLimit = 90
         // Same word for everyone learning this language, whatever their native language (so friends can compare).
-        let list = WordBank.all.filter { (3...15).contains($0.letters(target)) }
+        let list = WordBank.all.filter { (3...Word.maxLetters).contains($0.letters(target)) && ["A1", "A2", "B1"].contains($0.level) }
         let idx = Self.dailyIndex(count: list.count)
         dailyNumber = Self.dayNumber()
         deck = [list[idx]]
@@ -218,13 +231,13 @@ final class GameEngine {
         phase = .ready
     }
 
-    static func dayNumber(_ date: Date = Date()) -> Int {
+    static func dayNumber(_ date: Date = TrustedClock.now) -> Int {
         let cal = Calendar(identifier: .gregorian)
         let start = cal.date(from: DateComponents(year: 2026, month: 1, day: 1)) ?? Date(timeIntervalSince1970: 0)
         return max(0, cal.dateComponents([.day], from: start, to: date).day ?? 0) + 1
     }
 
-    static func dailyIndex(count n: Int, date: Date = Date()) -> Int {
+    static func dailyIndex(count n: Int, date: Date = TrustedClock.now) -> Int {
         guard n > 0 else { return 0 }
         func gcd(_ a: Int, _ b: Int) -> Int { b == 0 ? a : gcd(b, a % b) }
         var step = 37
@@ -247,13 +260,15 @@ final class GameEngine {
             timeLimit = turnSeconds
             left = timeLimit
         }
+        refundable = false
+        endsAt = .now + .seconds(left)
         phase = .playing
         mood = .normal
     }
 
     private func effectiveStyle(for word: Word) -> ClueStyle {
         switch config.clue {
-        case .definition: return target == .en ? .definition : .translation
+        case .definition: return (target == .en && word.hasDefinition) ? .definition : .translation
         case .cloze: return word.hasCloze(target) ? .cloze : .translation
         case .audio, .translation: return config.clue
         }
@@ -271,18 +286,26 @@ final class GameEngine {
 
     func tick() {
         guard phase == .playing else { return }
-        left -= 1
-        if left <= 10 && left > 0 { SFX.play(.tick); Haptics.tick() }
+        let d = endsAt - ContinuousClock.now
+        let remaining = Double(d.components.seconds) + Double(d.components.attoseconds) / 1e18
+        let newLeft = max(0, Int(remaining.rounded(.up)))
+        let changed = newLeft != left
+        left = newLeft
+        if changed, left <= 10, left > 0 { SFX.play(.tick); Haptics.tick() }
         if left <= 0 {
             if config.mode == .speed { endSpeed() } else { finish(win: false, why: .time) }
         }
     }
 
+    /// Test hook: pretends `seconds` have passed.
+    func debugAdvance(seconds: Int) { endsAt -= .seconds(seconds); tick() }
+
     func submit(_ text: String) {
         guard phase == .playing, let c = cur else { return }
         let g = fold(text)
         guard !g.isEmpty else { return }
-        if c.word.accepted(target).contains(g) {
+        let correct = config.strict ? c.word.acceptedStrict(target).contains(foldKeepingAccents(text)) : c.word.accepted(target).contains(g)
+        if correct {
             if config.mode == .speed {
                 speedFound += 1
                 players[0].score = speedFound

@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// A one-minute level test: 10 multiple-choice questions from A1 to C1 estimate the learner's CEFR level.
+/// Adaptive level test: 14 multiple-choice questions that move up after a correct answer and down after a mistake,
+/// so the questions settle around the learner's level. The estimate is the highest CEFR level answered at 60% or better.
 struct PlacementView: View {
     @Environment(\.dismiss) private var dismiss
     let native: Lang
@@ -9,11 +10,15 @@ struct PlacementView: View {
 
     private struct Question: Identifiable { let id = UUID(); let word: Word; let level: String; let options: [String]; let correct: String }
     private static let levels = ["A1", "A2", "B1", "B2", "C1"]
+    private static let total = 14
 
-    @State private var questions: [Question] = []
+    @State private var question: Question?
     @State private var index = 0
+    @State private var step = 2                     // start at B1
     @State private var picked: String?
-    @State private var scores: [String: Int] = [:]
+    @State private var asked: [String: Int] = [:]
+    @State private var right: [String: Int] = [:]
+    @State private var used: Set<String> = []
     @State private var finished: String?
 
     var body: some View {
@@ -22,22 +27,23 @@ struct PlacementView: View {
                 Button { dismiss() } label: { Image(systemName: "xmark").padding(10).background(Color(.secondarySystemGroupedBackground), in: Circle()) }
                     .accessibilityLabel(L("close"))
                 Spacer()
-                if finished == nil, !questions.isEmpty { Text("\(index + 1)/\(questions.count)").font(.headline.monospacedDigit()) }
+                if finished == nil { Text("\(min(index + 1, Self.total))/\(Self.total)").font(.headline.monospacedDigit()) }
                 Spacer(); Color.clear.frame(width: 38)
             }
             if let level = finished { resultView(level) }
-            else if let q = questions[safe: index] { questionView(q) }
+            else if let q = question { questionView(q) }
             else { ProgressView().frame(maxHeight: .infinity) }
         }
+        .contentWidth(560)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .padding(20)
         .background(Color(.systemGroupedBackground).ignoresSafeArea())
-        .onAppear(perform: build)
+        .onAppear { if question == nil { question = makeQuestion() } }
     }
 
     private func questionView(_ q: Question) -> some View {
         VStack(spacing: 20) {
-            ProgressView(value: Double(index), total: Double(questions.count)).tint(.brand)
+            ProgressView(value: Double(index), total: Double(Self.total)).tint(.brand)
             Spacer(minLength: 0)
             Text(L("place.question")).font(.subheadline).foregroundStyle(.secondary)
             HStack(spacing: 12) {
@@ -82,37 +88,34 @@ struct PlacementView: View {
         picked = opt
         let ok = opt == q.correct
         ok ? Haptics.success() : Haptics.warning()
-        if ok { scores[q.level, default: 0] += 1 }
+        asked[q.level, default: 0] += 1
+        if ok { right[q.level, default: 0] += 1 }
+        step = ok ? min(Self.levels.count - 1, step + 1) : max(0, step - 1)     // staircase
         Task { @MainActor in
             try? await Task.sleep(for: .seconds(0.7))
             picked = nil
-            if index + 1 < questions.count { index += 1 } else { finished = estimate() }
+            index += 1
+            if index >= Self.total { finished = estimate() } else { question = makeQuestion() }
         }
     }
 
-    /// Highest level reached without a gap: at least one of two correct at that level and every level below it.
+    /// Highest level with at least two answers and 60% correct.
     private func estimate() -> String {
-        var level = "A1"
-        for l in Self.levels { if (scores[l] ?? 0) >= 1 { level = l } else { break } }
-        return level
+        var best = "A1"
+        for l in Self.levels { if let n = asked[l], n >= 2, Double(right[l] ?? 0) / Double(n) >= 0.6 { best = l } }
+        return best
     }
 
-    private func build() {
-        guard questions.isEmpty else { return }
+    private func makeQuestion() -> Question? {
         let pool = WordBank.playable(native: native, target: target)
-        var out: [Question] = []
-        for lvl in Self.levels {
-            for w in pool.filter({ $0.level == lvl }).shuffled().prefix(2) {
-                let correct = w.clue(native)
-                var wrong = Array(Set(pool.filter { $0.id != w.id && $0.pos == w.pos }.map { $0.clue(native) }.filter { $0 != correct })).shuffled().prefix(3)
-                if wrong.count < 3 { wrong = Array(Set(pool.map { $0.clue(native) }.filter { $0 != correct })).shuffled().prefix(3) }
-                out.append(Question(word: w, level: lvl, options: ([correct] + wrong).shuffled(), correct: correct))
-            }
-        }
-        questions = out
+        var level = Self.levels[step]
+        var candidates = pool.filter { $0.level == level && !used.contains($0.id) }
+        if candidates.isEmpty { candidates = pool.filter { !used.contains($0.id) }; level = candidates.first?.level ?? level }
+        guard let w = candidates.randomElement() else { return nil }
+        used.insert(w.id)
+        let correct = w.clue(native)
+        var wrong = Array(Set(pool.filter { $0.id != w.id && $0.pos == w.pos && $0.level == w.level }.map { $0.clue(native) }.filter { $0 != correct })).shuffled().prefix(3)
+        if wrong.count < 3 { wrong = Array(Set(pool.filter { $0.id != w.id }.map { $0.clue(native) }.filter { $0 != correct })).shuffled().prefix(3) }
+        return Question(word: w, level: w.level, options: ([correct] + wrong).shuffled(), correct: correct)
     }
-}
-
-private extension Array {
-    subscript(safe i: Int) -> Element? { indices.contains(i) ? self[i] : nil }
 }

@@ -1,0 +1,190 @@
+# id	category	pos	level	en	az	tr	ru	es	de	fr	es_spain	definition	example
+apple	food	noun	A1	apple	alma	elma	яблоко	manzana	Apfel	pomme		A round fruit with red or green skin and crisp white flesh.	I eat an apple every morning.
+bridge	travel	noun	A2	bridge	körpü	köprü	мост	puente	Brücke	pont		A structure built over a river or road so people can cross it.	We walked across the old bridge.
+candle	home	noun	A2	candle	şam	mum	свеча	vela	Kerze	bougie		A stick of wax with a wick that gives light when it burns.	She lit a candle on the table.
+desert	nature	noun	A2	desert	səhra	çöl	пустыня	desierto	Wüste	désert		A large dry area of land with very little rain and few plants.	Camels live in the desert.
+engine	home	noun	B1	engine	mühərrik	motor	двигатель	motor	Motor	moteur		A machine that turns fuel into movement, for example in a car.	The car engine is very loud.
+forest	nature	noun	A2	forest	meşə	orman	лес	bosque	Wald	forêt		A large area of land covered with trees.	We got lost in the forest.
+garden	home	noun	A1	garden	bağ/bağça	bahçe	сад	jardín	Garten	jardin		A piece of land next to a house where flowers or vegetables are grown.	My grandmother has a beautiful garden.
+honest	feelings	adj	B1	honest	dürüst	dürüst	честный	honesto	ehrlich	honnête		Always telling the truth and never cheating or stealing.	He is an honest man.
+island	travel	noun	A2	island	ada	ada	остров	isla	Insel	île		A piece of land completely surrounded by water.	They live on a small island.
+jacket	home	noun	A1	jacket	gödəkcə	ceket	куртка	chaqueta	Jacke	veste	chaqueta	A short coat that covers the upper body and arms.	Take a jacket, it is cold.
+kitchen	home	noun	A1	kitchen	mətbəx	mutfak	кухня	cocina	Küche	cuisine		The room in a house where food is prepared and cooked.	Mom is cooking in the kitchen.
+ladder	home	noun	B1	ladder	nərdivan	merdiven	лестница	escalera	Leiter	échelle		Equipment with steps that you use to climb up or down.	He climbed the ladder to fix the roof.
+mirror	home	noun	A2	mirror	güzgü	ayna	зеркало	espejo	Spiegel	miroir		A piece of glass in which you can see yourself.	She looked at herself in the mirror.
+needle	home	noun	B1	needle	iynə	iğne	игла	aguja	Nadel	aiguille		A thin pointed piece of metal with a hole, used for sewing.	Be careful with that needle.
+ocean	nature	noun	A2	ocean	okean	okyanus	океан	océano	Ozean	océan		A very large area of salt water covering much of the Earth.	The ocean is deep and blue.
+pillow	home	noun	A2	pillow	yastıq	yastık	подушка	almohada	Kissen	oreiller		A soft cushion you rest your head on in bed.	I need a softer pillow.
+queen	people	noun	A2	queen	kraliça	kraliçe	королева	reina	Königin	reine		A woman who rules a country, or the wife of a king.	The queen lives in a big palace.
+rabbit	animals	noun	A1	rabbit	dovşan	tavşan	кролик	conejo	Kaninchen	lapin		A small animal with long ears and a short tail that hops.	The rabbit ate a carrot.
+shadow	nature	noun	B1	shadow	kölgə	gölge	тень	sombra	Schatten	ombre		A dark shape that appears when something blocks the light.	The tree made a long shadow.
+thunder	nature	noun	B1	thunder	göy gurultusu	gök gürültüsü	гром	trueno	Donner	tonnerre		The loud noise you hear in the sky during a storm.	We heard thunder before the rain.
+umbrella	home	noun	A2	umbrella	çətir	şemsiye	зонт	paraguas	Regenschirm	parapluie		An object you hold over your head to stay dry in the rain.	Don't forget your umbrella today.
+village	travel	noun	A2	village	kənd	köy	деревня	pueblo	Dorf	village		A very small town in the countryside.	My grandparents live in a village.
+window	home	noun	A1	window	pəncərə	pencere	окно	ventana	Fenster	fenêtre		An opening in a wall, usually with glass, that lets in light.	Please open the window.
+yellow	nature	adj	A1	yellow	sarı	sarı	жёлтый	amarillo	gelb	jaune		The color of lemons and the sun.	The sun is yellow.
+zebra	animals	noun	A2	zebra	zebr	zebra	зебра	cebra	Zebra	zèbre		An African wild animal like a horse, with black and white stripes.	A zebra has black and white stripes.
+brave	feelings	adj	A2	brave	cəsur	cesur	храбрый	valiente	mutig	courageux		Ready to face danger or pain without showing fear.	The brave boy saved the cat.
+cloud	nature	noun	A1	cloud	bulud	bulut	облако	nube	Wolke	nuage		A white or grey mass of tiny water drops floating in the sky.	There is a dark cloud in the sky.
+dream	feelings	noun	A2	dream	yuxu/arzu	rüya	сон	sueño	Traum	rêve		Images and stories that happen in your mind while you sleep.	I had a strange dream last night.
+eagle	animals	noun	A2	eagle	qartal	kartal	орёл	águila	Adler	aigle		A large bird of prey with a hooked beak and very sharp eyesight.	An eagle flew over the mountain.
+friend	people	noun	A1	friend	dost	arkadaş	друг	amigo	Freund	ami		A person you know well, like and trust.	She is my best friend.
+guitar	home	noun	A2	guitar	gitara	gitar	гитара	guitarra	Gitarre	guitare		A musical instrument with six strings that you play with your fingers.	He plays the guitar very well.
+hunger	feelings	noun	B1	hunger	aclıq	açlık	голод	hambre	Hunger	faim		The feeling you have when you need to eat.	Hunger made him eat quickly.
+journey	travel	noun	B1	journey	səyahət/yol	yolculuk	путешествие	viaje	Reise	voyage		An act of travelling from one place to another, especially a long one.	The journey took three hours.
+knife	home	noun	A2	knife	bıçaq	bıçak	нож	cuchillo	Messer	couteau		A tool with a sharp blade used for cutting.	Use a knife to cut the bread.
+lemon	food	noun	A1	lemon	limon	limon	лимон	limón	Zitrone	citron		A sour, oval, yellow fruit.	I put lemon in my tea.
+market	food	noun	A2	market	bazar	pazar	рынок	mercado	Markt	marché		A place where people meet to buy and sell goods.	We buy vegetables at the market.
+nurse	people	noun	A2	nurse	tibb bacısı	hemşire	медсестра	enfermera	Krankenschwester	infirmière		A person whose job is to care for sick people in a hospital.	The nurse helped the patient.
+planet	nature	noun	A2	planet	planet	gezegen	планета	planeta	Planet	planète		A large round object in space that moves around a star.	Mars is a red planet.
+quiet	feelings	adj	A2	quiet	sakit	sessiz	тихий	tranquilo	ruhig	calme		Making very little or no noise.	Please be quiet in the library.
+river	nature	noun	A1	river	çay	nehir	река	río	Fluss	rivière		A large natural flow of water that goes into the sea.	The river flows to the sea.
+silver	home	noun	B1	silver	gümüş	gümüş	серебро	plata	Silber	argent (métal)		A shiny grey-white precious metal used for jewellery and coins.	She wore a silver ring.
+teacher	people	noun	A1	teacher	müəllim	öğretmen	учитель	maestro	Lehrer	professeur	profesor	A person whose job is to help students learn.	Our teacher is very kind.
+uncle	people	noun	A1	uncle	əmi/dayı	amca	дядя	tío	Onkel	oncle		The brother of your mother or father.	My uncle lives in Baku.
+valley	nature	noun	B1	valley	dərə/vadi	vadi	долина	valle	Tal	vallée		An area of low land between hills or mountains.	A river runs through the valley.
+winter	nature	noun	A1	winter	qış	kış	зима	invierno	Winter	hiver		The coldest season of the year.	It snows a lot in winter.
+youth	feelings	noun	B1	youth	gənclik	gençlik	молодость	juventud	Jugend	jeunesse		The period of life when a person is young.	In my youth, I played football.
+angry	feelings	adj	A2	angry	əsəbi/hirsli	kızgın	злой	enojado	wütend	fâché	enfadado	Having a strong feeling of being upset with someone.	He was angry about the mistake.
+butter	food	noun	A1	butter	kərə yağı	tereyağı	масло	mantequilla	Butter	beurre		A soft yellow food made from cream, spread on bread.	Spread some butter on the bread.
+castle	travel	noun	A2	castle	qala/qəsr	kale	замок	castillo	Schloss	château		A large strong building with thick walls and towers, built long ago.	The old castle is on the hill.
+danger	feelings	noun	B1	danger	təhlükə	tehlike	опасность	peligro	Gefahr	danger		The possibility of being hurt or killed.	There is danger near the river.
+energy	feelings	noun	B1	energy	enerji	enerji	энергия	energía	Energie	énergie		The power and strength needed to be active or to make machines work.	Children have a lot of energy.
+future	feelings	noun	A2	future	gələcək	gelecek	будущее	futuro	Zukunft	avenir		The time that will come after the present.	What do you want to do in the future?
+health	feelings	noun	A2	health	sağlamlıq	sağlık	здоровье	salud	Gesundheit	santé		The condition of your body and mind; being free from illness.	Health is more important than money.
+jungle	nature	noun	B1	jungle	cəngəllik	cengel	джунгли	selva	Dschungel	jungle		A thick tropical forest with many trees and plants growing close together.	Tigers live in the jungle.
+kingdom	people	noun	B1	kingdom	krallıq	krallık	королевство	reino	Königreich	royaume		A country ruled by a king or queen.	The king ruled the kingdom for years.
+library	travel	noun	A2	library	kitabxana	kütüphane	библиотека	biblioteca	Bibliothek	bibliothèque		A building where books are kept for people to read or borrow.	I study at the library.
+memory	feelings	noun	B1	memory	yaddaş/xatirə	hafıza	память	memoria	Gedächtnis	mémoire		The ability to remember things from the past.	She has a good memory.
+nature	nature	noun	A2	nature	təbiət	doğa	природа	naturaleza	Natur	nature		Plants, animals and the physical world that were not made by people.	I love walking in nature.
+oxygen	nature	noun	B1	oxygen	oksigen	oksijen	кислород	oxígeno	Sauerstoff	oxygène		A gas in the air that people and animals need to breathe.	Plants give us oxygen.
+pocket	home	noun	A2	pocket	cib	cep	карман	bolsillo	Tasche	poche		A small bag sewn into clothes for keeping things in.	He put the keys in his pocket.
+rainbow	nature	noun	A2	rainbow	göy qurşağı	gökkuşağı	радуга	arcoíris	Regenbogen	arc en ciel		An arc of colours that appears in the sky after rain.	We saw a rainbow after the rain.
+sugar	food	noun	A1	sugar	şəkər	şeker	сахар	azúcar	Zucker	sucre		A sweet white substance added to tea, coffee and cakes.	I don't take sugar in my tea.
+tongue	body	noun	B1	tongue	dil	dil	язык	lengua	Zunge	langue		The soft organ in your mouth used for tasting and speaking.	Don't stick your tongue out.
+victory	feelings	noun	B1	victory	qələbə	zafer	победа	victoria	Sieg	victoire		Success in winning a game, competition or war.	The team celebrated its victory.
+wallet	home	noun	A2	wallet	pul kisəsi	cüzdan	кошелёк	billetera	Geldbeutel	portefeuille	cartera	A small flat case for carrying money and cards.	I lost my wallet yesterday.
+airport	travel	noun	A2	airport	hava limanı	havalimanı	аэропорт	aeropuerto	Flughafen	aéroport		A place where planes take off and land.	We arrived at the airport early.
+blanket	home	noun	B1	blanket	yorğan	battaniye	одеяло	manta	Decke	couverture		A large thick cover that keeps you warm in bed.	Cover yourself with a blanket.
+chicken	animals	noun	A1	chicken	toyuq	tavuk	курица	pollo	Huhn	poulet		A farm bird kept for its eggs and meat.	The chicken laid an egg.
+doctor	people	noun	A1	doctor	həkim	doktor	врач	médico	Arzt	médecin		A person trained to treat ill or injured people.	You should see a doctor.
+elephant	animals	noun	A1	elephant	fil	fil	слон	elefante	Elefant	éléphant		A very large grey animal with big ears and a long trunk.	The elephant is a huge animal.
+feather	animals	noun	B1	feather	lələk	tüy	перо	pluma	Feder	plume		One of the soft light parts that cover a bird's body.	A bird's feather is very light.
+glove	home	noun	B1	glove	əlcək	eldiven	перчатка	guante	Handschuh	gant		A covering for the hand with separate parts for each finger.	Wear gloves in cold weather.
+hammer	home	noun	B1	hammer	çəkic	çekiç	молоток	martillo	Hammer	marteau		A tool with a heavy metal head, used for hitting nails.	He hit the nail with a hammer.
+insect	animals	noun	B1	insect	həşərat	böcek	насекомое	insecto	Insekt	insecte		A very small creature with six legs, such as an ant or a fly.	An insect landed on my hand.
+mountain	nature	noun	A2	mountain	dağ	dağ	гора	montaña	Berg	montagne		A very high hill, often with rocks and snow at the top.	We climbed the mountain.
+neighbor	people	noun	A2	neighbor/neighbour	qonşu	komşu	сосед	vecino	Nachbar	voisin		A person who lives next to you or near you.	My neighbor is very friendly.
+onion	food	noun	A1	onion	soğan	soğan	лук	cebolla	Zwiebel	oignon		A round vegetable with a strong smell that can make you cry when cutting it.	Cutting an onion makes me cry.
+question	ielts	noun	A2	question	sual	soru	вопрос	pregunta	Frage	question		A sentence or phrase used to ask for information.	May I ask you a question?
+smile	feelings	noun	A1	smile	təbəssüm/gülümsəmə	gülümseme	улыбка	sonrisa	Lächeln	sourire		An expression where the corners of your mouth turn up because you are happy.	She has a beautiful smile.
+tomorrow	feelings	adv	A1	tomorrow	sabah	yarın	завтра	mañana	morgen	demain		The day after today.	See you tomorrow!
+universe	nature	noun	B1	universe	kainat	evren	вселенная	universo	Universum	univers		Everything that exists, including all the stars, planets and space.	The universe is very big.
+vegetable	food	noun	A2	vegetable	tərəvəz	sebze	овощ	verdura	Gemüse	légume		A plant, or part of one, eaten as food, such as a carrot or potato.	Eat more vegetables.
+weather	nature	noun	A2	weather	hava	hava durumu	погода	clima	Wetter	météo		The condition of the air outside: sunny, rainy, windy, etc.	The weather is nice today.
+breakfast	food	noun	A1	breakfast	səhər yeməyi	kahvaltı	завтрак	desayuno	Frühstück	petit déjeuner		The first meal of the day, eaten in the morning.	I have breakfast at eight.
+chocolate	food	noun	A1	chocolate	şokolad	çikolata	шоколад	chocolate	Schokolade	chocolat		A sweet brown food made from cocoa beans.	Kids love chocolate.
+freedom	ielts	noun	B1	freedom	azadlıq	özgürlük	свобода	libertad	Freiheit	liberté		The right to act, speak or think as you want.	Freedom is very important.
+holiday	travel	noun	A2	holiday	tətil/bayram	tatil	отпуск	vacaciones	Urlaub	vacances		A time when you do not have to work or go to school.	We went on holiday in July.
+knowledge	ielts	noun	B1	knowledge	bilik	bilgi	знание	conocimiento	Wissen	connaissance		Information and understanding that you get by learning.	Knowledge is power.
+patience	feelings	noun	B1	patience	səbir	sabır	терпение	paciencia	Geduld	patience		The ability to wait calmly without getting annoyed.	Learning needs patience.
+secret	feelings	noun	A2	secret	sirr	sır	секрет	secreto	Geheimnis	secret		Something that is known by only a few people and not told to others.	Can you keep a secret?
+strong	feelings	adj	A1	strong	güclü	güçlü	сильный	fuerte	stark	fort		Having great physical power.	He is strong enough to lift it.
+wisdom	ielts	noun	B2	wisdom	müdriklik	bilgelik	мудрость	sabiduría	Weisheit	sagesse		The ability to make good decisions based on experience.	With age comes wisdom.
+butterfly	animals	noun	A2	butterfly	kəpənək	kelebek	бабочка	mariposa	Schmetterling	papillon		An insect with large, colourful wings.	A butterfly sat on the flower.
+computer	home	noun	A1	computer	kompüter	bilgisayar	компьютер	computadora	Computer	ordinateur	ordenador	An electronic machine that stores and processes information.	I work on my computer.
+dolphin	animals	noun	A2	dolphin	delfin	yunus	дельфин	delfín	Delfin	dauphin		An intelligent sea mammal that looks like a large fish.	A dolphin jumped out of the water.
+history	ielts	noun	A2	history	tarix	tarih	история	historia	Geschichte	histoire		The study of events that happened in the past.	I like studying history.
+lightning	nature	noun	B1	lightning	ildırım	şimşek	молния	relámpago	Blitz	éclair		A bright flash of light in the sky during a storm.	Lightning struck the tree.
+newspaper	home	noun	A2	newspaper	qəzet	gazete	газета	periódico	Zeitung	journal		Large printed sheets of paper with news, published every day.	My father reads a newspaper.
+pencil	home	noun	A1	pencil	karandaş	kalem	карандаш	lápiz	Bleistift	crayon		A thin wooden tool for writing or drawing, which can be erased.	Write with a pencil.
+shoulder	body	noun	A2	shoulder	çiyin	omuz	плечо	hombro	Schulter	épaule		The part of the body between the neck and the top of the arm.	My shoulder hurts.
+student	people	noun	A1	student	tələbə	öğrenci	студент	estudiante	Student	étudiant		A person who is studying at a school or university.	Every student has a book.
+treasure	travel	noun	B1	treasure	xəzinə	hazine	сокровище	tesoro	Schatz	trésor		A collection of gold, silver and jewels, often hidden.	The pirates hid the treasure.
+whisper	feelings	verb	B1	whisper	pıçıldamaq	fısıldamak	шептать	susurrar	flüstern	chuchoter		To speak very quietly so that only one person can hear.	Don't whisper in class.
+courage	feelings	noun	B1	courage	cəsarət	cesaret	смелость	coraje	Mut	courage		The ability to do something that frightens you.	It takes courage to speak up.
+honey	food	noun	A2	honey	bal	bal	мёд	miel	Honig	miel		A sweet sticky food made by bees.	Bees make honey.
+mistake	feelings	noun	A2	mistake	səhv	hata	ошибка	error	Fehler	erreur	fallo/error	Something that is done incorrectly.	Everyone makes a mistake.
+coffee	food	noun	A1	coffee	qəhvə	kahve	кофе	café	Kaffee	café		A hot dark drink made from roasted beans.	I drink coffee every morning.
+camera	home	noun	A1	camera	kamera/fotoaparat	kamera	камера	cámara	Kamera	caméra		A device used for taking photographs or videos.	Bring your camera on the trip.
+heart	body	noun	A1	heart	ürək	kalp	сердце	corazón	Herz	cœur		The organ in your chest that pumps blood around your body.	My heart beats fast.
+money	home	noun	A1	money	pul	para	деньги	dinero	Geld	argent		Coins and banknotes used to buy things.	I need some money.
+season	nature	noun	A2	season	fəsil	mevsim	время года	estación	Jahreszeit	saison		One of the four periods of the year: spring, summer, autumn or winter.	Summer is my favourite season.
+spider	animals	noun	A2	spider	hörümçək	örümcek	паук	araña	Spinne	araignée		A small creature with eight legs that makes webs.	A spider made a web.
+turtle	animals	noun	A2	turtle	tısbağa	kaplumbağa	черепаха	tortuga	Schildkröte	tortue		A reptile with a hard shell that lives in water or on land.	The turtle is very slow.
+wolf	animals	noun	A2	wolf	canavar	kurt	волк	lobo	Wolf	loup		A wild animal like a large dog that lives and hunts in groups.	A wolf howled at night.
+lion	animals	noun	A1	lion	şir	aslan	лев	león	Löwe	lion		A large wild cat with a golden coat; the male has a mane.	The lion is the king of animals.
+picture	home	noun	A1	picture	şəkil	resim	картина	imagen	Bild	image		A painting, drawing or photograph.	She drew a nice picture.
+travel	travel	verb	A2	travel	səyahət etmək	seyahat etmek	путешествовать	viajar	reisen	voyager		To go from one place to another, especially over a long distance.	I love to travel.
+lazy	feelings	adj	A2	lazy	tənbəl	tembel	ленивый	perezoso	faul	paresseux		Not wanting to work or make any effort.	Don't be lazy, get up!
+invite	feelings	verb	B1	invite	dəvət etmək	davet etmek	приглашать	invitar	einladen	inviter		To ask someone to come to a party, meal or event.	I'll invite him to dinner.
+gift	home	noun	A2	gift	hədiyyə	hediye	подарок	regalo	Geschenk	cadeau		Something you give to someone, especially on a special occasion.	This gift is for you.
+ghost	feelings	noun	B1	ghost	xəyalət/ruh	hayalet	призрак	fantasma	Geist	fantôme		The spirit of a dead person that some people believe they can see.	Do you believe in ghosts?
+festival	travel	noun	B1	festival	festival/bayram	festival	фестиваль	festival	Festival	festival		A special day or period of celebration, often with music and events.	The music festival starts tonight.
+bottle	home	noun	A1	bottle	şüşə/butulka	şişe	бутылка	botella	Flasche	bouteille		A glass or plastic container with a narrow neck for liquids.	Fill the bottle with water.
+finger	body	noun	A1	finger	barmaq	parmak	палец	dedo	Finger	doigt		One of the five long parts at the end of your hand.	I cut my finger.
+flower	nature	noun	A1	flower	çiçək/gül	çiçek	цветок	flor	Blume	fleur		The colourful part of a plant that has petals.	She gave me a red flower.
+school	people	noun	A1	school	məktəb	okul	школа	escuela	Schule	école		A place where children go to learn.	Every child goes to school.
+summer	nature	noun	A1	summer	yay	yaz	лето	verano	Sommer	été		The warmest season of the year.	We swim in the sea in summer.
+tiger	animals	noun	A1	tiger	pələng	kaplan	тигр	tigre	Tiger	tigre		A large wild cat with orange fur and black stripes.	A tiger has stripes.
+passport	travel	noun	A2	passport	pasport	pasaport	паспорт	pasaporte	Reisepass	passeport		An official document that shows who you are when you travel to another country.	Show your passport at the border.
+luggage	travel	noun	A2	luggage	baqaj	bagaj	багаж	equipaje	Gepäck	bagage		The bags and suitcases that you take with you when you travel.	My luggage is very heavy.
+ticket	travel	noun	A1	ticket	bilet	bilet	билет	boleto	Fahrkarte	billet	billete	A piece of paper that lets you travel or enter a place.	I bought a train ticket.
+tourist	travel	noun	A2	tourist	turist	turist	турист	turista	Tourist	touriste		A person who visits a place for fun and not for work.	Many tourists visit Baku.
+hotel	travel	noun	A1	hotel	otel	otel	отель	hotel	Hotel	hôtel		A building where you pay to sleep and eat when you are away from home.	We stayed in a small hotel.
+souvenir	travel	noun	B1	souvenir	suvenir	hediyelik eşya	сувенир	recuerdo	Souvenir	souvenir		An object you buy to remember a place you visited.	I bought a souvenir for my mother.
+suitcase	travel	noun	A2	suitcase	çamadan	bavul	чемодан	maleta	Koffer	valise		A large bag with a handle used for carrying clothes on a trip.	Pack your suitcase tonight.
+customs	travel	noun	B1	customs	gömrük	gümrük	таможня	aduana	Zoll	douane		The place at an airport where officials check your bags.	We waited at customs for an hour.
+backpack	travel	noun	A2	backpack	bel çantası	sırt çantası	рюкзак	mochila	Rucksack	sac à dos		A bag that you carry on your back.	He carried a heavy backpack.
+destination	travel	noun	B2	destination	təyinat məntəqəsi	varış noktası	пункт назначения	destino	Reiseziel	destination		The place where someone or something is going.	Our final destination is Istanbul.
+reservation	travel	noun	B1	reservation	rezervasiya	rezervasyon	бронирование	reserva	Reservierung	réservation		An arrangement to keep a room or table for you.	I made a reservation for two.
+departure	travel	noun	B2	departure	yola düşmə	kalkış	отправление	salida	Abflug	départ		The act of leaving a place, especially at the start of a trip.	The departure is at nine o'clock.
+giraffe	animals	noun	A2	giraffe	zürafə	zürafa	жираф	jirafa	Giraffe	girafe		A very tall African animal with a long neck.	The giraffe ate leaves from the tree.
+penguin	animals	noun	A2	penguin	pinqvin	penguen	пингвин	pingüino	Pinguin	pingouin		A black and white bird that cannot fly and lives in cold places.	A penguin swims very fast.
+camel	animals	noun	A2	camel	dəvə	deve	верблюд	camello	Kamel	chameau		A large animal with one or two humps that lives in the desert.	The camel carried water.
+monkey	animals	noun	A1	monkey	meymun	maymun	обезьяна	mono	Affe	singe		A small animal with a long tail that climbs trees.	The monkey ate a banana.
+parrot	animals	noun	A2	parrot	tutuquşu	papağan	попугай	loro	Papagei	perroquet		A colourful bird that can copy human speech.	My parrot can say hello.
+shark	animals	noun	A2	shark	köpək balığı	köpekbalığı	акула	tiburón	Hai	requin		A large fish with very sharp teeth.	A shark was near the boat.
+squirrel	animals	noun	B1	squirrel	dələ	sincap	белка	ardilla	Eichhörnchen	écureuil		A small animal with a bushy tail that lives in trees.	The squirrel hid a nut.
+cheese	food	noun	A1	cheese	pendir	peynir	сыр	queso	Käse	fromage		A food made from milk, often yellow or white.	I like cheese on my bread.
+pepper	food	noun	A2	pepper	bibər	biber	перец	pimienta	Pfeffer	poivre		A hot powder or a vegetable used to add flavour to food.	Add some salt and pepper.
+pancake	food	noun	B1	pancake	blin	krep	блин	panqueque	Pfannkuchen	crêpe	tortita	A thin flat cake cooked in a pan.	We had pancakes for breakfast.
+strawberry	food	noun	A2	strawberry	çiyələk	çilek	клубника	fresa	Erdbeere	fraise	fresa	A small red fruit with tiny seeds on its skin.	She picked a sweet strawberry.
+cucumber	food	noun	A2	cucumber	xiyar	salatalık	огурец	pepino	Gurke	concombre		A long green vegetable that is often used in salads.	Cut the cucumber into slices.
+cabbage	food	noun	B1	cabbage	kələm	lahana	капуста	repollo	Kohl	chou		A round green vegetable with thick leaves.	My grandmother cooks cabbage soup.
+environment	ielts	noun	B2	environment	ətraf mühit	çevre	окружающая среда	medio ambiente	Umwelt	environnement		The natural world, including air, water, land, plants and animals.	We must protect the environment.
+government	ielts	noun	B2	government	hökumət	hükümet	правительство	gobierno	Regierung	gouvernement		The group of people who control a country.	The government built a new road.
+society	ielts	noun	B2	society	cəmiyyət	toplum	общество	sociedad	Gesellschaft	société		All the people living together in a country or community.	Education is important for society.
+opportunity	ielts	noun	B2	opportunity	imkan/fürsət	fırsat	возможность	oportunidad	Gelegenheit	opportunité		A chance to do something good or useful.	This job is a great opportunity.
+education	ielts	noun	B1	education	təhsil	eğitim	образование	educación	Bildung	éducation		The process of teaching and learning in schools and universities.	Free education helps everyone.
+technology	ielts	noun	B2	technology	texnologiya	teknoloji	технология	tecnología	Technologie	technologie		Machines and methods made using scientific knowledge.	Technology changes our lives.
+pollution	ielts	noun	B2	pollution	çirklənmə	kirlilik	загрязнение	contaminación	Verschmutzung	pollution		Dirty or harmful substances in the air, water or land.	Pollution is a problem in big cities.
+economy	ielts	noun	B2	economy	iqtisadiyyat	ekonomi	экономика	economía	Wirtschaft	économie		The system of money, trade and industry in a country.	The economy is growing fast.
+consequence	ielts	noun	C1	consequence	nəticə/fəsad	sonuç	последствие	consecuencia	Folge	conséquence		A result of something that happened before.	Every action has a consequence.
+achieve	ielts	verb	B2	achieve	nail olmaq	başarmak	достигать	lograr	erreichen	réussir	conseguir	To succeed in doing something after trying hard.	She worked hard to achieve her goal.
+benefit	ielts	noun	B2	benefit	fayda	fayda	польза	beneficio	Vorteil	avantage		An advantage or good result that you get from something.	Exercise has many benefits.
+challenge	ielts	noun	B2	challenge	çətinlik/çağırış	zorluk	вызов	desafío	Herausforderung	défi		Something new and difficult that tests your ability.	Learning English is a challenge.
+development	ielts	noun	B2	development	inkişaf	gelişme	развитие	desarrollo	Entwicklung	développement		The process of growing or becoming more advanced.	The development of the city is fast.
+evidence	ielts	noun	C1	evidence	sübut	kanıt	доказательство	evidencia	Beweis	preuve		Facts or signs that show something is true.	There is no evidence of that.
+influence	ielts	noun	B2	influence	təsir	etki	влияние	influencia	Einfluss	influence		The power to change how someone thinks or acts.	Friends have a big influence on us.
+research	ielts	noun	B2	research	tədqiqat	araştırma	исследование	investigación	Forschung	recherche		Careful study to find new facts about a subject.	Scientists do research on cancer.
+tradition	ielts	noun	B2	tradition	ənənə	gelenek	традиция	tradición	Tradition	tradition		A custom that has been passed down for a long time.	Novruz is an old tradition.
+ambition	ielts	noun	C1	ambition	ambisiya/hədəf	hırs	амбиция	ambición	Ehrgeiz	ambition		A strong wish to be successful or powerful.	Her ambition is to be a doctor.
+contribute	ielts	verb	C1	contribute	töhfə vermək	katkıda bulunmak	вносить вклад	contribuir	beitragen	contribuer		To give something to help achieve a goal.	Everyone can contribute to the project.
+sustainable	ielts	adj	C1	sustainable	davamlı	sürdürülebilir	устойчивый	sostenible	nachhaltig	durable		Able to continue without harming the environment.	We need sustainable energy.
+significant	ielts	adj	C1	significant	əhəmiyyətli	önemli	значительный	significativo	bedeutend	important		Large or important enough to be noticed.	There was a significant change.
+resource	ielts	noun	B2	resource	resurs	kaynak	ресурс	recurso	Ressource	ressource		Something useful such as water, oil or money.	Water is a valuable resource.
+community	ielts	noun	B2	community	icma	topluluk	сообщество	comunidad	Gemeinschaft	communauté		A group of people who live in the same area.	The community helped the family.
+culture	ielts	noun	B1	culture	mədəniyyət	kültür	культура	cultura	Kultur	culture		The customs, art and beliefs of a group of people.	Every country has its own culture.
+behaviour	ielts	noun	B2	behaviour/behavior	davranış	davranış	поведение	comportamiento	Verhalten	comportement		The way that a person acts or behaves.	His behaviour was very polite.
+creativity	ielts	noun	C1	creativity	yaradıcılıq	yaratıcılık	творчество	creatividad	Kreativität	créativité		The ability to make new and original ideas.	Art develops creativity.
+generation	ielts	noun	B2	generation	nəsil	nesil	поколение	generación	Generation	génération		All the people born around the same time.	The older generation knows more.
+unemployment	ielts	noun	C1	unemployment	işsizlik	işsizlik	безработица	desempleo	Arbeitslosigkeit	chômage		The state of not having a job.	Unemployment is high in the region.
+criticism	ielts	noun	C1	criticism	tənqid	eleştiri	критика	crítica	Kritik	critique		Words that say what is wrong with someone or something.	He accepted the criticism calmly.
+temperature	nature	noun	B1	temperature	temperatur	sıcaklık	температура	temperatura	Temperatur	température		How hot or cold something is.	The temperature fell below zero.
+eyebrow	body	noun	B1	eyebrow	qaş	kaş	бровь	ceja	Augenbraue	sourcil		The line of short hair above your eye.	She raised an eyebrow.
+elbow	body	noun	B1	elbow	dirsək	dirsek	локоть	codo	Ellenbogen	coude		The joint in the middle of your arm.	He hurt his elbow.
+stomach	body	noun	A2	stomach	mədə/qarın	mide	желудок	estómago	Magen	estomac		The organ inside your body where food goes.	My stomach hurts.
+forehead	body	noun	B1	forehead	alın	alın	лоб	frente	Stirn	front		The part of your face above your eyes.	He wiped his forehead.
+anxious	feelings	adj	B2	anxious	həyəcanlı/narahat	endişeli	тревожный	ansioso	ängstlich	anxieux		Feeling worried and nervous about something.	I felt anxious before the exam.
+jealous	feelings	adj	B1	jealous	qısqanc	kıskanç	ревнивый	celoso	eifersüchtig	jaloux		Unhappy because someone has something that you want.	She was jealous of her sister.

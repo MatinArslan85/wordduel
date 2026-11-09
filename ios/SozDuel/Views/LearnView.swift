@@ -57,7 +57,7 @@ private struct ReviewTab: View {
                     ForEach(store.learningWords) { WordRow(word: $0, days: store.memoryDays($0)) }
                 }
             }
-            .padding(.horizontal, 16).padding(.bottom, 24)
+            .padding(.horizontal, 16).padding(.bottom, 24).contentWidth()
         }
     }
     private func stat(_ n: String, _ t: String, _ c: Color) -> some View {
@@ -96,7 +96,7 @@ private struct WordList: View {
             LazyVStack(spacing: 8) {
                 if words.isEmpty { Text(empty).foregroundStyle(.secondary).padding(.top, 40).multilineTextAlignment(.center) }
                 ForEach(words) { WordRow(word: $0) }
-            }.padding(.horizontal, 16).padding(.bottom, 24)
+            }.padding(.horizontal, 16).padding(.bottom, 24).contentWidth()
         }
     }
 }
@@ -277,7 +277,7 @@ private struct MyWordsTab: View {
                     LazyVStack(spacing: 8) { ForEach(list) { StatWordRow(word: $0) } }
                 }
             }
-            .padding(.horizontal, 16).padding(.bottom, 24)
+            .padding(.horizontal, 16).padding(.bottom, 24).contentWidth()
         }
         .onAppear { pickBusiestBucket() }
         .fullScreenCover(item: Binding(get: { practice.map { PracticeSet(words: $0) } }, set: { if $0 == nil { practice = nil } })) { set in

@@ -262,3 +262,31 @@ struct LangPair: View {
         .background(Color(.secondarySystemGroupedBackground), in: Capsule())
     }
 }
+
+
+// MARK: - Layout & moderation helpers
+
+extension View {
+    /// Keeps content at a comfortable width on iPad instead of stretching it across the whole screen.
+    func contentWidth(_ maxWidth: CGFloat = 680) -> some View { frame(maxWidth: maxWidth).frame(maxWidth: .infinity) }
+}
+
+/// "This translation looks wrong": an anonymous note sent to the content team.
+struct ReportWordButton: View {
+    let word: Word
+    let lang: Lang
+    @State private var sent = false
+    @State private var confirm = false
+    var body: some View {
+        if OnlineConfig.isConfigured {
+            Button { confirm = true } label: {
+                Image(systemName: sent ? "checkmark.circle.fill" : "flag").foregroundStyle(sent ? Color.green : Color.secondary).padding(8)
+            }
+            .accessibilityLabel(L("report.word"))
+            .confirmationDialog(L("report.word.title"), isPresented: $confirm, titleVisibility: .visible) {
+                Button(L("report.word")) { Task { try? await Online.reportWord(id: word.id, lang: lang, note: word.answer(lang)); sent = true; Haptics.success() } }
+            }
+            .onChange(of: word.id) { _, _ in sent = false }
+        }
+    }
+}

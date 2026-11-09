@@ -48,7 +48,7 @@ struct ProgressTab: View {
                     }
                     .padding(16).background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 18))
                 }.buttonStyle(PressStyle())
-            }.padding(16)
+            }.padding(16).contentWidth()
         }
         .background(Color(.systemGroupedBackground))
         .navigationTitle(L("tab.progress"))
@@ -94,6 +94,7 @@ struct ProfileTab: View {
     @Environment(AppStore.self) private var store
     @State private var showLang = false
     @State private var showTest = false
+    @State private var showHow = false
     var body: some View {
         ScrollView {
             VStack(spacing: 16) {
@@ -116,12 +117,14 @@ struct ProfileTab: View {
                 }.buttonStyle(PressStyle())
                 NavigationLink { ShopView() } label: { row("bag.fill", L("shop.title"), nil, .pink) }.buttonStyle(PressStyle())
                 NavigationLink { TaskEditorView() } label: { row("list.bullet.rectangle.fill", L("tasks.title"), "\(store.data.customTasks.count)", .purple) }.buttonStyle(PressStyle())
+                Button { showHow = true } label: { row("questionmark.circle.fill", L("howto.title"), nil, .green) }.buttonStyle(PressStyle())
                 NavigationLink { SettingsView() } label: { row("gearshape.fill", L("settings.title"), nil, .gray) }.buttonStyle(PressStyle())
-            }.padding(16)
+            }.padding(16).contentWidth()
         }
         .background(Color(.systemGroupedBackground))
         .navigationTitle(L("tab.profile"))
         .sheet(isPresented: $showLang) { LanguageSheet() }
+        .fullScreenCover(isPresented: $showHow) { HowToPlayView() }
         .fullScreenCover(isPresented: $showTest) {
             PlacementView(native: store.native, target: store.target) { lvl in store.update { $0.settings.placement = lvl } }
         }
@@ -267,6 +270,18 @@ struct SettingsView: View {
             }
             Section(L("set.appearance")) {
                 Picker(L("set.theme"), selection: bind(\.theme)) { Text(L("set.theme.system")).tag(0); Text(L("set.theme.light")).tag(1); Text(L("set.theme.dark")).tag(2) }.pickerStyle(.segmented)
+            }
+            Section(L("set.language")) {
+                Toggle(L("set.strict"), isOn: bind(\.strictAccents))
+                if store.target == .es || store.native == .es {
+                    Picker(L("set.spanish"), selection: bind(\.spanishSpain)) { Text(L("set.spanish.latam")).tag(false); Text(L("set.spanish.spain")).tag(true) }.pickerStyle(.segmented)
+                }
+                if store.target == .az || store.native == .az { Text(L("set.azNote")).font(.footnote).foregroundStyle(.secondary) }
+            }
+            Section(L("set.privacy")) {
+                Toggle(L("set.crash"), isOn: bind(\.sendCrashReports))
+                if !store.data.blocked.isEmpty { Button(L("set.unblock", store.data.blocked.count)) { store.unblockAll() } }
+                NavigationLink(L("legal.title")) { LegalView() }
             }
             Section(L("set.rules")) {
                 Stepper(L("set.rounds", store.data.settings.rounds), value: bind(\.rounds), in: 1...5)

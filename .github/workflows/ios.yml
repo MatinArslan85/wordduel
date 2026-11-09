@@ -1,0 +1,14 @@
+name: iOS
+on: [push, pull_request]
+jobs:
+  build-and-test:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pick an iPhone simulator
+        run: xcrun simctl list devices available | grep -m1 iPhone
+      - name: Build and test
+        working-directory: ios
+        run: |
+          xcodebuild test -project SozDuel.xcodeproj -scheme SozDuel \
+            -destination 'platform=iOS Simulator,name=iPhone 16' -derivedDataPath build | tail -40

@@ -31,6 +31,9 @@ struct MainTabView: View {
     @Environment(AppStore.self) private var store
     var body: some View {
         tabs
+            .fullScreenCover(isPresented: Binding(get: { !store.data.settings.tutorialSeen }, set: { _ in })) {
+                HowToPlayView { store.update { $0.settings.tutorialSeen = true } }
+            }
         #if DEBUG
             .fullScreenCover(item: Binding(get: { dbgSheet.map { DbgItem(id: $0) } }, set: { if $0 == nil { dbgSheet = nil } })) { item in
                 NavigationStack {

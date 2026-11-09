@@ -1,0 +1,3 @@
+"CFBundleDisplayName" = "WordDuel";
+"NSMicrophoneUsageDescription" = "WordDuel tələffüzünü yoxlamaq üçün sənin dediyin sözü dinləyir.";
+"NSSpeechRecognitionUsageDescription" = "WordDuel sözləri necə tələffüz etdiyini yoxlamaq üçün nitq tanımadan istifadə edir.";

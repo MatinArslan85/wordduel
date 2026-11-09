@@ -6,6 +6,8 @@ import SwiftUI
 struct JoinPrompt: View {
     @Environment(AppStore.self) private var store
     @State private var name = ""
+    @State private var busy = false
+    @State private var errorText: String?
     var onJoined: () -> Void = {}
 
     var body: some View {
@@ -16,9 +18,17 @@ struct JoinPrompt: View {
                 TextField(L("online.join.name"), text: $name)
                     .textInputAutocapitalization(.words).autocorrectionDisabled()
                     .padding(10).background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 10))
+                if let errorText { Text(errorText).font(.footnote.weight(.semibold)).foregroundStyle(.red) }
                 BigButton(title: L("online.join.button"), icon: "person.badge.plus", tint: .brand,
-                          disabled: name.trimmingCharacters(in: .whitespaces).isEmpty) {
-                    store.joinLeaderboard(name: name); onJoined()
+                          disabled: name.trimmingCharacters(in: .whitespaces).isEmpty || busy) {
+                    Task {
+                        busy = true; defer { busy = false }
+                        do {
+                            // The server validates the nickname (profanity filter) before it is kept.
+                            try await Online.register(name: String(name.trimmingCharacters(in: .whitespacesAndNewlines).prefix(24)))
+                            store.joinLeaderboard(name: name); errorText = nil; onJoined()
+                        } catch let e as OnlineError { errorText = e.friendly } catch { errorText = L("online.err.generic") }
+                    }
                 }
             }
         }
@@ -71,13 +81,14 @@ struct GlobalBoardView: View {
             VStack(alignment: .leading, spacing: 10) {
                 Text(L("friends.today", today) + " " + store.target.flag).font(.headline)
                 if daily.isEmpty { Text(loading ? "…" : L("friends.empty")).font(.footnote).foregroundStyle(.secondary) }
-                ForEach(daily) { r in
+                ForEach(daily.filter { !store.isBlocked($0.pid) }) { r in
                     HStack(spacing: 10) {
                         Text(medal(r.rank)).frame(width: 30)
                         Text(r.name).fontWeight(r.is_me == true ? .heavy : .semibold).lineLimit(1)
                         if r.is_me == true { Chip(text: L("friends.you"), tint: .brand) }
                         Spacer()
                         Text(r.win ? "✅ \(r.secs)s · 💡\(r.hints)" : "❌").font(.footnote.monospacedDigit()).foregroundStyle(.secondary)
+                        moderationMenu(pid: r.pid, isMe: r.is_me == true)
                     }
                 }
             }
@@ -89,16 +100,27 @@ struct GlobalBoardView: View {
             VStack(alignment: .leading, spacing: 10) {
                 Text(L("friends.weekly")).font(.headline)
                 if weekly.isEmpty { Text(loading ? "…" : L("friends.empty")).font(.footnote).foregroundStyle(.secondary) }
-                ForEach(weekly) { r in
+                ForEach(weekly.filter { !store.isBlocked($0.pid) }) { r in
                     HStack(spacing: 10) {
                         Text(medal(r.rank)).frame(width: 30)
                         Text(r.name).fontWeight(r.is_me == true ? .heavy : .semibold).lineLimit(1)
                         if r.is_me == true { Chip(text: L("friends.you"), tint: .brand) }
                         Spacer()
                         Text(L("n.points", r.total)).font(.footnote.monospacedDigit()).foregroundStyle(.secondary)
+                        moderationMenu(pid: r.pid, isMe: r.is_me == true)
                     }
                 }
             }
+        }
+    }
+
+    /// Report or block another player (App Store Guideline 1.2). Three different reporters hide a nickname for everyone.
+    @ViewBuilder private func moderationMenu(pid: String?, isMe: Bool) -> some View {
+        if let pid, !isMe {
+            Menu {
+                Button(L("online.report"), systemImage: "flag") { Task { try? await Online.report(player: pid, reason: "board"); store.block(pid); Haptics.success() } }
+                Button(L("online.block"), systemImage: "hand.raised", role: .destructive) { store.block(pid); Haptics.tap() }
+            } label: { Image(systemName: "ellipsis").foregroundStyle(.secondary).padding(.leading, 6) }
         }
     }
 
@@ -227,6 +249,8 @@ struct OnlineDuelView: View {
     }
 
     private func start(_ info: DuelInfo) {
+        // A deck from a newer app version may contain words this build does not have: never start a half deck.
+        guard WordBank.knows(info.deck) else { errorText = L("online.err.update"); return }
         let target = Lang(rawValue: info.lang) ?? store.target
         guard target != store.native else { errorText = L("online.err.sameLang"); return }
         var cfg = GameConfig(mode: .online, names: [store.data.settings.leaderboardName], native: store.native, target: target, difficulty: .normal)
@@ -234,6 +258,7 @@ struct OnlineDuelView: View {
         cfg.perPlayer = info.deck.count
         cfg.timeScale = store.data.settings.timeScale
         cfg.adaptive = false
+        cfg.strict = store.data.settings.strictAccents
         cfg.forcedDeck = info.deck
         cfg.duelCode = info.code
         onStart(cfg)

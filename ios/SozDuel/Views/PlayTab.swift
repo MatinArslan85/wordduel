@@ -28,7 +28,7 @@ struct PlayTab: View {
                     Button { open(.online) } label: { onlineCard }.buttonStyle(PressStyle())
                     Text(L("home.energyHint")).font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center).padding(.top, 4)
                 }
-                .padding(.horizontal, 16).padding(.bottom, 24)
+                .padding(.horizontal, 16).padding(.bottom, 24).contentWidth()
             }
             .background(Color(.systemGroupedBackground))
             .navigationBarHidden(true)
@@ -84,6 +84,7 @@ struct PlayTab: View {
             if store.dailyDoneToday { showDailyDone = true; return }
             var cfg = GameConfig(mode: .daily, names: [store.data.settings.names[0].isEmpty ? L("you") : store.data.settings.names[0]])
             cfg.native = store.native; cfg.target = store.target
+            cfg.strict = store.data.settings.strictAccents
             launch(cfg)
         } else if m == .online {
             showOnline = true
@@ -224,6 +225,11 @@ struct SetupView: View {
                         Text("🎲 " + L("setup.all")).tag(WordCategory?.none)
                         ForEach(WordCategory.allCases) { Text($0.emoji + " " + $0.title).tag(WordCategory?.some($0)) }
                     }
+                    if let c = category {
+                        let have = WordBank.playable(native: store.native, target: store.target).filter { $0.category == c }.count
+                        let need = (single ? 1 : count) * store.data.settings.perPlayer
+                        if have < need { Text(L("setup.shortCategory", have)).font(.footnote).foregroundStyle(.orange) }
+                    }
                     Picker(L("setup.clue"), selection: $clue) {
                         ForEach(ClueStyle.allCases.filter { $0 != .definition || store.target == .en }) { Text($0.title).tag($0) }
                     }
@@ -279,6 +285,7 @@ struct SetupView: View {
         cfg.perPlayer = store.data.settings.perPlayer
         cfg.timeScale = store.data.settings.timeScale
         cfg.adaptive = adaptive
+        cfg.strict = store.data.settings.strictAccents
         store.update { $0.settings.adaptive = adaptive }
         start(cfg)
     }

@@ -35,18 +35,30 @@ func fold(_ s: String) -> String {
     return t.filter { $0.isLetter || $0.isNumber }
 }
 
+/// Strict comparison key: only case, spaces and punctuation are ignored; accents must be typed.
+func foldKeepingAccents(_ s: String) -> String { s.lowercased().filter { $0.isLetter || $0.isNumber } }
+
 // MARK: - Words
 
 enum WordCategory: String, CaseIterable, Codable, Identifiable {
     case animals, food, nature, home, people, travel, feelings, body, ielts
+    case family, clothes, jobs, transport, sports, health, tech, city, time, actions, describing, school, shopping
     var id: String { rawValue }
     var title: String { L("cat." + rawValue) }
     var emoji: String {
         switch self {
         case .animals: return "🦁"; case .food: return "🍎"; case .nature: return "🌿"; case .home: return "🏠"; case .people: return "👥"
         case .travel: return "✈️"; case .feelings: return "💭"; case .body: return "🖐️"; case .ielts: return "🎓"
+        case .family: return "👨‍👩‍👧"; case .clothes: return "👕"; case .jobs: return "💼"; case .transport: return "🚗"; case .sports: return "⚽"
+        case .health: return "🏥"; case .tech: return "💻"; case .city: return "🏙️"; case .time: return "⏰"; case .actions: return "🏃"
+        case .describing: return "🎨"; case .school: return "📚"; case .shopping: return "🛍️"
         }
     }
+}
+
+extension Lang {
+    /// Spanish learners can choose Spain's vocabulary instead of Latin American (computadora → ordenador).
+    nonisolated(unsafe) static var spanishFromSpain = false
 }
 
 struct Word: Identifiable, Hashable {
@@ -54,40 +66,57 @@ struct Word: Identifiable, Hashable {
     let category: WordCategory
     let pos: String
     let level: String            // CEFR
-    let definition: String       // English definition
-    let example: String          // English example sentence
+    let definition: String       // English definition (optional)
+    let example: String          // English example sentence (optional)
     let forms: [String]          // one entry per Lang (in Lang.allCases order); alternatives separated by "/"
+    var esSpain: String = ""     // Spain's variant for Spanish (optional)
 
-    func alts(_ l: Lang) -> [String] { forms[l.index].split(separator: "/").map { String($0).trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty } }
+    private static func strip(_ s: String) -> String {
+        guard let r = s.range(of: #"\s*\([^)]*\)\s*$"#, options: .regularExpression) else { return s }
+        return String(s[s.startIndex..<r.lowerBound])
+    }
+    private func rawAlts(_ l: Lang) -> [String] {
+        var parts = forms[l.index].split(separator: "/").map { String($0).trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
+        if l == .es, !esSpain.isEmpty {
+            let spain = esSpain.split(separator: "/").map { String($0).trimmingCharacters(in: .whitespaces) }
+            parts = Lang.spanishFromSpain ? spain + parts : parts + spain
+        }
+        return parts
+    }
+    /// Answers (a "(gloss)" suffix is removed).
+    func alts(_ l: Lang) -> [String] { rawAlts(l).map(Word.strip) }
     /// Canonical answer shown on tiles.
     func answer(_ l: Lang) -> String { alts(l).first ?? "" }
     /// Everything we accept as a correct answer (folded).
     func accepted(_ l: Lang) -> Set<String> { Set(alts(l).map(fold)) }
-    /// Text used as a clue when this language is the learner's native language.
-    func clue(_ l: Lang) -> String { alts(l).joined(separator: ", ") }
+    /// Accepted answers when accents must be typed exactly.
+    func acceptedStrict(_ l: Lang) -> Set<String> { Set(alts(l).map(foldKeepingAccents)) }
+    /// Text used as a clue when this language is the learner's native language (keeps the "(gloss)").
+    func clue(_ l: Lang) -> String { rawAlts(l).prefix(2).joined(separator: ", ") }
     func letters(_ l: Lang) -> Int { answer(l).filter { $0.isLetter || $0.isNumber }.count }
     func lengthLevel(_ l: Lang) -> Int { let n = letters(l); return n <= 5 ? 1 : (n <= 7 ? 2 : 3) }
     var posKey: String { "pos." + pos }
+    var hasDefinition: Bool { !definition.isEmpty }
 
+    static let maxLetters = 16
     func playable(native: Lang, target: Lang) -> Bool {
         guard native != target else { return false }
         let a = answer(target), c = answer(native)
         guard !a.isEmpty, !c.isEmpty else { return false }
         let n = letters(target)
-        return n >= 3 && n <= 15 && fold(a) != fold(c)
+        return n >= 3 && n <= Word.maxLetters && fold(a) != fold(c)
     }
 }
 
 extension WordBank {
-    private static var cache: [String: [Word]] = [:]
+    private nonisolated(unsafe) static var cache: [String: [Word]] = [:]
     static func playable(native: Lang, target: Lang) -> [Word] {
-        let key = native.rawValue + target.rawValue
+        let key = native.rawValue + target.rawValue + (Lang.spanishFromSpain ? "s" : "l")
         if let c = cache[key] { return c }
         let list = all.filter { $0.playable(native: native, target: target) }
         cache[key] = list
         return list
     }
-    static func word(id: String) -> Word? { all.first { $0.id == id } }
 }
 
 enum ClueStyle: String, Codable, CaseIterable, Identifiable {
@@ -174,6 +203,8 @@ struct GameConfig {
     var adaptive = true
     /// Online duel: both players play this exact deck (word ids), identified by the room code.
     var forcedDeck: [String]? = nil
+    /// Answers must carry the exact accents (otherwise accents are ignored).
+    var strict = false
     var duelCode: String? = nil
 }
 

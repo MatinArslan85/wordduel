@@ -102,6 +102,7 @@ struct PremiumView: View {
                 }
                 if let m = premium.message { Text(m).font(.caption).foregroundStyle(.red) }
                 Text(L("premium.legal")).font(.caption2).foregroundStyle(.secondary).multilineTextAlignment(.center)
+                LegalLinks()
             }
             .padding(16)
         }

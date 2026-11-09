@@ -1,0 +1,3 @@
+"CFBundleDisplayName" = "WordDuel";
+"NSMicrophoneUsageDescription" = "WordDuel hört das Wort, das du sagst, um deine Aussprache zu prüfen.";
+"NSSpeechRecognitionUsageDescription" = "WordDuel nutzt Spracherkennung, um zu prüfen, wie du Wörter aussprichst.";
