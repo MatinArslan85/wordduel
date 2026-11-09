@@ -287,10 +287,11 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Config/SozDuel.entitlements;
-				INFOPLIST_FILE = Config/SozDuel-Info.plist;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 9HLT3U8SR7;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/SozDuel-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = WordDuel;
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "WordDuel listens to you say a word so it can check your pronunciation.";
 				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "WordDuel uses speech recognition to check how you pronounce words.";
@@ -320,10 +321,11 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Config/SozDuel.entitlements;
-				INFOPLIST_FILE = Config/SozDuel-Info.plist;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 9HLT3U8SR7;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/SozDuel-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = WordDuel;
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "WordDuel listens to you say a word so it can check your pronunciation.";
 				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "WordDuel uses speech recognition to check how you pronounce words.";
@@ -353,6 +355,7 @@
 				CODE_SIGN_ENTITLEMENTS = Config/SozDuelWidgets.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = MU83599GV6;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Config/SozDuelWidgets-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = WordDuel;
@@ -378,6 +381,7 @@
 				CODE_SIGN_ENTITLEMENTS = Config/SozDuelWidgets.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = MU83599GV6;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Config/SozDuelWidgets-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = WordDuel;

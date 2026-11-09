@@ -8,6 +8,7 @@ struct PlayTab: View {
     @State private var showEnergy = false
     @State private var showLang = false
     @State private var showOnline = false
+    @State private var showReview = false
     @State private var router = Router.shared
 
     private struct Wrapper: Identifiable { let id = UUID(); let cfg: GameConfig }
@@ -17,6 +18,9 @@ struct PlayTab: View {
             ScrollView {
                 VStack(spacing: 16) {
                     topBar
+                    planCard
+                    weekCard
+                    wordsCard
                     dailyCard
                     progressRow
                     SectionTitle(L("home.play"))
@@ -36,6 +40,7 @@ struct PlayTab: View {
         .fullScreenCover(item: $playing) { w in
             GameFlowView(config: w.cfg, store: store).environment(store).preferredColorScheme(store.scheme)
         }
+        .fullScreenCover(isPresented: $showReview) { FlashcardView().environment(store).preferredColorScheme(store.scheme) }
         .sheet(item: $setupMode) { m in
             SetupView(mode: m) { cfg in
                 setupMode = nil
@@ -90,6 +95,130 @@ struct PlayTab: View {
             showOnline = true
         } else if !store.canSpendEnergy(for: m) { showEnergy = true; Haptics.warning() }
         else { setupMode = m }
+    }
+
+    // MARK: Today's plan
+
+    private enum NextStep { case daily, review, practice }
+    private var nextStep: NextStep {
+        if !store.dailyDoneToday { return .daily }
+        if !store.dueWords.isEmpty && !store.planReviewDone { return .review }
+        return .practice
+    }
+    private func continuePlan() {
+        switch nextStep {
+        case .daily: open(.daily)
+        case .review: Haptics.tap(); showReview = true
+        case .practice:
+            guard store.canSpendEnergy(for: .solo) else { showEnergy = true; Haptics.warning(); return }
+            var cfg = GameConfig(mode: .solo, names: [store.data.settings.names[0].isEmpty ? L("you") : store.data.settings.names[0]], native: store.native, target: store.target)
+            cfg.adaptive = true; cfg.strict = store.data.settings.strictAccents
+            launch(cfg)
+        }
+    }
+
+    private func planStep(_ done: Bool, _ text: String) -> some View {
+        HStack(spacing: 10) {
+            Image(systemName: done ? "checkmark.circle.fill" : "circle").foregroundStyle(done ? Color.green : Color.secondary.opacity(0.5))
+            Text(text).font(.subheadline).foregroundStyle(done ? .secondary : .primary).strikethrough(done)
+            Spacer(minLength: 0)
+        }
+    }
+
+    private var planCard: some View {
+        let goal = store.data.settings.dailyGoal
+        let due = store.dueWords.count
+        return Card {
+            VStack(alignment: .leading, spacing: 12) {
+                HStack {
+                    Text(L("plan.title")).font(.headline)
+                    Spacer()
+                    Chip(text: "\([store.planDailyDone, store.planReviewDone, store.planGoalDone].filter { $0 }.count)/3", tint: store.planComplete ? .green : .brand)
+                }
+                VStack(spacing: 8) {
+                    planStep(store.planDailyDone, L("plan.s.daily"))
+                    planStep(store.planReviewDone, L("plan.s.review", AppStore.planReviewGoal, min(store.reviewsToday, AppStore.planReviewGoal), AppStore.planReviewGoal))
+                    planStep(store.planGoalDone, L("plan.s.goal", goal, min(store.todayCount, goal), goal))
+                }
+                if store.planComplete {
+                    if store.planBonusClaimed {
+                        Text(L("plan.claimed")).font(.subheadline.weight(.semibold)).foregroundStyle(.green).frame(maxWidth: .infinity)
+                    } else {
+                        BigButton(title: L("plan.claim", AppStore.planBonusCoins), icon: "gift.fill", tint: .orange) { Haptics.success(); store.claimPlanBonus() }
+                    }
+                } else {
+                    BigButton(title: L("plan.continue"), icon: "play.fill", tint: .brand) { continuePlan() }
+                    Text(nextStep == .daily ? L("plan.next.daily") : (nextStep == .review ? L("plan.next.review", due) : L("plan.next.practice")))
+                        .font(.caption).foregroundStyle(.secondary).frame(maxWidth: .infinity)
+                }
+            }
+        }
+    }
+
+    // MARK: Week strip and streak
+
+    private var weekCard: some View {
+        let streak = store.currentStreak
+        return Card {
+            VStack(alignment: .leading, spacing: 12) {
+                HStack {
+                    Text("🔥 " + (streak > 0 ? L("streak.days", streak) : L("week.title"))).font(.headline)
+                    Spacer()
+                    Text(L("week.days", store.activeDaysThisWeek)).font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+                }
+                HStack(spacing: 0) {
+                    ForEach(Array(store.weekStrip.enumerated()), id: \.offset) { _, d in
+                        VStack(spacing: 6) {
+                            ZStack {
+                                Circle().fill(d.active ? Color.orange : Color(.tertiarySystemFill)).frame(width: 32, height: 32)
+                                if d.active { Image(systemName: "flame.fill").font(.caption.weight(.bold)).foregroundStyle(.white) }
+                            }
+                            .overlay(Circle().stroke(d.isToday ? Color.brand : .clear, lineWidth: 2).padding(-3))
+                            Text(d.label).font(.caption2.weight(d.isToday ? .heavy : .regular)).foregroundStyle(d.isToday ? Color.brand : .secondary)
+                        }.frame(maxWidth: .infinity)
+                    }
+                }
+                if store.streakAtRisk { Text(L("streak.risk")).font(.caption).foregroundStyle(.secondary) }
+                else if streak == 0 { Text(L("streak.start")).font(.caption).foregroundStyle(.secondary) }
+            }
+        }
+    }
+
+    // MARK: My words summary
+
+    private var wordsCard: some View {
+        let counts = Mastery.allCases.map { ($0, store.masteryCount($0)) }
+        let total = counts.reduce(0) { $0 + $1.1 }
+        let due = store.dueWords.count
+        return Button { Haptics.tap(); Router.shared.tab = 1 } label: {
+            Card {
+                VStack(alignment: .leading, spacing: 10) {
+                    HStack {
+                        Text(L("mw.card.title")).font(.headline).foregroundStyle(.primary)
+                        Spacer()
+                        Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
+                    }
+                    if total == 0 {
+                        Text(L("mw.card.none")).font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.leading)
+                    } else {
+                        GeometryReader { g in
+                            HStack(spacing: 2) {
+                                ForEach(counts, id: \.0.id) { m, n in
+                                    if n > 0 { Rectangle().fill(m.color).frame(width: max(4, (g.size.width - 4) * CGFloat(n) / CGFloat(total))) }
+                                }
+                            }.clipShape(Capsule())
+                        }.frame(height: 10)
+                        HStack(spacing: 14) {
+                            ForEach(counts, id: \.0.id) { m, n in
+                                HStack(spacing: 4) { Text(m.emoji).font(.caption); Text("\(n)").font(.subheadline.weight(.bold).monospacedDigit()).foregroundStyle(.primary) }
+                            }
+                            Spacer()
+                            if due > 0 { Chip(text: L("mw.card.due", due), tint: .red) }
+                        }
+                    }
+                }
+            }
+        }.buttonStyle(PressStyle())
     }
 
     private var topBar: some View {

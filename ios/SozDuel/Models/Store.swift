@@ -202,6 +202,9 @@ struct Persisted: Codable {
     var owned: Set<String> = ["color.green", "hat.none", "face.none"]
     var color = "color.green", hat = "hat.none", face = "face.none"
     var customTasks: [TaskItem] = []
+    var activeDays: [String] = []               // yyyy-MM-dd of days with any learning activity (last 60)
+    var reviewDate = "", reviewCount = 0       // flashcards reviewed today
+    var planBonusDate = ""                      // day the daily-plan bonus was claimed
 
     init() {}
 
@@ -230,6 +233,10 @@ struct Persisted: Codable {
         blocked = (try? c.decode([String].self, forKey: .blocked)) ?? []
         trustedStamp = (try? c.decode(Date.self, forKey: .trustedStamp)) ?? Date(timeIntervalSince1970: 0)
         achievements = (try? c.decode(Set<String>.self, forKey: .achievements)) ?? []
+        activeDays = (try? c.decode([String].self, forKey: .activeDays)) ?? []
+        reviewDate = (try? c.decode(String.self, forKey: .reviewDate)) ?? ""
+        reviewCount = (try? c.decode(Int.self, forKey: .reviewCount)) ?? 0
+        planBonusDate = (try? c.decode(String.self, forKey: .planBonusDate)) ?? ""
         owned = (try? c.decode(Set<String>.self, forKey: .owned)) ?? ["color.green", "hat.none", "face.none"]
         color = (try? c.decode(String.self, forKey: .color)) ?? "color.green"
         hat = (try? c.decode(String.self, forKey: .hat)) ?? "hat.none"
@@ -238,7 +245,7 @@ struct Persisted: Codable {
     }
     enum Keys: String, CodingKey {
         case stats, progress, found, wordStats, daily, settings, coins, xp, goalDate, goalCount, energy, energyRef
-        case earnDate, earnCount, freezes, premium, dailyHistory, friendResults, onlineDuels, blocked, trustedStamp, achievements, owned, color, hat, face, customTasks
+        case earnDate, earnCount, freezes, premium, dailyHistory, friendResults, onlineDuels, blocked, trustedStamp, achievements, owned, color, hat, face, customTasks, activeDays, reviewDate, reviewCount, planBonusDate
     }
 
     /// v1 stored bare English words; v2 prefixes them with the language code.
@@ -539,6 +546,7 @@ final class AppStore {
             pr.review(rating: WordStat.rating(win: win, grade: grade))
             p.progress[k] = pr
             p.stats.hintsUsed += hints
+            Self.markActive(&p, today)
             if win {
                 p.stats.wordsFound += 1
                 p.stats.currentWordStreak += 1
@@ -564,8 +572,45 @@ final class AppStore {
             pr.review(rating: knew ? 3 : 1)
             if knew { p.xp += 5 }
             p.progress[k] = pr
+            let today = Self.dayString()
+            p.reviewCount = (p.reviewDate == today ? p.reviewCount : 0) + 1
+            p.reviewDate = today
+            Self.markActive(&p, today)
         }
         checkAchievements()
+    }
+
+    // MARK: Home plan, week strip
+
+    static func markActive(_ p: inout Persisted, _ day: String) {
+        guard !p.activeDays.contains(day) else { return }
+        p.activeDays.append(day)
+        if p.activeDays.count > 60 { p.activeDays.removeFirst(p.activeDays.count - 60) }
+    }
+    /// The last 7 calendar days (oldest first), each with its weekday letter and whether the player studied.
+    var weekStrip: [(label: String, active: Bool, isToday: Bool)] {
+        let cal = Calendar(identifier: .gregorian)
+        let now = TrustedClock.now
+        let f = DateFormatter(); f.locale = Locale(identifier: L10n.lang.speechCode); f.dateFormat = "EEEEE"
+        return (0..<7).map { i in
+            let d = cal.date(byAdding: .day, value: i - 6, to: now) ?? now
+            let key = Self.dayString(d)
+            return (f.string(from: d).uppercased(), data.activeDays.contains(key) || (key == Self.dayString() && todayCount > 0), i == 6)
+        }
+    }
+    var activeDaysThisWeek: Int { weekStrip.filter(\.active).count }
+    var reviewsToday: Int { data.reviewDate == Self.dayString() ? data.reviewCount : 0 }
+    static let planReviewGoal = 5
+    var planDailyDone: Bool { dailyDoneToday }
+    var planReviewDone: Bool { reviewsToday >= Self.planReviewGoal || (dueWords.isEmpty && reviewsToday > 0) }
+    var planGoalDone: Bool { todayCount >= data.settings.dailyGoal }
+    var planComplete: Bool { planDailyDone && planReviewDone && planGoalDone }
+    var planBonusClaimed: Bool { data.planBonusDate == Self.dayString() }
+    static let planBonusCoins = 15
+    func claimPlanBonus() {
+        guard planComplete, !planBonusClaimed else { return }
+        let today = Self.dayString()
+        update { $0.coins += Self.planBonusCoins; $0.planBonusDate = today }
     }
 
     private func pool() -> [Word] { WordBank.playable(native: native, target: target) }
@@ -687,6 +732,7 @@ final class AppStore {
         let premium = data.premium
         update { p in
             p.stats.dailyPlayed += 1
+            Self.markActive(&p, today)
             if win {
                 var alive = false
                 if p.daily.lastWon, let g = gap {

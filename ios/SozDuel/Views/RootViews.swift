@@ -31,6 +31,7 @@ struct MainTabView: View {
     @Environment(AppStore.self) private var store
     var body: some View {
         tabs
+            .onChange(of: Router.shared.tab) { _, t in if let t { selection = t; Router.shared.tab = nil } }
             .fullScreenCover(isPresented: Binding(get: { !store.data.settings.tutorialSeen }, set: { _ in })) {
                 HowToPlayView { store.update { $0.settings.tutorialSeen = true } }
             }

@@ -43,6 +43,25 @@ enum Strings {
 
         // Home
         "home.play": "Play|Oyna|Oyna|Играть|Jugar|Spielen|Jouer",
+        "plan.title": "Today's plan|Bugünkü plan|Bugünün planı|План на сегодня|Plan de hoy|Heutiger Plan|Plan du jour",
+        "plan.continue": "Continue|Davam et|Devam et|Продолжить|Continuar|Weiter|Continuer",
+        "plan.next.daily": "Next: word of the day|Növbəti: günün sözü|Sıradaki: günün kelimesi|Дальше: слово дня|Siguiente: palabra del día|Weiter: Wort des Tages|Ensuite : mot du jour",
+        "plan.next.review": "Next: review %d words|Növbəti: %d sözü təkrar et|Sıradaki: %d kelimeyi tekrarla|Дальше: повторить %d слов|Siguiente: repasar %d palabras|Weiter: %d Wörter wiederholen|Ensuite : réviser %d mots",
+        "plan.next.practice": "Next: practice your hard words|Növbəti: çətin sözlərlə məşq|Sıradaki: zor kelimelerle çalış|Дальше: тренировка сложных слов|Siguiente: practica tus palabras difíciles|Weiter: schwere Wörter üben|Ensuite : travaille tes mots difficiles",
+        "plan.done": "Plan complete!|Plan tamamlandı!|Plan tamamlandı!|План выполнен!|¡Plan completado!|Plan erledigt!|Plan terminé !",
+        "plan.claim": "Claim +%d 🪙|+%d 🪙 götür|+%d 🪙 al|Забрать +%d 🪙|Recoger +%d 🪙|+%d 🪙 abholen|Récupérer +%d 🪙",
+        "plan.claimed": "Bonus collected ✓|Bonus alındı ✓|Bonus alındı ✓|Бонус получен ✓|Bonus recogido ✓|Bonus erhalten ✓|Bonus récupéré ✓",
+        "plan.s.daily": "Word of the day|Günün sözü|Günün kelimesi|Слово дня|Palabra del día|Wort des Tages|Mot du jour",
+        "plan.s.review": "Review %d cards (%d/%d)|%d kartı təkrar et (%d/%d)|%d kartı tekrarla (%d/%d)|Повторить %d карточек (%d/%d)|Repasar %d tarjetas (%d/%d)|%d Karten wiederholen (%d/%d)|Réviser %d cartes (%d/%d)",
+        "plan.s.goal": "Find %d words (%d/%d)|%d söz tap (%d/%d)|%d kelime bul (%d/%d)|Найти %d слов (%d/%d)|Encuentra %d palabras (%d/%d)|%d Wörter finden (%d/%d)|Trouve %d mots (%d/%d)",
+        "week.title": "This week|Bu həftə|Bu hafta|Эта неделя|Esta semana|Diese Woche|Cette semaine",
+        "week.days": "%d of 7 days|7 gündən %d|7 günden %d|%d из 7 дней|%d de 7 días|%d von 7 Tagen|%d jours sur 7",
+        "streak.risk": "Streak saved by a freeze ❄️|Seriya dondurma ilə qorundu ❄️|Seri dondurmayla korundu ❄️|Серия спасена заморозкой ❄️|Racha salvada por una congelación ❄️|Serie durch Freeze gerettet ❄️|Série sauvée par un gel ❄️",
+        "streak.start": "Win today's word to start a streak|Seriyaya başlamaq üçün günün sözünü tap|Seriye başlamak için günün kelimesini bul|Угадай слово дня, чтобы начать серию|Acierta la palabra del día para empezar una racha|Errate das Tageswort für eine Serie|Trouve le mot du jour pour lancer une série",
+        "streak.days": "%d-day streak|%d günlük seriya|%d günlük seri|Серия: %d дн.|Racha de %d días|%d Tage Serie|Série de %d jours",
+        "mw.card.title": "My words|Sözlərim|Kelimelerim|Мои слова|Mis palabras|Meine Wörter|Mes mots",
+        "mw.card.due": "%d to review today|Bu gün təkrar gözləyən: %d|Bugün tekrar bekleyen: %d|К повторению сегодня: %d|%d por repasar hoy|%d heute zu wiederholen|%d à réviser aujourd'hui",
+        "mw.card.none": "Play a few rounds to fill your word lists|Söz siyahını doldurmaq üçün bir neçə raund oyna|Kelime listeni doldurmak için birkaç tur oyna|Сыграй несколько раундов, чтобы заполнить списки|Juega unas rondas para llenar tus listas|Spiele ein paar Runden, um deine Listen zu füllen|Joue quelques manches pour remplir tes listes",
         "home.energyHint": "Each round uses 1 ⚡ · you get 1 ⚡ back every hour|Hər raund 1 ⚡ aparır · hər saat 1 ⚡ bərpa olur|Her tur 1 ⚡ harcar · her saat 1 ⚡ yenilenir|Каждый раунд тратит 1 ⚡ · каждый час +1 ⚡|Cada ronda usa 1 ⚡ · recuperas 1 ⚡ cada hora|Jede Runde kostet 1 ⚡ · jede Stunde gibt es 1 ⚡ zurück|Chaque manche coûte 1 ⚡ · +1 ⚡ toutes les heures",
 
         // Energy

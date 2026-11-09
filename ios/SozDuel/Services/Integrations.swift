@@ -44,6 +44,7 @@ enum EnergyActivity {
 @Observable @MainActor final class Router {
     static let shared = Router()
     var openDaily = false
+    var tab: Int? = nil            // set to switch the main tab (1 = Learn, 3 = Profile…)
 }
 
 struct PlayDailyWordIntent: AppIntent {
