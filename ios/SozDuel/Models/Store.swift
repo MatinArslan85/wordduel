@@ -205,6 +205,7 @@ struct Persisted: Codable {
     var activeDays: [String] = []               // yyyy-MM-dd of days with any learning activity (last 60)
     var reviewDate = "", reviewCount = 0       // flashcards reviewed today
     var planBonusDate = ""                      // day the daily-plan bonus was claimed
+    var lastCategory = ""                       // category of the last category game (for Quick start)
 
     init() {}
 
@@ -237,6 +238,7 @@ struct Persisted: Codable {
         reviewDate = (try? c.decode(String.self, forKey: .reviewDate)) ?? ""
         reviewCount = (try? c.decode(Int.self, forKey: .reviewCount)) ?? 0
         planBonusDate = (try? c.decode(String.self, forKey: .planBonusDate)) ?? ""
+        lastCategory = (try? c.decode(String.self, forKey: .lastCategory)) ?? ""
         owned = (try? c.decode(Set<String>.self, forKey: .owned)) ?? ["color.green", "hat.none", "face.none"]
         color = (try? c.decode(String.self, forKey: .color)) ?? "color.green"
         hat = (try? c.decode(String.self, forKey: .hat)) ?? "hat.none"
@@ -245,7 +247,7 @@ struct Persisted: Codable {
     }
     enum Keys: String, CodingKey {
         case stats, progress, found, wordStats, daily, settings, coins, xp, goalDate, goalCount, energy, energyRef
-        case earnDate, earnCount, freezes, premium, dailyHistory, friendResults, onlineDuels, blocked, trustedStamp, achievements, owned, color, hat, face, customTasks, activeDays, reviewDate, reviewCount, planBonusDate
+        case earnDate, earnCount, freezes, premium, dailyHistory, friendResults, onlineDuels, blocked, trustedStamp, achievements, owned, color, hat, face, customTasks, activeDays, reviewDate, reviewCount, planBonusDate, lastCategory
     }
 
     /// v1 stored bare English words; v2 prefixes them with the language code.

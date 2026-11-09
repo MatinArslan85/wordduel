@@ -9,6 +9,7 @@ struct PlayTab: View {
     @State private var showLang = false
     @State private var showOnline = false
     @State private var showReview = false
+    @State private var showLeague = false
     @State private var router = Router.shared
 
     private struct Wrapper: Identifiable { let id = UUID(); let cfg: GameConfig }
@@ -20,7 +21,10 @@ struct PlayTab: View {
                     topBar
                     planCard
                     weekCard
+                    QuickStartRow(quick: quickGame, last: playCategory)
                     wordsCard
+                    DuelsActivityCard { open(.online) }
+                    LeagueCard { showLeague = true }
                     dailyCard
                     progressRow
                     SectionTitle(L("home.play"))
@@ -55,6 +59,7 @@ struct PlayTab: View {
                 }
             }
         }
+        .sheet(isPresented: $showLeague) { NavigationStack { GlobalBoardView().navigationTitle(L("league.title")).navigationBarTitleDisplayMode(.inline) }.environment(store) }
         .sheet(isPresented: $showEnergy) { EnergySheet().presentationDetents([.medium]) }
         .sheet(isPresented: $showLang) { LanguageSheet().presentationDetents([.large]) }
         .onChange(of: router.openDaily) { _, v in if v { router.openDaily = false; open(.daily) } }
@@ -77,7 +82,21 @@ struct PlayTab: View {
         } message: { Text(L("daily.done.msg", store.data.daily.lastShare)) }
     }
 
+    private func quickGame() {
+        guard store.canSpendEnergy(for: .solo) else { showEnergy = true; Haptics.warning(); return }
+        var cfg = GameConfig(mode: .solo, names: [store.data.settings.names[0].isEmpty ? L("you") : store.data.settings.names[0]], native: store.native, target: store.target)
+        cfg.adaptive = true; cfg.strict = store.data.settings.strictAccents
+        launch(cfg)
+    }
+    private func playCategory(_ c: WordCategory) {
+        guard store.canSpendEnergy(for: .solo) else { showEnergy = true; Haptics.warning(); return }
+        var cfg = GameConfig(mode: .solo, names: [store.data.settings.names[0].isEmpty ? L("you") : store.data.settings.names[0]], native: store.native, target: store.target)
+        cfg.category = c; cfg.adaptive = true; cfg.strict = store.data.settings.strictAccents
+        launch(cfg)
+    }
+
     private func launch(_ cfg: GameConfig) {
+        if let c = cfg.category, cfg.mode != .daily, store.data.lastCategory != c.rawValue { store.update { $0.lastCategory = c.rawValue } }
         guard store.canSpendEnergy(for: cfg.mode) else { showEnergy = true; return }
         if cfg.mode.costsEnergy { store.spendEnergy(); store.recordRound() }
         playing = Wrapper(cfg: cfg)

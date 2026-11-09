@@ -355,7 +355,7 @@
 				CODE_SIGN_ENTITLEMENTS = Config/SozDuelWidgets.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = MU83599GV6;
+				DEVELOPMENT_TEAM = 9HLT3U8SR7;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Config/SozDuelWidgets-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = WordDuel;
@@ -381,7 +381,7 @@
 				CODE_SIGN_ENTITLEMENTS = Config/SozDuelWidgets.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = MU83599GV6;
+				DEVELOPMENT_TEAM = 9HLT3U8SR7;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Config/SozDuelWidgets-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = WordDuel;
