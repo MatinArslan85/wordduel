@@ -99,7 +99,9 @@ struct ProfileTab: View {
         ScrollView {
             VStack(spacing: 16) {
                 VStack(spacing: 8) {
-                    MyTutu(mood: .happy, size: 130)
+                    EditableAvatar(size: 96)
+                    if store.isSignedIn { Text("@" + store.data.account).font(.headline).foregroundStyle(.secondary) }
+                    MyTutu(mood: .happy, size: 96)
                     Text(L("level", store.level)).font(.title2.weight(.heavy))
                     HStack(spacing: 8) {
                         Chip(text: "🪙 \(store.data.coins)", tint: .orange)

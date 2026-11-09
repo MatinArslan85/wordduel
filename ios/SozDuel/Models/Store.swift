@@ -207,6 +207,8 @@ struct Persisted: Codable {
     var planBonusDate = ""                      // day the daily-plan bonus was claimed
     var lastCategory = ""                       // category of the last category game (for Quick start)
     var account = ""                            // username when signed in (the session token lives in the Keychain)
+    var avatarEmoji = ""                        // emoji avatar (used when there is no photo)
+    var avatarModified = Date(timeIntervalSince1970: 0)   // when the profile picture last changed (photo or emoji)
     var courses: [String] = []                  // languages the player learns (profiles), in display order
     var metaModified = Date(timeIntervalSince1970: 0)   // last local change (account sync)
 
@@ -243,6 +245,8 @@ struct Persisted: Codable {
         planBonusDate = (try? c.decode(String.self, forKey: .planBonusDate)) ?? ""
         lastCategory = (try? c.decode(String.self, forKey: .lastCategory)) ?? ""
         account = (try? c.decode(String.self, forKey: .account)) ?? ""
+        avatarEmoji = (try? c.decode(String.self, forKey: .avatarEmoji)) ?? ""
+        avatarModified = (try? c.decode(Date.self, forKey: .avatarModified)) ?? Date(timeIntervalSince1970: 0)
         courses = (try? c.decode([String].self, forKey: .courses)) ?? []
         metaModified = (try? c.decode(Date.self, forKey: .metaModified)) ?? Date(timeIntervalSince1970: 0)
         owned = (try? c.decode(Set<String>.self, forKey: .owned)) ?? ["color.green", "hat.none", "face.none"]
@@ -253,7 +257,7 @@ struct Persisted: Codable {
     }
     enum Keys: String, CodingKey {
         case stats, progress, found, wordStats, daily, settings, coins, xp, goalDate, goalCount, energy, energyRef
-        case earnDate, earnCount, freezes, premium, dailyHistory, friendResults, onlineDuels, blocked, trustedStamp, achievements, owned, color, hat, face, customTasks, activeDays, reviewDate, reviewCount, planBonusDate, lastCategory, account, courses, metaModified
+        case earnDate, earnCount, freezes, premium, dailyHistory, friendResults, onlineDuels, blocked, trustedStamp, achievements, owned, color, hat, face, customTasks, activeDays, reviewDate, reviewCount, planBonusDate, lastCategory, account, courses, metaModified, avatarEmoji, avatarModified
     }
 
     /// v1 stored bare English words; v2 prefixes them with the language code.
@@ -336,6 +340,8 @@ final class AppStore {
     var syncError: String?
     var dirtyCourses: Set<String> = []
     var syncTask: Task<Void, Never>?
+    var avatarImage: UIImage?
+    var accountEmail = ""
     private let legacyKeys = ["wordduel.persisted.v2", "sozduel.persisted.v1"]
     static let appGroup = "group.com.matinarslan.sozduel"
 
@@ -420,6 +426,7 @@ final class AppStore {
             data.xp = 180; data.coins = 40
         }
         #endif
+        avatarImage = AvatarStore.load()
         applySettings()
     }
 

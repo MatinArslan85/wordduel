@@ -1,4 +1,6 @@
 import SwiftUI
+import PhotosUI
+import AuthenticationServices
 
 // MARK: - Log in / Sign up
 
@@ -11,17 +13,23 @@ struct AuthView: View {
     var onDone: () -> Void = {}
 
     @State private var username = ""
+    @State private var email = ""
+    @State private var appleNonce = ""
+    @State private var google = GoogleSignIn()
     @State private var password = ""
     @State private var confirm = ""
     @State private var showPassword = false
     @State private var busy = false
     @State private var errorText: String?
     @FocusState private var focus: Field?
-    private enum Field { case user, pass, confirm }
+    private enum Field { case user, email, pass, confirm }
 
-    private var userValid: Bool { username.range(of: "^[a-z0-9_]{3,20}$", options: .regularExpression) != nil }
+    private var userValid: Bool {
+        mode == .login ? username.count >= 3 : username.range(of: "^[a-z0-9_]{3,20}$", options: .regularExpression) != nil
+    }
+    private var emailValid: Bool { email.isEmpty || email.range(of: "^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,}$", options: .regularExpression) != nil }
     private var passValid: Bool { password.count >= 8 && password.count <= 72 }
-    private var canSubmit: Bool { userValid && passValid && (mode == .login || confirm == password) && !busy }
+    private var canSubmit: Bool { userValid && passValid && (mode == .login || (confirm == password && emailValid)) && !busy }
 
     var body: some View {
         NavigationStack {
@@ -37,18 +45,28 @@ struct AuthView: View {
                     }.pickerStyle(.segmented)
 
                     VStack(alignment: .leading, spacing: 6) {
-                        field(icon: "at") {
-                            TextField(L("auth.username"), text: $username)
+                        field(icon: mode == .login ? "person.text.rectangle" : "at") {
+                            TextField(mode == .login ? L("auth.loginId") : L("auth.username"), text: $username)
                                 .textInputAutocapitalization(.never).autocorrectionDisabled()
-                                .textContentType(.username).keyboardType(.asciiCapable)
+                                .textContentType(.username).keyboardType(mode == .login ? .emailAddress : .asciiCapable)
                                 .focused($focus, equals: .user).submitLabel(.next)
                                 .onSubmit { focus = .pass }
-                                .onChange(of: username) { _, v in
-                                    let f = String(v.lowercased().filter { $0.isASCII && ($0.isLetter || $0.isNumber || $0 == "_") }.prefix(20))
-                                    if f != v { username = f }
-                                }
+                                .onChange(of: username) { _, v in refilterUsername(v) }
                         }
                         if mode == .signup { Text(L("auth.hint.user")).font(.caption).foregroundStyle(userValid || username.isEmpty ? Color.secondary : Color.orange) }
+                    }
+                    if mode == .signup {
+                        VStack(alignment: .leading, spacing: 6) {
+                            field(icon: "envelope") {
+                                TextField(L("auth.email"), text: $email)
+                                    .textInputAutocapitalization(.never).autocorrectionDisabled()
+                                    .textContentType(.emailAddress).keyboardType(.emailAddress)
+                                    .focused($focus, equals: .email).submitLabel(.next)
+                                    .onSubmit { focus = .pass }
+                                    .onChange(of: email) { _, v in let f = String(v.lowercased().filter { !$0.isWhitespace }.prefix(254)); if f != v { email = f } }
+                            }
+                            Text(emailValid ? L("auth.hint.email") : L("auth.err.email")).font(.caption).foregroundStyle(emailValid ? Color.secondary : Color.orange)
+                        }
                     }
                     VStack(alignment: .leading, spacing: 6) {
                         field(icon: "lock.fill") {
@@ -78,6 +96,7 @@ struct AuthView: View {
 
                     BigButton(title: busy ? "…" : (mode == .login ? L("auth.login") : L("auth.signup")), icon: busy ? nil : (mode == .login ? "arrow.right.circle.fill" : "person.crop.circle.badge.plus"),
                               tint: .brand, disabled: !canSubmit) { submit() }
+                    if SocialAuth.showApple || SocialAuth.showGoogle { socialSection }
                     if allowGuest {
                         Button(L("auth.guest")) { dismiss() }.font(.subheadline.weight(.semibold)).padding(.top, 2)
                     }
@@ -89,8 +108,80 @@ struct AuthView: View {
             .background(Color(.systemGroupedBackground))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button(L("close")) { dismiss() } } }
-            .onChange(of: mode) { _, _ in errorText = nil }
+            .onChange(of: mode) { _, _ in errorText = nil; refilterUsername(username) }
         }
+    }
+
+    // MARK: Apple / Google
+
+    private var socialSection: some View {
+        VStack(spacing: 12) {
+            HStack { Rectangle().fill(Color(.separator)).frame(height: 1); Text(L("auth.or")).font(.footnote).foregroundStyle(.secondary); Rectangle().fill(Color(.separator)).frame(height: 1) }
+            if SocialAuth.showApple {
+                SignInWithAppleButton(.continue) { req in
+                    appleNonce = SocialAuth.randomString(32)
+                    req.requestedScopes = [.fullName, .email]
+                    req.nonce = SocialAuth.sha256Hex(appleNonce)
+                } onCompletion: { result in
+                    handleApple(result)
+                }
+                .signInWithAppleButtonStyle(.black)
+                .frame(height: 50).clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                .disabled(busy)
+            }
+            if SocialAuth.showGoogle {
+                Button { startGoogle() } label: {
+                    HStack(spacing: 10) {
+                        Text("G").font(.system(size: 20, weight: .bold, design: .rounded)).foregroundStyle(Color(red: 0.26, green: 0.52, blue: 0.96))
+                        Text(L("auth.google")).font(.body.weight(.semibold)).foregroundStyle(.primary)
+                    }
+                    .frame(maxWidth: .infinity).frame(height: 50)
+                    .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(Color(.separator), lineWidth: 1))
+                }.buttonStyle(PressStyle()).disabled(busy)
+            }
+        }
+    }
+
+    private func handleApple(_ result: Result<ASAuthorization, Error>) {
+        switch result {
+        case .failure(let e):
+            if (e as? ASAuthorizationError)?.code == .canceled { return }
+            errorText = L("auth.err.apple"); Haptics.warning()
+        case .success(let auth):
+            let nonce = appleNonce
+            runSocial { try await SocialAuth.finishApple(auth, nonce: nonce) }
+        }
+    }
+
+    private func startGoogle() {
+        let g = google
+        runSocial { try await g.signIn() }
+    }
+
+    private func runSocial(_ work: @escaping () async throws -> AccountAPI.Session) {
+        errorText = nil; busy = true
+        Task { @MainActor in
+            defer { busy = false }
+            do {
+                let s = try await work()
+                await store.finishSignIn(s)
+                Haptics.success(); onDone(); dismiss()
+            } catch let e as OnlineError {
+                if e.message != "cancelled" { errorText = e.friendly; Haptics.warning() }
+            } catch let e as ASWebAuthenticationSessionError where e.code == .canceledLogin {
+                // user closed the sheet
+            } catch {
+                errorText = L("auth.err.offline"); Haptics.warning()
+            }
+        }
+    }
+
+    private func refilterUsername(_ v: String) {
+        let f = mode == .login
+            ? String(v.lowercased().filter { !$0.isWhitespace }.prefix(254))
+            : String(v.lowercased().filter { $0.isASCII && ($0.isLetter || $0.isNumber || $0 == "_") }.prefix(20))
+        if f != v { username = f }
     }
 
     private func field<C: View>(icon: String, @ViewBuilder _ content: () -> C) -> some View {
@@ -106,11 +197,11 @@ struct AuthView: View {
         focus = nil
         errorText = nil
         busy = true
-        let u = username, p = password, m = mode
+        let u = username, p = password, m = mode, em = email
         Task { @MainActor in
             defer { busy = false }
             do {
-                let s = m == .signup ? try await AccountAPI.signup(username: u, password: p) : try await AccountAPI.login(username: u, password: p)
+                let s = m == .signup ? try await AccountAPI.signup(username: u, password: p, email: em) : try await AccountAPI.login(username: u, password: p)
                 await store.finishSignIn(s)
                 Haptics.success()
                 onDone()
@@ -133,17 +224,16 @@ struct AccountView: View {
     @State private var askDelete = false
     @State private var deletePassword = ""
     @State private var deleteError: String?
+    @State private var askEmail = false
+    @State private var emailDraft = ""
+    @State private var emailError: String?
 
     var body: some View {
         ScrollView {
             VStack(spacing: 16) {
                 Card {
                     HStack(spacing: 14) {
-                        ZStack {
-                            Circle().fill(store.isSignedIn ? Color.brand : Color.gray.opacity(0.35)).frame(width: 56, height: 56)
-                            if store.isSignedIn { Text(String(store.data.account.prefix(1)).uppercased()).font(.title2.weight(.heavy)).foregroundStyle(.white) }
-                            else { Image(systemName: "person.fill").font(.title2).foregroundStyle(.white) }
-                        }
+                        EditableAvatar(size: 64)
                         VStack(alignment: .leading, spacing: 3) {
                             Text(store.isSignedIn ? "@" + store.data.account : L("account.guest")).font(.title3.weight(.bold))
                             Text(store.isSignedIn ? L("account.signedIn") : L("account.guest.info")).font(.footnote).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
@@ -152,6 +242,15 @@ struct AccountView: View {
                     }
                 }
                 if store.isSignedIn {
+                    Card {
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text(L("account.email")).font(.headline)
+                            Text(store.accountEmail.isEmpty ? L("account.email.none") : store.accountEmail).font(.subheadline).foregroundStyle(store.accountEmail.isEmpty ? .secondary : .primary)
+                            Text(L("account.email.info")).font(.caption).foregroundStyle(.secondary)
+                            Button(store.accountEmail.isEmpty ? L("account.email.add") : L("account.email.change")) { emailDraft = store.accountEmail; emailError = nil; askEmail = true }
+                                .font(.subheadline.weight(.bold))
+                        }
+                    }
                     Card {
                         VStack(alignment: .leading, spacing: 10) {
                             Text(L("account.sync")).font(.headline)
@@ -193,6 +292,19 @@ struct AccountView: View {
             }
             Button(L("cancel"), role: .cancel) {}
         } message: { Text(L("account.delete.info")) }
+        .alert(L("account.email"), isPresented: $askEmail) {
+            TextField(L("auth.email"), text: $emailDraft).textInputAutocapitalization(.never).keyboardType(.emailAddress).autocorrectionDisabled()
+            Button(L("save")) {
+                let e = emailDraft
+                Task { @MainActor in
+                    do { try await store.setEmail(e) } catch let err as OnlineError { emailError = err.friendly } catch { emailError = L("auth.err.offline") }
+                }
+            }
+            Button(L("cancel"), role: .cancel) {}
+        } message: { Text(L("account.email.info")) }
+        .alert(L("account.email"), isPresented: Binding(get: { emailError != nil }, set: { if !$0 { emailError = nil } })) {
+            Button(L("ok"), role: .cancel) {}
+        } message: { Text(emailError ?? "") }
         .alert(L("account.delete"), isPresented: Binding(get: { deleteError != nil }, set: { if !$0 { deleteError = nil } })) {
             Button(L("ok"), role: .cancel) {}
         } message: { Text(deleteError ?? "") }
@@ -312,6 +424,104 @@ struct AccountPromo: View {
                 }
             }
             .sheet(isPresented: $showAuth) { AuthView(mode: .signup).environment(store) }
+        }
+    }
+}
+
+// MARK: - Profile picture
+
+struct AvatarView: View {
+    @Environment(AppStore.self) private var store
+    var size: CGFloat = 44
+    var body: some View {
+        ZStack {
+            if let img = store.avatarImage {
+                Image(uiImage: img).resizable().scaledToFill()
+            } else if !store.data.avatarEmoji.isEmpty {
+                Color.brand.opacity(0.16)
+                Text(store.data.avatarEmoji).font(.system(size: size * 0.56))
+            } else {
+                LinearGradient(colors: [Color.brand, Color.brand.opacity(0.7)], startPoint: .topLeading, endPoint: .bottomTrailing)
+                if store.isSignedIn { Text(String(store.data.account.prefix(1)).uppercased()).font(.system(size: size * 0.45, weight: .heavy, design: .rounded)).foregroundStyle(.white) }
+                else { Image(systemName: "person.fill").font(.system(size: size * 0.42)).foregroundStyle(.white.opacity(0.9)) }
+            }
+        }
+        .frame(width: size, height: size)
+        .clipShape(Circle())
+        .overlay(Circle().stroke(Color(.systemBackground), lineWidth: max(1.5, size / 28)))
+        .accessibilityLabel(L("avatar.title"))
+    }
+}
+
+/// Avatar with a small camera badge; tapping opens the picker.
+struct EditableAvatar: View {
+    var size: CGFloat = 92
+    @State private var showPicker = false
+    @Environment(AppStore.self) private var store
+    var body: some View {
+        Button { Haptics.tap(); showPicker = true } label: {
+            ZStack(alignment: .bottomTrailing) {
+                AvatarView(size: size)
+                Image(systemName: "camera.fill").font(.system(size: size * 0.2, weight: .bold)).foregroundStyle(.white)
+                    .frame(width: size * 0.36, height: size * 0.36).background(Color.brand, in: Circle())
+                    .overlay(Circle().stroke(Color(.systemBackground), lineWidth: 2))
+            }
+        }
+        .buttonStyle(PressStyle())
+        .accessibilityLabel(L("avatar.change"))
+        .sheet(isPresented: $showPicker) { AvatarPickerSheet().environment(store).presentationDetents([.medium, .large]) }
+    }
+}
+
+struct AvatarPickerSheet: View {
+    @Environment(AppStore.self) private var store
+    @Environment(\.dismiss) private var dismiss
+    @State private var item: PhotosPickerItem?
+    @State private var busy = false
+    @State private var errorText: String?
+    private let emojis = ["🦊", "🐼", "🦁", "🐯", "🐸", "🐵", "🐧", "🦄", "🐙", "🦋", "🐢", "🐬", "🦉", "🐻", "🐱", "🐶", "🌟", "🚀", "🎧", "⚽", "🎨", "📚", "🍀", "🔥"]
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(spacing: 18) {
+                    AvatarView(size: 112).padding(.top, 8)
+                    PhotosPicker(selection: $item, matching: .images, photoLibrary: .shared()) {
+                        HStack(spacing: 8) { Image(systemName: "photo.on.rectangle.angled"); Text(L("avatar.photo")).fontWeight(.bold) }
+                            .frame(maxWidth: .infinity).padding(.vertical, 15).foregroundStyle(.white)
+                            .background(Color.brand, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                    }.disabled(busy)
+                    if let errorText { Text(errorText).font(.footnote).foregroundStyle(.red) }
+                    VStack(alignment: .leading, spacing: 10) {
+                        Text(L("avatar.emoji")).font(.headline)
+                        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 6), spacing: 10) {
+                            ForEach(emojis, id: \.self) { e in
+                                Button { Task { await store.setAvatarEmoji(e); Haptics.success(); dismiss() } } label: {
+                                    Text(e).font(.title).frame(maxWidth: .infinity, minHeight: 50)
+                                        .background(store.data.avatarEmoji == e && store.avatarImage == nil ? Color.brand.opacity(0.25) : Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                                }.buttonStyle(PressStyle())
+                            }
+                        }
+                    }
+                    if store.avatarImage != nil || !store.data.avatarEmoji.isEmpty {
+                        Button(role: .destructive) { Task { await store.removeAvatar(); dismiss() } } label: { Text(L("avatar.remove")).font(.subheadline.weight(.semibold)) }
+                    }
+                    Text(L("avatar.privacy")).font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
+                }
+                .padding(20)
+            }
+            .background(Color(.systemGroupedBackground))
+            .navigationTitle(L("avatar.title")).navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .cancellationAction) { Button(L("close")) { dismiss() } } }
+            .onChange(of: item) { _, new in
+                guard let new else { return }
+                busy = true; errorText = nil
+                Task { @MainActor in
+                    defer { busy = false; item = nil }
+                    if let data = try? await new.loadTransferable(type: Data.self), await store.setAvatarPhoto(data) { Haptics.success(); dismiss() }
+                    else { errorText = L("avatar.err") }
+                }
+            }
         }
     }
 }

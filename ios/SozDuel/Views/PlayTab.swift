@@ -251,6 +251,7 @@ struct PlayTab: View {
 
     private var topBar: some View {
         HStack(spacing: 10) {
+            Button { Haptics.tap(); Router.shared.tab = 3 } label: { AvatarView(size: 38) }.buttonStyle(PressStyle())
             Button { showLang = true } label: { LangPair(native: store.native, target: store.target) }.buttonStyle(PressStyle())
                 .accessibilityLabel(L("lang.title"))
             Spacer()

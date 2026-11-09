@@ -7,6 +7,11 @@ enum OnlineConfig {
     static let url = "https://bvfjhlgxxjolsobtomdm.supabase.co"
     static let anonKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ2ZmpobGd4eGpvbHNvYnRvbWRtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQyMjM2MzQsImV4cCI6MjEwOTc5OTYzNH0.p-urDNNSqI8qJB931eEAKkETr0Hp_O-N13D5lTR0rSM"
     static var isConfigured: Bool { !url.isEmpty && !anonKey.isEmpty }
+    /// OAuth client ID of the iOS app from Google Cloud Console (APIs & Services ▸ Credentials ▸ OAuth client ID ▸ iOS).
+    /// Leave empty until it exists: the Google button is then hidden in release builds. Add the same ID to the `GOOGLE_CLIENT_IDS` Edge Function secret.
+    static let googleClientID = ""
+    /// Show "Sign in with Apple" in release builds. Turn on after the paid Developer account has the capability (see docs/ACCOUNTS.md).
+    static let appleSignInEnabled = false
 }
 
 struct OnlineError: LocalizedError {
@@ -28,6 +33,11 @@ struct OnlineError: LocalizedError {
         case "bad_password": return L("auth.err.password")
         case "username_taken": return L("auth.err.taken")
         case "unauthorized": return L("auth.err.session")
+        case "bad_email": return L("auth.err.email")
+        case "email_taken": return L("auth.err.emailTaken")
+        case "provider_not_configured": return L("auth.err.notConfigured")
+        case "invalid_token": return L("auth.err.invalidToken")
+        case "bad_image": return L("avatar.err")
         default: return L("online.err.generic")
         }
     }

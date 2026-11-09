@@ -1,0 +1,326 @@
+{
+  ".github/workflows/ios.yml": {
+    "mtime": 1794227992.2171855,
+    "seen": 1794250462.709333,
+    "ast_hash": "743caa03eb7ff825468c7d13266fcb0c",
+    "semantic_hash": "743caa03eb7ff825468c7d13266fcb0c"
+  },
+  ".github/workflows/keepalive.yml": {
+    "mtime": 1794227992.2188566,
+    "seen": 1794250462.709336,
+    "ast_hash": "fb1a9537bf46bae6a63e287a1eae281d",
+    "semantic_hash": "fb1a9537bf46bae6a63e287a1eae281d"
+  },
+  "ios/Shared/SharedSnapshot.swift": {
+    "mtime": 1794227770.1447477,
+    "seen": 1794250462.709337,
+    "ast_hash": "2322be87dc9db8f8d7a36481af137e1b",
+    "semantic_hash": "2322be87dc9db8f8d7a36481af137e1b"
+  },
+  "ios/SozDuel/Assets.xcassets/AccentColor.colorset/Contents.json": {
+    "mtime": 1794222998.5709589,
+    "seen": 1794250462.709337,
+    "ast_hash": "df8ef2f23984471a9ef94d22308bc0d3",
+    "semantic_hash": "df8ef2f23984471a9ef94d22308bc0d3"
+  },
+  "ios/SozDuel/Assets.xcassets/AppIcon.appiconset/Contents.json": {
+    "mtime": 1794145614.4960527,
+    "seen": 1794250462.7093382,
+    "ast_hash": "b7e4656cdcb0469d1f0603d1c4b5780e",
+    "semantic_hash": "b7e4656cdcb0469d1f0603d1c4b5780e"
+  },
+  "ios/SozDuel/Assets.xcassets/Contents.json": {
+    "mtime": 1794145614.4829648,
+    "seen": 1794250462.7093382,
+    "ast_hash": "6f266f38436c1b8465f1c0b241ffd07e",
+    "semantic_hash": "6f266f38436c1b8465f1c0b241ffd07e"
+  },
+  "ios/SozDuel/Data/Sentences.swift": {
+    "mtime": 1794224663.5622063,
+    "seen": 1794250462.709339,
+    "ast_hash": "dc9553c4807c79580bb3692f15ab9988",
+    "semantic_hash": "dc9553c4807c79580bb3692f15ab9988"
+  },
+  "ios/SozDuel/Data/Strings.swift": {
+    "mtime": 1794249128.7013948,
+    "seen": 1794250462.709339,
+    "ast_hash": "7ba9e068d3f12db8fe4cb51970b80a57",
+    "semantic_hash": "7ba9e068d3f12db8fe4cb51970b80a57"
+  },
+  "ios/SozDuel/Data/TaskBank.swift": {
+    "mtime": 1794222556.1112714,
+    "seen": 1794250462.709339,
+    "ast_hash": "15e5f4a0ab6dd5641150496d0617dbea",
+    "semantic_hash": "15e5f4a0ab6dd5641150496d0617dbea"
+  },
+  "ios/SozDuel/Data/WordBank.swift": {
+    "mtime": 1794248592.1171644,
+    "seen": 1794250462.7093399,
+    "ast_hash": "596cd56b809f324ab9471f2f43a627e1",
+    "semantic_hash": "596cd56b809f324ab9471f2f43a627e1"
+  },
+  "ios/SozDuel/Models/Cloze.swift": {
+    "mtime": 1794224747.6574223,
+    "seen": 1794250462.7093399,
+    "ast_hash": "a446e0fdc4fad939608d155fcfa22fca",
+    "semantic_hash": "a446e0fdc4fad939608d155fcfa22fca"
+  },
+  "ios/SozDuel/Models/FSRS.swift": {
+    "mtime": 1794224747.6548321,
+    "seen": 1794250462.7093399,
+    "ast_hash": "6101e4ac43eb7d973edadc13c5d6c50b",
+    "semantic_hash": "6101e4ac43eb7d973edadc13c5d6c50b"
+  },
+  "ios/SozDuel/Models/Friends.swift": {
+    "mtime": 1794224747.659607,
+    "seen": 1794250462.7093408,
+    "ast_hash": "100abdc154506d320e686dd1ebe1a0f0",
+    "semantic_hash": "100abdc154506d320e686dd1ebe1a0f0"
+  },
+  "ios/SozDuel/Models/GameEngine.swift": {
+    "mtime": 1794248103.2881691,
+    "seen": 1794250462.7093408,
+    "ast_hash": "dd62229e79eefeb95da9e82ab67c957e",
+    "semantic_hash": "dd62229e79eefeb95da9e82ab67c957e"
+  },
+  "ios/SozDuel/Models/L10n.swift": {
+    "mtime": 1794222712.2283587,
+    "seen": 1794250462.709342,
+    "ast_hash": "9e4330732f0b47ee5a163e5fa118e25e",
+    "semantic_hash": "9e4330732f0b47ee5a163e5fa118e25e"
+  },
+  "ios/SozDuel/Models/Models.swift": {
+    "mtime": 1794248103.2874866,
+    "seen": 1794250462.709342,
+    "ast_hash": "52ba4289506a7bcb92a3cb08dc38b41e",
+    "semantic_hash": "52ba4289506a7bcb92a3cb08dc38b41e"
+  },
+  "ios/SozDuel/Models/Sampling.swift": {
+    "mtime": 1794224199.2197526,
+    "seen": 1794250462.709342,
+    "ast_hash": "39340feee1872cb7dcefa05dfd028043",
+    "semantic_hash": "39340feee1872cb7dcefa05dfd028043"
+  },
+  "ios/SozDuel/Models/Store.swift": {
+    "mtime": 1794249146.7580395,
+    "seen": 1794250462.709343,
+    "ast_hash": "507fb52e9f0e087c226e0d519a8f8f55",
+    "semantic_hash": "507fb52e9f0e087c226e0d519a8f8f55"
+  },
+  "ios/SozDuel/Services/Account.swift": {
+    "mtime": 1794249214.6340754,
+    "seen": 1794250462.709343,
+    "ast_hash": "12cf3aaaa8007ff3abf255b906b02a7b",
+    "semantic_hash": "12cf3aaaa8007ff3abf255b906b02a7b"
+  },
+  "ios/SozDuel/Services/Background.swift": {
+    "mtime": 1794227905.2189775,
+    "seen": 1794250462.709343,
+    "ast_hash": "3536ede87d15096b0778d6a102aefbbf",
+    "semantic_hash": "3536ede87d15096b0778d6a102aefbbf"
+  },
+  "ios/SozDuel/Services/Integrations.swift": {
+    "mtime": 1794246841.2653687,
+    "seen": 1794250462.709344,
+    "ast_hash": "90653f228ac5bd349daa4b2be33e86ed",
+    "semantic_hash": "90653f228ac5bd349daa4b2be33e86ed"
+  },
+  "ios/SozDuel/Services/Legal.swift": {
+    "mtime": 1794249348.892746,
+    "seen": 1794250462.709344,
+    "ast_hash": "e1933149e12fc9544630fb3a85549a22",
+    "semantic_hash": "e1933149e12fc9544630fb3a85549a22"
+  },
+  "ios/SozDuel/Services/Online.swift": {
+    "mtime": 1794249017.5495822,
+    "seen": 1794250462.709345,
+    "ast_hash": "4f8479daa3ae74f11179275c7cc2f963",
+    "semantic_hash": "4f8479daa3ae74f11179275c7cc2f963"
+  },
+  "ios/SozDuel/Services/Premium.swift": {
+    "mtime": 1794227905.2469258,
+    "seen": 1794250462.709345,
+    "ast_hash": "341e0c10a321c27030c8fb2f4ddda74d",
+    "semantic_hash": "341e0c10a321c27030c8fb2f4ddda74d"
+  },
+  "ios/SozDuel/Services/Services.swift": {
+    "mtime": 1794223102.2692935,
+    "seen": 1794250462.709345,
+    "ast_hash": "1ec281442aa909d5cdbd5d5816ce96ea",
+    "semantic_hash": "1ec281442aa909d5cdbd5d5816ce96ea"
+  },
+  "ios/SozDuel/Services/Speaking.swift": {
+    "mtime": 1794224912.218368,
+    "seen": 1794250462.709346,
+    "ast_hash": "03bce0b382fe35ce295b77dc3cbc18fb",
+    "semantic_hash": "03bce0b382fe35ce295b77dc3cbc18fb"
+  },
+  "ios/SozDuel/Services/TrustedClock.swift": {
+    "mtime": 1794227770.1083202,
+    "seen": 1794250462.709346,
+    "ast_hash": "3ff13161c7a0cc9426ecd8345657b1f1",
+    "semantic_hash": "3ff13161c7a0cc9426ecd8345657b1f1"
+  },
+  "ios/SozDuel/SozDuelApp.swift": {
+    "mtime": 1794249146.7586112,
+    "seen": 1794250462.709346,
+    "ast_hash": "a204895f8c9f21417dcddf756d884e8f",
+    "semantic_hash": "a204895f8c9f21417dcddf756d884e8f"
+  },
+  "ios/SozDuel/Views/AuthViews.swift": {
+    "mtime": 1794249214.6345477,
+    "seen": 1794250462.709347,
+    "ast_hash": "b7a2d42a128da53ff128627fd569561a",
+    "semantic_hash": "b7a2d42a128da53ff128627fd569561a"
+  },
+  "ios/SozDuel/Views/Components.swift": {
+    "mtime": 1794227860.5247388,
+    "seen": 1794250462.709347,
+    "ast_hash": "cbab39f64eb46f66caa5fdcdc664d5d3",
+    "semantic_hash": "cbab39f64eb46f66caa5fdcdc664d5d3"
+  },
+  "ios/SozDuel/Views/FriendsView.swift": {
+    "mtime": 1794226154.5050714,
+    "seen": 1794250462.709347,
+    "ast_hash": "3af7df59a30f23357e87939465743575",
+    "semantic_hash": "3af7df59a30f23357e87939465743575"
+  },
+  "ios/SozDuel/Views/GameFlowView.swift": {
+    "mtime": 1794248103.288624,
+    "seen": 1794250462.7093482,
+    "ast_hash": "04fba9ef3d8a4a6865b51cf1c6c0dc95",
+    "semantic_hash": "04fba9ef3d8a4a6865b51cf1c6c0dc95"
+  },
+  "ios/SozDuel/Views/HomeSocial.swift": {
+    "mtime": 1794248111.8450468,
+    "seen": 1794250462.7093482,
+    "ast_hash": "d1b7c8669bb193a78cc2731df4f1b501",
+    "semantic_hash": "d1b7c8669bb193a78cc2731df4f1b501"
+  },
+  "ios/SozDuel/Views/HowToPlayView.swift": {
+    "mtime": 1794227905.2140195,
+    "seen": 1794250462.7093482,
+    "ast_hash": "1db9a45812fe1a5169beda5e42cc5d5e",
+    "semantic_hash": "1db9a45812fe1a5169beda5e42cc5d5e"
+  },
+  "ios/SozDuel/Views/LearnView.swift": {
+    "mtime": 1794227860.5262191,
+    "seen": 1794250462.7093492,
+    "ast_hash": "7e492eb99e65b1fd442c71d0bd5a526c",
+    "semantic_hash": "7e492eb99e65b1fd442c71d0bd5a526c"
+  },
+  "ios/SozDuel/Views/LegalView.swift": {
+    "mtime": 1794227905.2115443,
+    "seen": 1794250462.7093492,
+    "ast_hash": "8645f373594190e3fb1506e0c8d6eda1",
+    "semantic_hash": "8645f373594190e3fb1506e0c8d6eda1"
+  },
+  "ios/SozDuel/Views/MetaViews.swift": {
+    "mtime": 1794249093.4742815,
+    "seen": 1794250462.7093492,
+    "ast_hash": "44e62e82795e882321ad80ffa3bf1f0a",
+    "semantic_hash": "44e62e82795e882321ad80ffa3bf1f0a"
+  },
+  "ios/SozDuel/Views/OnlineViews.swift": {
+    "mtime": 1794227814.8481839,
+    "seen": 1794250462.7093499,
+    "ast_hash": "e4659b604abad321a0dc2f5b3d97da1e",
+    "semantic_hash": "e4659b604abad321a0dc2f5b3d97da1e"
+  },
+  "ios/SozDuel/Views/PlacementView.swift": {
+    "mtime": 1794227905.2166812,
+    "seen": 1794250462.7093499,
+    "ast_hash": "344414f5bf127dc9fc9c6aa8188a96d5",
+    "semantic_hash": "344414f5bf127dc9fc9c6aa8188a96d5"
+  },
+  "ios/SozDuel/Views/PlayTab.swift": {
+    "mtime": 1794249093.4739666,
+    "seen": 1794250462.7093499,
+    "ast_hash": "88c727a984bbb412355382c3a13fb80c",
+    "semantic_hash": "88c727a984bbb412355382c3a13fb80c"
+  },
+  "ios/SozDuel/Views/RootViews.swift": {
+    "mtime": 1794249146.7583964,
+    "seen": 1794250462.7093508,
+    "ast_hash": "cb0fc949d0e76c33d3598bd827f88a6d",
+    "semantic_hash": "cb0fc949d0e76c33d3598bd827f88a6d"
+  },
+  "ios/SozDuel/Views/TutuView.swift": {
+    "mtime": 1794223004.1356108,
+    "seen": 1794250462.7093508,
+    "ast_hash": "310bedabac2c9bc18222fa795ed9f42e",
+    "semantic_hash": "310bedabac2c9bc18222fa795ed9f42e"
+  },
+  "ios/SozDuelWidgets/WordDuelWidgets.swift": {
+    "mtime": 1794225152.8842297,
+    "seen": 1794250462.709352,
+    "ast_hash": "6b8297953444f7534d6603ec1bebd554",
+    "semantic_hash": "6b8297953444f7534d6603ec1bebd554"
+  },
+  "ios/backend/migrations/001_wordduel.sql": {
+    "mtime": 1794226007.4153688,
+    "seen": 1794250462.709352,
+    "ast_hash": "5ab0e37e31e0f89a681e04ab6a162e8d",
+    "semantic_hash": "5ab0e37e31e0f89a681e04ab6a162e8d"
+  },
+  "ios/backend/migrations/002_hardening.sql": {
+    "mtime": 1794227327.0058553,
+    "seen": 1794250462.709352,
+    "ast_hash": "9db306eaa77d68c7a81631b98696f742",
+    "semantic_hash": "9db306eaa77d68c7a81631b98696f742"
+  },
+  "ios/backend/migrations/003_accounts.sql": {
+    "mtime": 1794248890.7132502,
+    "seen": 1794250462.709353,
+    "ast_hash": "969a81905691eb8fef3abf52a43e32f3",
+    "semantic_hash": "969a81905691eb8fef3abf52a43e32f3"
+  },
+  "index.html": {
+    "mtime": 1794146655.158023,
+    "seen": 1794250462.709353,
+    "ast_hash": "f02501db9036be16a7503314174da6b1",
+    "semantic_hash": "f02501db9036be16a7503314174da6b1"
+  },
+  "ios/docs/QA_REPORT.md": {
+    "mtime": 1794226873.3098319,
+    "seen": 1794250462.709354,
+    "ast_hash": "ed2ec7657d4552329acaa143b3e200a9",
+    "semantic_hash": "ed2ec7657d4552329acaa143b3e200a9"
+  },
+  "ios/docs/ROADMAP.md": {
+    "mtime": 1794226228.496609,
+    "seen": 1794250462.709354,
+    "ast_hash": "2077301a68a334bd5b04d1a1f98b8431",
+    "semantic_hash": "2077301a68a334bd5b04d1a1f98b8431"
+  },
+  "ios/docs/privacy.html": {
+    "mtime": 1794249348.8929803,
+    "seen": 1794250462.709354,
+    "ast_hash": "45268124029c7ffa50ddab00cba17d3d",
+    "semantic_hash": "45268124029c7ffa50ddab00cba17d3d"
+  },
+  "ios/docs/terms.html": {
+    "mtime": 1794227992.2119253,
+    "seen": 1794250462.709355,
+    "ast_hash": "29284c94eae6e854c1401a2a773ff47b",
+    "semantic_hash": "29284c94eae6e854c1401a2a773ff47b"
+  },
+  "ios/SozDuel/Assets.xcassets/AppIcon.appiconset/icon.png": {
+    "mtime": 1794146709.8693428,
+    "seen": 1794250462.709355,
+    "ast_hash": "880a59f96440ea2616f12b8e678d126d",
+    "semantic_hash": "880a59f96440ea2616f12b8e678d126d"
+  },
+  "mascot/tutu-icon.png": {
+    "mtime": 1794146709.8569617,
+    "seen": 1794250462.709355,
+    "ast_hash": "880a59f96440ea2616f12b8e678d126d",
+    "semantic_hash": "880a59f96440ea2616f12b8e678d126d"
+  },
+  "mascot/tutu.svg": {
+    "mtime": 1794146651.666461,
+    "seen": 1794250462.709356,
+    "ast_hash": "00d49483490b0458f151be2eb69e2172",
+    "semantic_hash": "00d49483490b0458f151be2eb69e2172"
+  }
+}

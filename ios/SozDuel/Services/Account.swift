@@ -1,4 +1,5 @@
 import Foundation
+import UIKit
 
 /// Username + password accounts stored on the WordDuel backend (see backend/migrations/003_accounts.sql).
 /// The password is only sent over HTTPS when signing up, logging in or deleting the account; the device keeps a random session token in the Keychain.
@@ -6,6 +7,8 @@ enum AccountAPI {
     struct Session { let token: String; let username: String }
     struct Pulled {
         var username: String
+        var email: String = ""
+        var avatarAt: Date?
         var meta: MetaBlob?
         var courses: [(target: String, blob: CourseBlob)]
     }
@@ -17,12 +20,57 @@ enum AccountAPI {
         return Session(token: t, username: u)
     }
 
-    static func signup(username: String, password: String) async throws -> Session {
-        try session(try await Online.call("wd_acc_signup", ["p_username": username, "p_password": password]))
+    static func signup(username: String, password: String, email: String = "") async throws -> Session {
+        var b: [String: Any] = ["p_username": username, "p_password": password]
+        if !email.isEmpty { b["p_email"] = email }
+        return try session(try await Online.call("wd_acc_signup", b))
     }
     static func login(username: String, password: String) async throws -> Session {
         try session(try await Online.call("wd_acc_login", ["p_username": username, "p_password": password]))
     }
+    /// Exchanges a verified Apple/Google identity token for a WordDuel session (verification happens in the `wd-oauth` Edge Function).
+    static func oauth(provider: String, idToken: String, nonce: String, hint: String = "") async throws -> Session {
+        guard OnlineConfig.isConfigured, let url = URL(string: OnlineConfig.url + "/functions/v1/wd-oauth") else { throw OnlineError(message: "unavailable") }
+        var req = URLRequest(url: url, timeoutInterval: 20)
+        req.httpMethod = "POST"
+        req.setValue(OnlineConfig.anonKey, forHTTPHeaderField: "apikey")
+        req.setValue("Bearer " + OnlineConfig.anonKey, forHTTPHeaderField: "Authorization")
+        req.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        req.httpBody = try JSONSerialization.data(withJSONObject: ["provider": provider, "id_token": idToken, "nonce": nonce, "hint": hint])
+        let (data, resp) = try await URLSession.shared.data(for: req)
+        guard let http = resp as? HTTPURLResponse else { throw OnlineError(message: "unavailable") }
+        guard (200..<300).contains(http.statusCode) else {
+            let m = (try? JSONSerialization.jsonObject(with: data) as? [String: Any])?["message"] as? String
+            throw OnlineError(message: m ?? "http_\(http.statusCode)")
+        }
+        return try session(data)
+    }
+
+    static func setEmail(token: String, email: String) async throws {
+        _ = try await Online.call("wd_acc_set_email", ["p_token": token, "p_email": email])
+    }
+
+    /// base64 JPEG ("" removes the picture). Returns the server timestamp of the change.
+    static func avatarSet(token: String, base64: String) async throws -> Date? {
+        let d = try await Online.call("wd_acc_avatar_set", ["p_token": token, "p_data": base64])
+        return ((try? JSONSerialization.jsonObject(with: d) as? [String: Any])?["at"] as? String).flatMap(parseDate)
+    }
+    static func avatarGet(token: String) async throws -> Data? {
+        let d = try await Online.call("wd_acc_avatar_get", ["p_token": token])
+        guard let s = (try? JSONSerialization.jsonObject(with: d) as? [String: Any])?["data"] as? String else { return nil }
+        return Data(base64Encoded: s)
+    }
+
+    static func parseDate(_ s: String) -> Date? {
+        let f = ISO8601DateFormatter()
+        f.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+        if let d = f.date(from: s) { return d }
+        f.formatOptions = [.withInternetDateTime]
+        // Postgres can return 6 fractional digits: drop them and retry
+        if let r = s.range(of: #"\.\d+"#, options: .regularExpression) { return f.date(from: s.replacingCharacters(in: r, with: "")) }
+        return nil
+    }
+
     static func logout(token: String) async { _ = try? await Online.call("wd_acc_logout", ["p_token": token]) }
 
     static func delete(token: String, password: String) async throws {
@@ -49,7 +97,8 @@ enum AccountAPI {
             guard let t = c["target"] as? String, let raw = c["data"], let rd = try? JSONSerialization.data(withJSONObject: raw), let b = try? dec.decode(CourseBlob.self, from: rd) else { continue }
             courses.append((t, b))
         }
-        return Pulled(username: (o["username"] as? String) ?? "", meta: meta, courses: courses)
+        return Pulled(username: (o["username"] as? String) ?? "", email: (o["email"] as? String) ?? "",
+                      avatarAt: (o["avatar_at"] as? String).flatMap(parseDate), meta: meta, courses: courses)
     }
 }
 
@@ -71,6 +120,7 @@ struct MetaBlob: Codable {
     var native = "", target = "", dailyGoal = 5
     var courses: [String] = []
     var placement = ""
+    var avatarEmoji: String?
 }
 
 extension AppStore {
@@ -93,7 +143,7 @@ extension AppStore {
         MetaBlob(modified: data.metaModified, xp: data.xp, coins: data.coins, freezes: data.freezes, daily: data.daily,
                  achievements: Array(data.achievements), owned: Array(data.owned), color: data.color, hat: data.hat, face: data.face,
                  native: data.settings.native.rawValue, target: data.settings.target.rawValue, dailyGoal: data.settings.dailyGoal,
-                 courses: learningCourses.map(\.rawValue), placement: data.settings.placement)
+                 courses: learningCourses.map(\.rawValue), placement: data.settings.placement, avatarEmoji: data.avatarEmoji)
     }
 
     /// Merges what the server has into this device. Words: the side with more attempts wins; found sets are united;
@@ -128,6 +178,7 @@ extension AppStore {
                     if !m.color.isEmpty { p.color = m.color; p.hat = m.hat; p.face = m.face }
                     p.settings.dailyGoal = m.dailyGoal
                     if !m.placement.isEmpty { p.settings.placement = m.placement }
+                    if let e = m.avatarEmoji, p.avatarEmoji.isEmpty || m.modified > p.avatarModified { p.avatarEmoji = e }
                     if signedInFresh, let n = Lang(rawValue: m.native) { p.settings.native = n }
                     if signedInFresh, let t = Lang(rawValue: m.target), t != p.settings.native { p.settings.target = t }
                 }
@@ -164,7 +215,10 @@ extension AppStore {
         guard let token = accountToken, !data.account.isEmpty, OnlineConfig.isConfigured else { return }
         syncing = true; defer { syncing = false }
         do {
-            merge(try await AccountAPI.pull(token: token))
+            let pulled = try await AccountAPI.pull(token: token)
+            merge(pulled)
+            accountEmail = pulled.email
+            await syncAvatar(token: token, serverAt: pulled.avatarAt)
             lastSynced = Date(); syncError = nil
         } catch let e as OnlineError { handleSyncError(e) } catch { syncError = L("auth.err.offline") }
     }
@@ -205,5 +259,81 @@ extension AppStore {
         syncTask?.cancel()
         update { $0.account = "" }
         lastSynced = nil; syncError = nil; dirtyCourses = []
+    }
+}
+
+// MARK: - Profile picture
+
+/// The profile picture lives in a small JPEG file next to the saved state (256×256, about 15–30 KB).
+enum AvatarStore {
+    static var url: URL { AppStore.storageURL.deletingLastPathComponent().appendingPathComponent("avatar.jpg") }
+    static func load() -> UIImage? { (try? Data(contentsOf: url)).flatMap(UIImage.init(data:)) }
+    static func save(_ jpeg: Data) { try? jpeg.write(to: url, options: .atomic) }
+    static func remove() { try? FileManager.default.removeItem(at: url) }
+
+    /// Center-crops to a square, scales to 256 px and compresses (nil when the data is not an image).
+    static func process(_ data: Data) -> (jpeg: Data, image: UIImage)? {
+        guard let src = UIImage(data: data) else { return nil }
+        let side = min(src.size.width, src.size.height)
+        guard side > 8 else { return nil }
+        let target: CGFloat = 256
+        let fmt = UIGraphicsImageRendererFormat(); fmt.scale = 1; fmt.opaque = true
+        let out = UIGraphicsImageRenderer(size: CGSize(width: target, height: target), format: fmt).image { _ in
+            let scale = target / side
+            let w = src.size.width * scale, h = src.size.height * scale
+            src.draw(in: CGRect(x: (target - w) / 2, y: (target - h) / 2, width: w, height: h))
+        }
+        guard let jpeg = out.jpegData(compressionQuality: 0.72) else { return nil }
+        return (jpeg, out)
+    }
+}
+
+extension AppStore {
+    /// Sets a new photo (from the photo library). Returns false when the file is not a usable image.
+    @MainActor @discardableResult func setAvatarPhoto(_ raw: Data) async -> Bool {
+        guard let p = AvatarStore.process(raw) else { return false }
+        AvatarStore.save(p.jpeg)
+        avatarImage = p.image
+        update { $0.avatarEmoji = ""; $0.avatarModified = TrustedClock.now }
+        await uploadAvatar(p.jpeg)
+        return true
+    }
+
+    @MainActor func setAvatarEmoji(_ e: String) async {
+        AvatarStore.remove(); avatarImage = nil
+        update { $0.avatarEmoji = e; $0.avatarModified = TrustedClock.now }
+        if let t = accountToken, isSignedIn { _ = try? await AccountAPI.avatarSet(token: t, base64: "") }
+    }
+
+    @MainActor func removeAvatar() async { await setAvatarEmoji("") }
+
+    @MainActor private func uploadAvatar(_ jpeg: Data) async {
+        guard let t = accountToken, isSignedIn else { return }
+        if let at = try? await AccountAPI.avatarSet(token: t, base64: jpeg.base64EncodedString()) { update { $0.avatarModified = at } }
+    }
+
+    /// Two-way avatar sync: the newer side wins.
+    @MainActor func syncAvatar(token: String, serverAt: Date?) async {
+        let local = data.avatarModified
+        if let at = serverAt {
+            if at > local.addingTimeInterval(1) {
+                if let d = try? await AccountAPI.avatarGet(token: token), let p = AvatarStore.process(d) {
+                    AvatarStore.save(p.jpeg); avatarImage = p.image
+                    update { $0.avatarEmoji = ""; $0.avatarModified = at }
+                }
+            } else if avatarImage == nil {
+                _ = try? await AccountAPI.avatarSet(token: token, base64: "")        // the local choice (emoji / none) is newer
+            } else if at < local.addingTimeInterval(-1), let j = try? Data(contentsOf: AvatarStore.url) {
+                await uploadAvatar(j)
+            }
+        } else if avatarImage != nil, let j = try? Data(contentsOf: AvatarStore.url) {
+            await uploadAvatar(j)
+        }
+    }
+
+    @MainActor func setEmail(_ email: String) async throws {
+        guard let t = accountToken else { return }
+        try await AccountAPI.setEmail(token: t, email: email)
+        accountEmail = email.lowercased().trimmingCharacters(in: .whitespaces)
     }
 }

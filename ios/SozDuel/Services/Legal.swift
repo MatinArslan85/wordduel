@@ -18,7 +18,7 @@ enum Legal {
     What is sent to our server, and only if you use online features
     • A random anonymous identifier created on your device (the matching secret is kept in your Keychain; the server stores only a hash).
     • The nickname you choose, shown to other players as "Nickname#1234".
-    • Only if you create an account: your username, your password (stored only as a salted hash, never in plain text) and your learning progress (words, languages learned, coins, streak) so you can continue on another phone. No e-mail address is collected. You can delete the account and its data at any time in Profile ▸ Account ▸ Delete account.
+    • Only if you create an account: your username, your password (stored only as a salted hash, never in plain text), an optional e-mail address (used only to let you log in) and your learning progress (words, languages learned, coins, streak) so you can continue on another phone. If you sign in with Apple or Google we receive only a stable identifier and, if you allow it, your e-mail address. An optional profile picture (256 px) is stored with your account and shown only to you. You can delete the account and its data at any time in Profile ▸ Account ▸ Delete account.
     • Your daily-word results (language, day, time, hints, success) and online-duel scores.
     • Reports you send about other players or about a translation.
     Optional: anonymous crash diagnostics, only if you switch "Send anonymous crash reports" on.

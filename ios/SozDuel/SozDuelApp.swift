@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 @main
 struct SozDuelApp: App {
@@ -46,10 +47,19 @@ struct SozDuelApp: App {
                     let a = ProcessInfo.processInfo.arguments
                     if let i = a.firstIndex(of: "-dbgAuth"), i + 1 < a.count {
                         let p = a[i + 1].split(separator: ":").map(String.init)
-                        if p.count == 3 {
+                        if p.count >= 3 {
                             do {
-                                let s = p[0] == "signup" ? try await AccountAPI.signup(username: p[1], password: p[2]) : try await AccountAPI.login(username: p[1], password: p[2])
+                                let s = p[0] == "signup" ? try await AccountAPI.signup(username: p[1], password: p[2], email: p.count > 3 ? p[3] : "") : try await AccountAPI.login(username: p[1], password: p[2])
                                 await store.finishSignIn(s)
+                                if a.contains("-dbgAvatar") {
+                                    let img = UIGraphicsImageRenderer(size: CGSize(width: 600, height: 400)).image { c in
+                                        UIColor.systemPink.setFill(); c.fill(CGRect(x: 0, y: 0, width: 600, height: 400))
+                                        UIColor.white.setFill(); c.cgContext.fillEllipse(in: CGRect(x: 200, y: 100, width: 200, height: 200))
+                                    }
+                                    let ok = await store.setAvatarPhoto(img.pngData()!)
+                                    print("DBGAVATAR set", ok, store.avatarImage != nil)
+                                }
+                                if a.contains("-dbgAvatarEmoji") { await store.setAvatarEmoji("🦊") }
                                 print("DBGAUTH ok", s.username, "courses", store.learningCourses.map(\.rawValue), "err", store.syncError ?? "-")
                             } catch { print("DBGAUTH failed", error.localizedDescription) }
                         }
