@@ -138,3 +138,37 @@ struct QuickStartRow: View {
         }.buttonStyle(PressStyle())
     }
 }
+
+/// Three ways to play the same words: translation (classic), definition in the learned language, and pictures.
+struct StylesRow: View {
+    @Environment(AppStore.self) private var store
+    var start: (ClueStyle) -> Void
+
+    private func count(_ s: ClueStyle) -> Int { WordBank.playable(native: store.native, target: store.target, style: s).count }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            SectionTitle(L("styles.title"))
+            HStack(spacing: 10) {
+                tile("🔤", L("styles.classic"), L("styles.classic.sub"), .brand, .translation)
+                tile("📖", L("clue.definition"), L("styles.def.sub"), .teal, .definition)
+                tile("🖼️", L("clue.picture"), L("styles.pic.sub"), .pink, .picture)
+            }
+        }
+    }
+
+    private func tile(_ emoji: String, _ title: String, _ sub: String, _ tint: Color, _ style: ClueStyle) -> some View {
+        Button { Haptics.tap(); start(style) } label: {
+            VStack(alignment: .leading, spacing: 6) {
+                Text(emoji).font(.title)
+                Text(title).font(.subheadline.weight(.bold)).foregroundStyle(.primary).lineLimit(1).minimumScaleFactor(0.7)
+                Text(sub).font(.caption2).foregroundStyle(.secondary).lineLimit(2).multilineTextAlignment(.leading)
+                Spacer(minLength: 0)
+                if style != .translation { Text("\(count(style))").font(.caption2.weight(.bold).monospacedDigit()).foregroundStyle(tint) }
+            }
+            .padding(12)
+            .frame(maxWidth: .infinity, minHeight: 128, alignment: .topLeading)
+            .background(tint.opacity(0.12), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        }.buttonStyle(PressStyle())
+    }
+}

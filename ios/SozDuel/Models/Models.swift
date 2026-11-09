@@ -70,6 +70,8 @@ struct Word: Identifiable, Hashable {
     let example: String          // English example sentence (optional)
     let forms: [String]          // one entry per Lang (in Lang.allCases order); alternatives separated by "/"
     var esSpain: String = ""     // Spain's variant for Spanish (optional)
+    var defs: [String] = []      // definitions in az, tr, ru, es, de, fr (English lives in `definition`); empty when not written
+    var emoji: String = ""       // picture clue (a single emoji), empty for abstract words
 
     private static func strip(_ s: String) -> String {
         guard let r = s.range(of: #"\s*\([^)]*\)\s*$"#, options: .regularExpression) else { return s }
@@ -97,6 +99,14 @@ struct Word: Identifiable, Hashable {
     func lengthLevel(_ l: Lang) -> Int { let n = letters(l); return n <= 5 ? 1 : (n <= 7 ? 2 : 3) }
     var posKey: String { "pos." + pos }
     var hasDefinition: Bool { !definition.isEmpty }
+    /// Definition written in `l` itself (the language being learned), "" when none exists.
+    func definition(_ l: Lang) -> String {
+        if l == .en { return definition }
+        let i = l.index - 1
+        return defs.indices.contains(i) ? defs[i] : ""
+    }
+    func hasDefinition(_ l: Lang) -> Bool { !definition(l).isEmpty }
+    var hasPicture: Bool { !emoji.isEmpty }
 
     static let maxLetters = 16
     func playable(native: Lang, target: Lang) -> Bool {
@@ -120,7 +130,7 @@ extension WordBank {
 }
 
 enum ClueStyle: String, Codable, CaseIterable, Identifiable {
-    case translation, definition, cloze, audio
+    case translation, definition, picture, cloze, audio
     var id: String { rawValue }
     var title: String { L("clue." + rawValue) }
     var info: String { L("clue." + rawValue + ".info") }

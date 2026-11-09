@@ -29,6 +29,7 @@ struct Current {
     var chars: [Character] { Array(answer) }
     var letterCount: Int { word.letters(target) }
     var usesDefinition: Bool { style == .definition }
+    var usesPicture: Bool { style == .picture }
     var usesCloze: Bool { style == .cloze }
     var usesAudio: Bool { style == .audio }
     /// Sentence with a blank (cloze rounds).
@@ -36,7 +37,8 @@ struct Current {
     /// Text shown to the player as the clue.
     var prompt: String {
         switch style {
-        case .definition: return word.definition
+        case .definition: return word.definition(target)
+        case .picture: return word.emoji
         case .cloze: return word.cloze(target) ?? word.clue(native)
         case .audio: return ""
         case .translation: return word.clue(native)
@@ -155,7 +157,13 @@ final class GameEngine {
         return max(5, 10 + Int((90.0 * Double(left) / Double(max(1, timeLimit))).rounded()) - c.hints * difficulty.hintCost)
     }
 
-    private var pool: [Word] { WordBank.playable(native: native, target: target) }
+    /// Definition and picture games only draw words that have a definition / picture (falls back to everything when too few exist).
+    private var pool: [Word] {
+        let all = WordBank.playable(native: native, target: target)
+        guard config.clue == .definition || config.clue == .picture else { return all }
+        let own = WordBank.playable(native: native, target: target, style: config.clue)
+        return own.count >= 12 ? own : all
+    }
 
     /// Adaptive practice only makes sense when one person owns the learning history.
     private var adaptive: Bool { config.adaptive && (config.mode == .solo || config.mode == .speed) }
@@ -268,7 +276,8 @@ final class GameEngine {
 
     private func effectiveStyle(for word: Word) -> ClueStyle {
         switch config.clue {
-        case .definition: return (target == .en && word.hasDefinition) ? .definition : .translation
+        case .definition: return word.hasDefinition(target) ? .definition : .translation
+        case .picture: return word.hasPicture ? .picture : .translation
         case .cloze: return word.hasCloze(target) ? .cloze : .translation
         case .audio, .translation: return config.clue
         }

@@ -22,6 +22,7 @@ struct PlayTab: View {
                     planCard
                     weekCard
                     QuickStartRow(quick: quickGame, last: playCategory)
+                    StylesRow { playStyle($0) }
                     wordsCard
                     DuelsActivityCard { open(.online) }
                     LeagueCard { showLeague = true }
@@ -86,6 +87,12 @@ struct PlayTab: View {
         guard store.canSpendEnergy(for: .solo) else { showEnergy = true; Haptics.warning(); return }
         var cfg = GameConfig(mode: .solo, names: [store.data.settings.names[0].isEmpty ? L("you") : store.data.settings.names[0]], native: store.native, target: store.target)
         cfg.adaptive = true; cfg.strict = store.data.settings.strictAccents
+        launch(cfg)
+    }
+    private func playStyle(_ style: ClueStyle) {
+        guard store.canSpendEnergy(for: .solo) else { showEnergy = true; Haptics.warning(); return }
+        var cfg = GameConfig(mode: .solo, names: [store.data.settings.names[0].isEmpty ? L("you") : store.data.settings.names[0]], native: store.native, target: store.target)
+        cfg.clue = style; cfg.adaptive = true; cfg.strict = store.data.settings.strictAccents
         launch(cfg)
     }
     private func playCategory(_ c: WordCategory) {
@@ -379,7 +386,7 @@ struct SetupView: View {
                         if have < need { Text(L("setup.shortCategory", have)).font(.footnote).foregroundStyle(.orange) }
                     }
                     Picker(L("setup.clue"), selection: $clue) {
-                        ForEach(ClueStyle.allCases.filter { $0 != .definition || store.target == .en }) { Text($0.title).tag($0) }
+                        ForEach(ClueStyle.allCases) { Text($0.title).tag($0) }
                     }
                     Text(clue.info).font(.footnote).foregroundStyle(.secondary)
                 }

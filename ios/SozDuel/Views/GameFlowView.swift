@@ -184,6 +184,12 @@ struct PlayView: View {
                                     }
                                     .foregroundStyle(Color.brand).padding(.vertical, 8)
                                 }
+                            } else if c.usesPicture {
+                                Text(c.word.emoji)
+                                    .font(.system(size: 92))
+                                    .frame(maxWidth: .infinity, minHeight: 110)
+                                    .minimumScaleFactor(0.6)
+                                    .accessibilityLabel(c.word.clue(c.native))
                             } else if let sentence = c.clozeText {
                                 Text(sentence).font(.title3.weight(.semibold)).fixedSize(horizontal: false, vertical: true)
                                 Text(c.native.flag + " " + c.word.clue(c.native)).font(.subheadline).foregroundStyle(.secondary)
@@ -258,7 +264,8 @@ struct PlayView: View {
 
     private func styleChip(_ c: Current) -> String {
         switch c.style {
-        case .definition: return L("clue.definition")
+        case .definition: return "📖 " + L("clue.definition")
+        case .picture: return "🖼️ " + L("clue.picture")
         case .cloze: return "🧩 " + L("clue.cloze")
         case .audio: return "🎧 " + L("clue.audio")
         case .translation: return "\(c.native.flag) → \(c.target.flag)"
